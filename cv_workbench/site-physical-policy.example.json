@@ -1,0 +1,7 @@
+{
+  "schema": "cv-physical-policy/1",
+  "volume_scope": "per_sample",
+  "volume_unit": "mL",
+  "lock_agent_shaker": false,
+  "background_mode": "audit_only"
+}

@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C80BBC87-77E1-4993-8E63-EE0D336CB41E}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>自动化CV测试平台</RootNamespace>
+    <AssemblyName>自动化CV测试平台</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>切图 44.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ECCore, Version=1.0.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\vendor-sdk\ECCore.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="ECCore.1.0.0.0.Fakes">
+      <HintPath>..\..\vendor-sdk\ECCore.1.0.0.0.Fakes.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.QualityTools.Testing.Fakes, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    <HintPath>..\..\vendor-sdk\Microsoft.QualityTools.Testing.Fakes.dll</HintPath></Reference>
+    <Reference Include="MvCameraControl.Net">
+      <HintPath>..\..\vendor-sdk\MvCameraControl.Net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Frm三工位移液模组.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm三工位移液模组.Designer.cs">
+      <DependentUpon>Frm三工位移液模组.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm主界面.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm主界面.Designer.cs">
+      <DependentUpon>Frm主界面.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm分析仪.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm分析仪.Designer.cs">
+      <DependentUpon>Frm分析仪.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm单工位加液.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm单工位加液.Designer.cs">
+      <DependentUpon>Frm单工位加液.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm固体加样仪.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm固体加样仪.Designer.cs">
+      <DependentUpon>Frm固体加样仪.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm机械臂.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm机械臂.Designer.cs">
+      <DependentUpon>Frm机械臂.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm机械臂设置.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm机械臂设置.Designer.cs">
+      <DependentUpon>Frm机械臂设置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm样粉瓶.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm样粉瓶.Designer.cs">
+      <DependentUpon>Frm样粉瓶.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm液路选择.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm液路选择.Designer.cs">
+      <DependentUpon>Frm液路选择.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm滑台.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm滑台.Designer.cs">
+      <DependentUpon>Frm滑台.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm粉桶架.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm粉桶架.Designer.cs">
+      <DependentUpon>Frm粉桶架.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm系统设置.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm系统设置.Designer.cs">
+      <DependentUpon>Frm系统设置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm金属浴.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm金属浴.Designer.cs">
+      <DependentUpon>Frm金属浴.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modbus.cs" />
+    <Compile Include="ModbusTCP.cs" />
+    <Compile Include="Priorityqueue.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Setting.cs" />
+    <Compile Include="三工位抽液设置.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="三工位抽液设置.Designer.cs">
+      <DependentUpon>三工位抽液设置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="三工位舵机与升降配置.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="三工位舵机与升降配置.Designer.cs">
+      <DependentUpon>三工位舵机与升降配置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="其他机械臂点位设置.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="其他机械臂点位设置.Designer.cs">
+      <DependentUpon>其他机械臂点位设置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="分析仪参数设置.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="分析仪参数设置.Designer.cs">
+      <DependentUpon>分析仪参数设置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="单多工位加液设置界面.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="单多工位加液设置界面.Designer.cs">
+      <DependentUpon>单多工位加液设置界面.cs</DependentUpon>
+    </Compile>
+    <Compile Include="多工位设置界面.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="多工位设置界面.Designer.cs">
+      <DependentUpon>多工位设置界面.cs</DependentUpon>
+    </Compile>
+    <Compile Include="批量处理队列.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="批量处理队列.Designer.cs">
+      <DependentUpon>批量处理队列.cs</DependentUpon>
+    </Compile>
+    <Compile Include="控制类\1-3工位加液.cs" />
+    <Compile Include="控制类\三通道分析服务.cs" />
+    <Compile Include="控制类\分析仪控制类.cs" />
+    <Compile Include="控制类\海康相机控制类.cs" />
+    <Compile Include="控制类\视觉识别服务.cs" />
+    <Compile Include="控制类\固体加样仪.cs" />
+    <Compile Include="控制类\机械臂控制类.cs" />
+    
+    <Compile Include="控制类\系统运行日志.cs" />
+    <Compile Include="控制类\邮件通知服务.cs" />
+    <Compile Include="控制类\清洗模块控制.cs" />
+    <Compile Include="控制类\滑台.cs" />
+    <Compile Include="控制类\金属域控制类.cs" />
+    <Compile Include="样粉瓶与粉桶架.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="样粉瓶与粉桶架.Designer.cs">
+      <DependentUpon>样粉瓶与粉桶架.cs</DependentUpon>
+    </Compile>
+    <Compile Include="粉桶架放回点位.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="粉桶架放回点位.Designer.cs">
+      <DependentUpon>粉桶架放回点位.cs</DependentUpon>
+    </Compile>
+    <Compile Include="角度设置.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="角度设置.Designer.cs">
+      <DependentUpon>角度设置.cs</DependentUpon>
+    </Compile>
+    <Compile Include="设置质量和精度.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="设置质量和精度.Designer.cs">
+      <DependentUpon>设置质量和精度.cs</DependentUpon>
+    </Compile>
+    <Compile Include="样粉瓶点位控制类.cs" />
+    <Compile Include="金属域点位控制类.cs" />
+    <EmbeddedResource Include="Frm三工位移液模组.resx">
+      <DependentUpon>Frm三工位移液模组.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm主界面.resx">
+      <DependentUpon>Frm主界面.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm分析仪.resx">
+      <DependentUpon>Frm分析仪.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm单工位加液.resx">
+      <DependentUpon>Frm单工位加液.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm固体加样仪.resx">
+      <DependentUpon>Frm固体加样仪.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm机械臂.resx">
+      <DependentUpon>Frm机械臂.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm机械臂设置.resx">
+      <DependentUpon>Frm机械臂设置.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm样粉瓶.resx">
+      <DependentUpon>Frm样粉瓶.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm液路选择.resx">
+      <DependentUpon>Frm液路选择.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm滑台.resx">
+      <DependentUpon>Frm滑台.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm粉桶架.resx">
+      <DependentUpon>Frm粉桶架.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm系统设置.resx">
+      <DependentUpon>Frm系统设置.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm金属浴.resx">
+      <DependentUpon>Frm金属浴.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="三工位抽液设置.resx">
+      <DependentUpon>三工位抽液设置.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="三工位舵机与升降配置.resx">
+      <DependentUpon>三工位舵机与升降配置.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="其他机械臂点位设置.resx">
+      <DependentUpon>其他机械臂点位设置.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="分析仪参数设置.resx">
+      <DependentUpon>分析仪参数设置.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="单多工位加液设置界面.resx">
+      <DependentUpon>单多工位加液设置界面.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="多工位设置界面.resx">
+      <DependentUpon>多工位设置界面.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="批量处理队列.resx">
+      <DependentUpon>批量处理队列.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="样粉瓶与粉桶架.resx">
+      <DependentUpon>样粉瓶与粉桶架.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="粉桶架放回点位.resx">
+      <DependentUpon>粉桶架放回点位.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="角度设置.resx">
+      <DependentUpon>角度设置.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="设置质量和精度.resx">
+      <DependentUpon>设置质量和精度.cs</DependentUpon>
+    </EmbeddedResource>
+    <Fakes Include="Fakes\ECCore.fakes" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  <Compile Include="AgentWorkflowBridge.cs" /><Compile Include="CVRemoteProtocol.cs" /><Compile Include="DesktopRuntime.cs" /><Compile Include="GuiStartup.cs" /><Compile Include="OperatorControl.cs" /><Compile Include="SupervisorUi.cs" /></ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="vision_inference.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="vision_labels.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="vision_requirements.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="视觉配置追加项.ini" />
+    
+    <None Include="邮件通知配置追加项.ini" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 24.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 23.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\模型%401x.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image%401x.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 43.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 42.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 21.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 19.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 20.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 18.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 22.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 23 %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 17.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 23 %281%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 24 %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 15.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\切图 44.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\边框%401x1.png" />
+    <None Include="Resources\切图 52%401x.jpg" />
+    <None Include="Resources\滑台.png" />
+    <None Include="Resources\主界面.png" />
+    <Content Include="切图 44.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

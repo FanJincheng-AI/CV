@@ -1,0 +1,21 @@
+{
+  "id": "synthetic-linear",
+  "scope": "synthetic",
+  "profile": {},
+  "gaps": [],
+  "source": "Known linear baseline plus Gaussian peaks; synthetic protocol regression only.",
+  "tolerances": {
+    "potential_mV": 1e-08,
+    "current_mA": 5e-05
+  },
+  "files": {
+    "expected.json": "20c38271565ced22b27d73746688fcba75ae37596d2e84a9f9fec32b212382e4",
+    "input/batch.json": "5847940d0ae5e5354e8594d45842fa1b6cc3707acbe3babed565c3206217eb35",
+    "input/plan.xlsx": "9c5f01683fcb6b7cfc8bbeafdc616a6c663d9b2ffc5dc507e31f8528cf76c4cb",
+    "measurement-1-after.csv": "9414d267f12419c3c61fc88e5abb97334196382feb5adeb2d69c1488fccf51c2",
+    "measurement-1-before.csv": "4d1e603947c8904f694ba4422f4afb13d01d1433fb4cf5041a04a1686e072fca",
+    "measurement-1-sample.csv": "c14e652137da25bffc3ac7a13ab9e85b8dbe4936dd5c87d393601a9c7ebba7ac",
+    "plan.json": "9420db257a31dd784c98a2e8161f250ac2ee09337f73cfa00ad61ef0b0f57934",
+    "results.json": "044cccf78905d6d8bcba08505137d20f0c693bac50ca4f9d8d2747952cb3366d"
+  }
+}

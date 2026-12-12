@@ -1,0 +1,1477 @@
+{
+  "schema": "cv-source-snapshot/1",
+  "import_date": "2026-12-13",
+  "source_description": "Current D-drive CV daily delivery; no installed D files were edited",
+  "native_source_version": "V16",
+  "release": "cv-machine-v16-20261209-r12-3-unified-entry",
+  "baseline_package": {
+    "path": "releases/cv-machine-v16-20261209-r12-3-unified-entry/CV_Machine.zip",
+    "sha256": "b37bb8326a7d1f044bcb8cb81818cdf430934176c8d40da2ef8bdaeacbf9a8a5"
+  },
+  "adapted_files": [
+    "cv_machine/deploy-config/machine.json",
+    "cv_machine/deploy-config/pi.json",
+    "cv_machine/native/自动化CV测试平台.csproj",
+    "cv_machine/native/邮件通知配置追加项.ini",
+    "cv_machine/tests/agent_child.py",
+    "cv_machine/tests/test_deploy_end_to_end.py",
+    "cv_machine/tests/test_deploy_entrypoint.py",
+    "cv_machine/tests/test_release_default.py",
+    "cv_machine/tests/test_unified_entries.py",
+    "verification/index.html",
+    "verification/test_frontend.py",
+    "先看这里.md"
+  ],
+  "excluded": [
+    "site SSH/model settings",
+    "private keys",
+    "site inputs/calibration",
+    "execution workspaces/data/logs",
+    "Python/CLI runtimes",
+    "old releases",
+    "local GUI preview",
+    "build/cache output"
+  ],
+  "files": {
+    ".gitattributes": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "c60f77c41218084e5c9c6f6ebd61ee51c4fb68b7d1b133787677b69b75d1ebfa"
+    },
+    ".gitignore": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "368927b4f25e69cb6abdac4e9115eb461d740c335015f5c45fb4804fa540dd86"
+    },
+    "CONTRIBUTING.md": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "ed435ca1241e9364ba8130671bf1b49b9bba3d19f462843857f3836dc4f8d6b6"
+    },
+    "README.md": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "0af0fc738f1d41c8cfd92b35e4b539a9622b70e889749c059fbb8b0224879e76"
+    },
+    "cv_async_offline_release/metadata/接口能力清单.json": {
+      "source": "cv_async_offline_release/metadata/接口能力清单.json",
+      "source_sha256": "aa2b9f8127ccf73ddfe9e0512d74fecded4a000f97f86db82c16d6fb389d77fa",
+      "imported_sha256": "aa2b9f8127ccf73ddfe9e0512d74fecded4a000f97f86db82c16d6fb389d77fa"
+    },
+    "cv_closed_loop/__init__.py": {
+      "source": "cv_closed_loop/__init__.py",
+      "source_sha256": "91a847a28f236ce7bb4d4685f2b684626fb7d60a31c87bd02b392aa59151959c",
+      "imported_sha256": "91a847a28f236ce7bb4d4685f2b684626fb7d60a31c87bd02b392aa59151959c"
+    },
+    "cv_closed_loop/__main__.py": {
+      "source": "cv_closed_loop/__main__.py",
+      "source_sha256": "6248544c3ac96fe4d8383b0acbb4a6b07fc6d51958bf31f569a816bd4e5d3051",
+      "imported_sha256": "6248544c3ac96fe4d8383b0acbb4a6b07fc6d51958bf31f569a816bd4e5d3051"
+    },
+    "cv_closed_loop/agent_loop.py": {
+      "source": "cv_closed_loop/agent_loop.py",
+      "source_sha256": "31350dfe7dfa480025f0c827655baf335420b96d373e52dd462c400bd9656d9c",
+      "imported_sha256": "31350dfe7dfa480025f0c827655baf335420b96d373e52dd462c400bd9656d9c"
+    },
+    "cv_closed_loop/analysis.py": {
+      "source": "cv_closed_loop/analysis.py",
+      "source_sha256": "6621275f15d871998fd8f3e0e3988a0d9350422b7d7c464679c928158d416b75",
+      "imported_sha256": "6621275f15d871998fd8f3e0e3988a0d9350422b7d7c464679c928158d416b75"
+    },
+    "cv_closed_loop/audit.py": {
+      "source": "cv_closed_loop/audit.py",
+      "source_sha256": "9aad301aeae5302c9ea16f76fe7f8d75c1050b112a554f910f0af9d026fe552f",
+      "imported_sha256": "9aad301aeae5302c9ea16f76fe7f8d75c1050b112a554f910f0af9d026fe552f"
+    },
+    "cv_closed_loop/build_release.py": {
+      "source": "cv_closed_loop/build_release.py",
+      "source_sha256": "4375d91c4282870fe7617412553676dd461033c8823ea99bf93c083b540eb730",
+      "imported_sha256": "4375d91c4282870fe7617412553676dd461033c8823ea99bf93c083b540eb730"
+    },
+    "cv_closed_loop/campaign.py": {
+      "source": "cv_closed_loop/campaign.py",
+      "source_sha256": "1d6321c96b29aa9408d1fb2f92734a12e99c4fa75284654bee4cf610630a9477",
+      "imported_sha256": "1d6321c96b29aa9408d1fb2f92734a12e99c4fa75284654bee4cf610630a9477"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/expected.json": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/expected.json",
+      "source_sha256": "20c38271565ced22b27d73746688fcba75ae37596d2e84a9f9fec32b212382e4",
+      "imported_sha256": "20c38271565ced22b27d73746688fcba75ae37596d2e84a9f9fec32b212382e4"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/fixture.json": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/fixture.json",
+      "source_sha256": "16cda1a67ce53d53c9f752fbe8ad19a2bd6d5b83b5795b0a8f29c7df8fde435e",
+      "imported_sha256": "16cda1a67ce53d53c9f752fbe8ad19a2bd6d5b83b5795b0a8f29c7df8fde435e"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/input/batch.json": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/input/batch.json",
+      "source_sha256": "5847940d0ae5e5354e8594d45842fa1b6cc3707acbe3babed565c3206217eb35",
+      "imported_sha256": "5847940d0ae5e5354e8594d45842fa1b6cc3707acbe3babed565c3206217eb35"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/input/plan.xlsx": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/input/plan.xlsx",
+      "source_sha256": "9c5f01683fcb6b7cfc8bbeafdc616a6c663d9b2ffc5dc507e31f8528cf76c4cb",
+      "imported_sha256": "9c5f01683fcb6b7cfc8bbeafdc616a6c663d9b2ffc5dc507e31f8528cf76c4cb"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/measurement-1-after.csv": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/measurement-1-after.csv",
+      "source_sha256": "9414d267f12419c3c61fc88e5abb97334196382feb5adeb2d69c1488fccf51c2",
+      "imported_sha256": "9414d267f12419c3c61fc88e5abb97334196382feb5adeb2d69c1488fccf51c2"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/measurement-1-before.csv": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/measurement-1-before.csv",
+      "source_sha256": "4d1e603947c8904f694ba4422f4afb13d01d1433fb4cf5041a04a1686e072fca",
+      "imported_sha256": "4d1e603947c8904f694ba4422f4afb13d01d1433fb4cf5041a04a1686e072fca"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/measurement-1-sample.csv": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/measurement-1-sample.csv",
+      "source_sha256": "c14e652137da25bffc3ac7a13ab9e85b8dbe4936dd5c87d393601a9c7ebba7ac",
+      "imported_sha256": "c14e652137da25bffc3ac7a13ab9e85b8dbe4936dd5c87d393601a9c7ebba7ac"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/plan.json": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/plan.json",
+      "source_sha256": "9420db257a31dd784c98a2e8161f250ac2ee09337f73cfa00ad61ef0b0f57934",
+      "imported_sha256": "9420db257a31dd784c98a2e8161f250ac2ee09337f73cfa00ad61ef0b0f57934"
+    },
+    "cv_closed_loop/fixtures/synthetic-linear/results.json": {
+      "source": "cv_closed_loop/fixtures/synthetic-linear/results.json",
+      "source_sha256": "044cccf78905d6d8bcba08505137d20f0c693bac50ca4f9d8d2747952cb3366d",
+      "imported_sha256": "044cccf78905d6d8bcba08505137d20f0c693bac50ca4f9d8d2747952cb3366d"
+    },
+    "cv_closed_loop/fixtures/v9/golden.json": {
+      "source": "cv_closed_loop/fixtures/v9/golden.json",
+      "source_sha256": "cc7e944ab60cfab0f110f3c568ed7ef9bb7b6134955f7029927f497db35e67be",
+      "imported_sha256": "cc7e944ab60cfab0f110f3c568ed7ef9bb7b6134955f7029927f497db35e67be"
+    },
+    "cv_closed_loop/fixtures/v9/ref-current.csv": {
+      "source": "cv_closed_loop/fixtures/v9/ref-current.csv",
+      "source_sha256": "59f31393af47b599e6449d7d78248bb0d91d9e82a85abc1d82298014639d82b4",
+      "imported_sha256": "59f31393af47b599e6449d7d78248bb0d91d9e82a85abc1d82298014639d82b4"
+    },
+    "cv_closed_loop/fixtures/v9/ref-next.csv": {
+      "source": "cv_closed_loop/fixtures/v9/ref-next.csv",
+      "source_sha256": "cfc1db149b3f526474f9d2bb35f459138431eac7701546befee04f4f6d0dd9da",
+      "imported_sha256": "cfc1db149b3f526474f9d2bb35f459138431eac7701546befee04f4f6d0dd9da"
+    },
+    "cv_closed_loop/freeze_fixtures.py": {
+      "source": "cv_closed_loop/freeze_fixtures.py",
+      "source_sha256": "517a2776a6fb8e1f8490a1b19dc27ab480dc2e858cd89b24646d16a99031b242",
+      "imported_sha256": "517a2776a6fb8e1f8490a1b19dc27ab480dc2e858cd89b24646d16a99031b242"
+    },
+    "cv_closed_loop/loop_cli.py": {
+      "source": "cv_closed_loop/loop_cli.py",
+      "source_sha256": "ac53dedb6a368c39c9d7025df425e25a5a67439cc12e9478dc5fe0380fc5bc12",
+      "imported_sha256": "ac53dedb6a368c39c9d7025df425e25a5a67439cc12e9478dc5fe0380fc5bc12"
+    },
+    "cv_closed_loop/loop_executor.py": {
+      "source": "cv_closed_loop/loop_executor.py",
+      "source_sha256": "a5ad1772656b9486783d9da06d353cbcd32d5e3be0b4c92f7f491544a9bd6f54",
+      "imported_sha256": "a5ad1772656b9486783d9da06d353cbcd32d5e3be0b4c92f7f491544a9bd6f54"
+    },
+    "cv_closed_loop/loop_stop.py": {
+      "source": "cv_closed_loop/loop_stop.py",
+      "source_sha256": "37ad165dbb91301a9dabc9848d307b4932ce1b12592fa3a642f6da96b4e3d4f4",
+      "imported_sha256": "37ad165dbb91301a9dabc9848d307b4932ce1b12592fa3a642f6da96b4e3d4f4"
+    },
+    "cv_closed_loop/loop_store.py": {
+      "source": "cv_closed_loop/loop_store.py",
+      "source_sha256": "2f1d58df219be1b67afba4f8794d6d868269c4e8e16c0cc1411da4598ec76f66",
+      "imported_sha256": "2f1d58df219be1b67afba4f8794d6d868269c4e8e16c0cc1411da4598ec76f66"
+    },
+    "cv_closed_loop/loop_worker.py": {
+      "source": "cv_closed_loop/loop_worker.py",
+      "source_sha256": "a93e369c88168a4185c2cf81edb9b0a77a39d64de1f90ae8145a63e75ef58d9f",
+      "imported_sha256": "a93e369c88168a4185c2cf81edb9b0a77a39d64de1f90ae8145a63e75ef58d9f"
+    },
+    "cv_closed_loop/model_runner.py": {
+      "source": "cv_closed_loop/model_runner.py",
+      "source_sha256": "4d79903013a81bd33758e88d28c66d67e5212fae8c40cf50332ebe575a3758cb",
+      "imported_sha256": "4d79903013a81bd33758e88d28c66d67e5212fae8c40cf50332ebe575a3758cb"
+    },
+    "cv_closed_loop/offline.py": {
+      "source": "cv_closed_loop/offline.py",
+      "source_sha256": "609a967fb9a067f90b4b126e78ca88fbda6b20108713a11ddcc5d16ec6dcad9b",
+      "imported_sha256": "609a967fb9a067f90b4b126e78ca88fbda6b20108713a11ddcc5d16ec6dcad9b"
+    },
+    "cv_closed_loop/planning.py": {
+      "source": "cv_closed_loop/planning.py",
+      "source_sha256": "d5f87faf71be9fe022322b1ab3a7aa1c276d2235043d9630a0bf725f61fe89c1",
+      "imported_sha256": "d5f87faf71be9fe022322b1ab3a7aa1c276d2235043d9630a0bf725f61fe89c1"
+    },
+    "cv_closed_loop/qualification.py": {
+      "source": "cv_closed_loop/qualification.py",
+      "source_sha256": "4502d37d6848c7d44b10905c1cbf5f24264772ce3ede10d59be32011225fa87e",
+      "imported_sha256": "4502d37d6848c7d44b10905c1cbf5f24264772ce3ede10d59be32011225fa87e"
+    },
+    "cv_closed_loop/requirements.txt": {
+      "source": "cv_closed_loop/requirements.txt",
+      "source_sha256": "4a0dc218953c138aaaa9a3440b899e5a0a86090faafed42abb911ed98a79dec5",
+      "imported_sha256": "4a0dc218953c138aaaa9a3440b899e5a0a86090faafed42abb911ed98a79dec5"
+    },
+    "cv_closed_loop/signal_processing.py": {
+      "source": "cv_closed_loop/signal_processing.py",
+      "source_sha256": "2b4d043d3e2fdbac06d3e2d5ff220f7d4940c2fbd1ef72d616595414ac023055",
+      "imported_sha256": "2b4d043d3e2fdbac06d3e2d5ff220f7d4940c2fbd1ef72d616595414ac023055"
+    },
+    "cv_closed_loop/v9_analysis.py": {
+      "source": "cv_closed_loop/v9_analysis.py",
+      "source_sha256": "0f6f70d242053c34069c0cb384a989ed8ef4ed7a1b957ae5b80d4195e23a9f14",
+      "imported_sha256": "0f6f70d242053c34069c0cb384a989ed8ef4ed7a1b957ae5b80d4195e23a9f14"
+    },
+    "cv_closed_loop/v9_core/__init__.py": {
+      "source": "cv_closed_loop/v9_core/__init__.py",
+      "source_sha256": "a0a259d60ec870241ccabe281a2302a028979f54a2a9c7d0bbe9fe4e6c19208a",
+      "imported_sha256": "a0a259d60ec870241ccabe281a2302a028979f54a2a9c7d0bbe9fe4e6c19208a"
+    },
+    "cv_closed_loop/v9_core/background.py": {
+      "source": "cv_closed_loop/v9_core/background.py",
+      "source_sha256": "5eeb0873c9fa87601c1f2f21a0d0d0541ac07b4901f3993409fe70ddddd77371",
+      "imported_sha256": "5eeb0873c9fa87601c1f2f21a0d0d0541ac07b4901f3993409fe70ddddd77371"
+    },
+    "cv_closed_loop/v9_core/baseline.py": {
+      "source": "cv_closed_loop/v9_core/baseline.py",
+      "source_sha256": "c06f6f0b83e2bde27bcb6da0c2d143133214c05cc425e0c0712b5d5324d47e82",
+      "imported_sha256": "c06f6f0b83e2bde27bcb6da0c2d143133214c05cc425e0c0712b5d5324d47e82"
+    },
+    "cv_closed_loop/v9_core/config.py": {
+      "source": "cv_closed_loop/v9_core/config.py",
+      "source_sha256": "87c71d42eb897f5d72c19d7aabbb5db23491df5e468f19402e07efbeddf4c2c4",
+      "imported_sha256": "87c71d42eb897f5d72c19d7aabbb5db23491df5e468f19402e07efbeddf4c2c4"
+    },
+    "cv_closed_loop/v9_core/cycle.py": {
+      "source": "cv_closed_loop/v9_core/cycle.py",
+      "source_sha256": "41b985d307e511ac9d90f3f6ee6257393f5d011fb6d14a8aee41a0c086ffd50b",
+      "imported_sha256": "41b985d307e511ac9d90f3f6ee6257393f5d011fb6d14a8aee41a0c086ffd50b"
+    },
+    "cv_closed_loop/v9_core/file_io.py": {
+      "source": "cv_closed_loop/v9_core/file_io.py",
+      "source_sha256": "b60a9579b5ff3da2bb014d2f4194fafec85c30b3ab2e9f95f0c8f8101f9d1228",
+      "imported_sha256": "b60a9579b5ff3da2bb014d2f4194fafec85c30b3ab2e9f95f0c8f8101f9d1228"
+    },
+    "cv_closed_loop/v9_core/models.py": {
+      "source": "cv_closed_loop/v9_core/models.py",
+      "source_sha256": "3a6fc0ad8555daea0dfb1ec54d9c8a9892b870b78459ccfa028a91eb231b00ff",
+      "imported_sha256": "3a6fc0ad8555daea0dfb1ec54d9c8a9892b870b78459ccfa028a91eb231b00ff"
+    },
+    "cv_closed_loop/v9_core/peaks.py": {
+      "source": "cv_closed_loop/v9_core/peaks.py",
+      "source_sha256": "c8165c2810f4a48e898dde0e594619ed1540e5218efd8832642e484a98433646",
+      "imported_sha256": "c8165c2810f4a48e898dde0e594619ed1540e5218efd8832642e484a98433646"
+    },
+    "cv_closed_loop/v9_core/provenance.json": {
+      "source": "cv_closed_loop/v9_core/provenance.json",
+      "source_sha256": "e13778360c61e5b817e9ccf2d3635cd1d190d884181554d1b01fdca868815d85",
+      "imported_sha256": "e13778360c61e5b817e9ccf2d3635cd1d190d884181554d1b01fdca868815d85"
+    },
+    "cv_closed_loop/v9_core/reference.py": {
+      "source": "cv_closed_loop/v9_core/reference.py",
+      "source_sha256": "06c8b549734b11a7128454504c7faeb7e2b75e03b7fca3fe8f0602ad089d1e85",
+      "imported_sha256": "06c8b549734b11a7128454504c7faeb7e2b75e03b7fca3fe8f0602ad089d1e85"
+    },
+    "cv_closed_loop/verify_archive.py": {
+      "source": "cv_closed_loop/verify_archive.py",
+      "source_sha256": "16d750aa3f94f81722e64032674904645aa31705adef059d44996af2fce57c7f",
+      "imported_sha256": "16d750aa3f94f81722e64032674904645aa31705adef059d44996af2fce57c7f"
+    },
+    "cv_closed_loop/workflow_bridge.py": {
+      "source": "cv_closed_loop/workflow_bridge.py",
+      "source_sha256": "7e1d737cda8ee4c3d879d554b2583cc102237dea5bb19fbf731b0f5a93c65f69",
+      "imported_sha256": "7e1d737cda8ee4c3d879d554b2583cc102237dea5bb19fbf731b0f5a93c65f69"
+    },
+    "cv_machine/Deploy-CV.ps1": {
+      "source": "cv_machine/Deploy-CV.ps1",
+      "source_sha256": "4a94aa25055b1d621c38bed85440caedefec4bfae76d736bb6951590f1a48e4b",
+      "imported_sha256": "4a94aa25055b1d621c38bed85440caedefec4bfae76d736bb6951590f1a48e4b"
+    },
+    "cv_machine/__init__.py": {
+      "source": "cv_machine/__init__.py",
+      "source_sha256": "41a317daf03c387063df04793bedf5fc391e19a2d5b3883780ae1b0e80f62e20",
+      "imported_sha256": "41a317daf03c387063df04793bedf5fc391e19a2d5b3883780ae1b0e80f62e20"
+    },
+    "cv_machine/b-side/DESKTOP_DEPLOYMENT.md": {
+      "source": "verification/unified-entry-20261209/package/CV_Machine/DESKTOP_DEPLOYMENT.md",
+      "source_sha256": "3f0569475a18528ce384974f045a51d75e616798a1bf52920c09c4bb9858d073",
+      "imported_sha256": "3f0569475a18528ce384974f045a51d75e616798a1bf52920c09c4bb9858d073"
+    },
+    "cv_machine/b-side/Start-CV.cmd": {
+      "source": "verification/unified-entry-20261209/package/CV_Machine/Start-CV.cmd",
+      "source_sha256": "db97e4c77547a9aab6e3cba841507331bc40e085869f3bd334cc232530c3154b",
+      "imported_sha256": "db97e4c77547a9aab6e3cba841507331bc40e085869f3bd334cc232530c3154b"
+    },
+    "cv_machine/b-side/config/machine.json": {
+      "source": "verification/unified-entry-20261209/package/CV_Machine/config/machine.json",
+      "source_sha256": "a9a6edcfea75f9d612b2daa7ca1ef15a994bb70cc4c385ca1d92384cc9ff1b27",
+      "imported_sha256": "a9a6edcfea75f9d612b2daa7ca1ef15a994bb70cc4c385ca1d92384cc9ff1b27"
+    },
+    "cv_machine/b-side/scripts/Deploy-Remote.ps1": {
+      "source": "verification/unified-entry-20261209/package/CV_Machine/scripts/Deploy-Remote.ps1",
+      "source_sha256": "42868eaf0b2ba77d5d547e112cbcee236a68fce3ed7b9ba560e9d91eda872e88",
+      "imported_sha256": "42868eaf0b2ba77d5d547e112cbcee236a68fce3ed7b9ba560e9d91eda872e88"
+    },
+    "cv_machine/b-side/scripts/Install-DesktopEntry.ps1": {
+      "source": "verification/unified-entry-20261209/package/CV_Machine/scripts/Install-DesktopEntry.ps1",
+      "source_sha256": "b1fa4826eebe4a92a2031025ffd321d1b886bb6d176845cf8d73ae50d4b5b653",
+      "imported_sha256": "b1fa4826eebe4a92a2031025ffd321d1b886bb6d176845cf8d73ae50d4b5b653"
+    },
+    "cv_machine/b-side/scripts/Start-CV.ps1": {
+      "source": "verification/unified-entry-20261209/package/CV_Machine/scripts/Start-CV.ps1",
+      "source_sha256": "ee607eab27636147143735a05713a508a9e2cd59bba9164b5865658270f087f7",
+      "imported_sha256": "ee607eab27636147143735a05713a508a9e2cd59bba9164b5865658270f087f7"
+    },
+    "cv_machine/deploy-config/machine.json": {
+      "source": "cv_machine/deploy-config/machine.json",
+      "source_sha256": "682b001d3be022eee1ae195041e403b830d644dbac210838886a8880967ef840",
+      "imported_sha256": "8690d259f64e780a896820e0dad62fb6805ccb749fde23ab8352ba663191fc43",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/deploy-config/pi.json": {
+      "source": "cv_machine/deploy-config/pi.json",
+      "source_sha256": "4e75ca4f0b5ec1db924baa6f8f44051d8cc204179116e1f54ef6d8c8662f8747",
+      "imported_sha256": "24622ea5b8e0977d16a1d571fee5bde93131ef180b0a6d7b469e92f58b1e9873",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/deploy.py": {
+      "source": "cv_machine/deploy.py",
+      "source_sha256": "6e8ffe2a37f5d753efdbf4d0631dbe568ce9c24d41fb1c640154a1ee019cd7c5",
+      "imported_sha256": "6e8ffe2a37f5d753efdbf4d0631dbe568ce9c24d41fb1c640154a1ee019cd7c5"
+    },
+    "cv_machine/launch.py": {
+      "source": "cv_machine/launch.py",
+      "source_sha256": "49ff542ee44ae1a6589df894746d933d485b898cc03c1ef96078bd04ea6ee83d",
+      "imported_sha256": "49ff542ee44ae1a6589df894746d933d485b898cc03c1ef96078bd04ea6ee83d"
+    },
+    "cv_machine/native/AgentWorkflowBridge.cs": {
+      "source": "verification/unified-entry-20261209/production-build/AgentWorkflowBridge.cs",
+      "source_sha256": "6618b09ccb8192c954c5bec8e2dccb62fb7a63b20e9f7a608dc114982286b3a1",
+      "imported_sha256": "6618b09ccb8192c954c5bec8e2dccb62fb7a63b20e9f7a608dc114982286b3a1"
+    },
+    "cv_machine/native/App.config": {
+      "source": "verification/unified-entry-20261209/production-build/App.config",
+      "source_sha256": "f82338e8e9c746b5d95cd2ccc7bf94dd5de2b9b8982fffddf2118e475de50e15",
+      "imported_sha256": "f82338e8e9c746b5d95cd2ccc7bf94dd5de2b9b8982fffddf2118e475de50e15"
+    },
+    "cv_machine/native/CVRemoteProtocol.cs": {
+      "source": "verification/unified-entry-20261209/production-build/CVRemoteProtocol.cs",
+      "source_sha256": "f2d9b2cf636fd4e2c828d248b70176bcc4920ae0001ead7baf106ac772efc42b",
+      "imported_sha256": "f2d9b2cf636fd4e2c828d248b70176bcc4920ae0001ead7baf106ac772efc42b"
+    },
+    "cv_machine/native/DesktopRuntime.cs": {
+      "source": "verification/unified-entry-20261209/production-build/DesktopRuntime.cs",
+      "source_sha256": "f44d2e6c614ffcc56c988980895354f081a374b86c5538e3edacd52654214269",
+      "imported_sha256": "f44d2e6c614ffcc56c988980895354f081a374b86c5538e3edacd52654214269"
+    },
+    "cv_machine/native/Entry.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Entry.cs",
+      "source_sha256": "e0ab01e493bebd538cd51d5306cb7851447d17b4b6686a1fd6c135eb297ab107",
+      "imported_sha256": "e0ab01e493bebd538cd51d5306cb7851447d17b4b6686a1fd6c135eb297ab107"
+    },
+    "cv_machine/native/Fakes/ECCore.fakes": {
+      "source": "verification/unified-entry-20261209/production-build/Fakes/ECCore.fakes",
+      "source_sha256": "e2066e46c774e1933f26f044084b19b2d70d2b1ae008ee1fdba0df1d7ead93d0",
+      "imported_sha256": "e2066e46c774e1933f26f044084b19b2d70d2b1ae008ee1fdba0df1d7ead93d0"
+    },
+    "cv_machine/native/FakesAssemblies/ECCore.1.0.0.0.Fakes.fakesconfig": {
+      "source": "verification/unified-entry-20261209/production-build/FakesAssemblies/ECCore.1.0.0.0.Fakes.fakesconfig",
+      "source_sha256": "2ee4ab5bc8240742520e02548890930a8daa1825ce5c363caa00277320057c8c",
+      "imported_sha256": "2ee4ab5bc8240742520e02548890930a8daa1825ce5c363caa00277320057c8c"
+    },
+    "cv_machine/native/FakesAssemblies/ECCore.1.0.0.0.Fakes.messages": {
+      "source": "verification/unified-entry-20261209/production-build/FakesAssemblies/ECCore.1.0.0.0.Fakes.messages",
+      "source_sha256": "e98ee41ea1cff342dbb6cc7b48e181f106b1bdf8dd383e70de997ce5c599d27a",
+      "imported_sha256": "e98ee41ea1cff342dbb6cc7b48e181f106b1bdf8dd383e70de997ce5c599d27a"
+    },
+    "cv_machine/native/FakesAssemblies/ECCore.1.0.0.0.Fakes.xml": {
+      "source": "verification/unified-entry-20261209/production-build/FakesAssemblies/ECCore.1.0.0.0.Fakes.xml",
+      "source_sha256": "679923d1f42fb0589bc97aa571c1a1a6f319191afe420b2e92a5e59d363a14cc",
+      "imported_sha256": "679923d1f42fb0589bc97aa571c1a1a6f319191afe420b2e92a5e59d363a14cc"
+    },
+    "cv_machine/native/Frm三工位移液模组.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm三工位移液模组.Designer.cs",
+      "source_sha256": "42da196eebf022f9ca68d5d95d5ac35fba560e846ed7ec76b64c1bfe239bf900",
+      "imported_sha256": "42da196eebf022f9ca68d5d95d5ac35fba560e846ed7ec76b64c1bfe239bf900"
+    },
+    "cv_machine/native/Frm三工位移液模组.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm三工位移液模组.cs",
+      "source_sha256": "74b7f36fe1c6291b08fed7a11779f1e27e4c77bf8a6406906a779081175d65e4",
+      "imported_sha256": "74b7f36fe1c6291b08fed7a11779f1e27e4c77bf8a6406906a779081175d65e4"
+    },
+    "cv_machine/native/Frm三工位移液模组.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm三工位移液模组.resx",
+      "source_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa",
+      "imported_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa"
+    },
+    "cv_machine/native/Frm主界面.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm主界面.Designer.cs",
+      "source_sha256": "03f8c3cc47cc6a95f6d2a61ba4ae3afc818784e89b1027867008da703ecad591",
+      "imported_sha256": "03f8c3cc47cc6a95f6d2a61ba4ae3afc818784e89b1027867008da703ecad591"
+    },
+    "cv_machine/native/Frm主界面.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm主界面.cs",
+      "source_sha256": "aa753d0d3c858546b19ba4d25d27290ad91b2dfbb99272100796b56f9710ea3b",
+      "imported_sha256": "aa753d0d3c858546b19ba4d25d27290ad91b2dfbb99272100796b56f9710ea3b"
+    },
+    "cv_machine/native/Frm主界面.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm主界面.resx",
+      "source_sha256": "102ff82c36658619f5112defbd9a996d464a9c610570aa8a52ad228c1e7d6ecd",
+      "imported_sha256": "102ff82c36658619f5112defbd9a996d464a9c610570aa8a52ad228c1e7d6ecd"
+    },
+    "cv_machine/native/Frm分析仪.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm分析仪.Designer.cs",
+      "source_sha256": "966565beb68945bfe98b5947098c91f3a49a48aa511e836aced9b59f8390d448",
+      "imported_sha256": "966565beb68945bfe98b5947098c91f3a49a48aa511e836aced9b59f8390d448"
+    },
+    "cv_machine/native/Frm分析仪.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm分析仪.cs",
+      "source_sha256": "e1181c7c99c412feeaee07b8d1139e770b8cc9d99149179e37071f7f17e18499",
+      "imported_sha256": "e1181c7c99c412feeaee07b8d1139e770b8cc9d99149179e37071f7f17e18499"
+    },
+    "cv_machine/native/Frm分析仪.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm分析仪.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/Frm单工位加液.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm单工位加液.Designer.cs",
+      "source_sha256": "2425b24ec7fae629ffc5332957b9821d533f59c6f136c38cf49c87655b234680",
+      "imported_sha256": "2425b24ec7fae629ffc5332957b9821d533f59c6f136c38cf49c87655b234680"
+    },
+    "cv_machine/native/Frm单工位加液.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm单工位加液.cs",
+      "source_sha256": "d9b36d152153a128d0fb3d56edfa641f49081f08a24b86a2c4d492dcbfebd85f",
+      "imported_sha256": "d9b36d152153a128d0fb3d56edfa641f49081f08a24b86a2c4d492dcbfebd85f"
+    },
+    "cv_machine/native/Frm单工位加液.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm单工位加液.resx",
+      "source_sha256": "bf97e7150831beb64df42ca109a46d846610a1697e637eeec33a5adb39415d60",
+      "imported_sha256": "bf97e7150831beb64df42ca109a46d846610a1697e637eeec33a5adb39415d60"
+    },
+    "cv_machine/native/Frm固体加样仪.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm固体加样仪.Designer.cs",
+      "source_sha256": "7e6768e442f02072d4421950fac881d720c7454778d72264be840a695abe5884",
+      "imported_sha256": "7e6768e442f02072d4421950fac881d720c7454778d72264be840a695abe5884"
+    },
+    "cv_machine/native/Frm固体加样仪.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm固体加样仪.cs",
+      "source_sha256": "af53b7fc8f458208c85d8ba73c05f275f8168deeb020ce1ad8ddae46386a644f",
+      "imported_sha256": "af53b7fc8f458208c85d8ba73c05f275f8168deeb020ce1ad8ddae46386a644f"
+    },
+    "cv_machine/native/Frm固体加样仪.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm固体加样仪.resx",
+      "source_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa",
+      "imported_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa"
+    },
+    "cv_machine/native/Frm机械臂.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm机械臂.Designer.cs",
+      "source_sha256": "b774362786f5fe68bf884160be53f223e4e705f4f86598df3f16484188f85d65",
+      "imported_sha256": "b774362786f5fe68bf884160be53f223e4e705f4f86598df3f16484188f85d65"
+    },
+    "cv_machine/native/Frm机械臂.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm机械臂.cs",
+      "source_sha256": "de233fc53558107ab152906447836bfbd700a4a295612b3ef059f8f5fb94d88f",
+      "imported_sha256": "de233fc53558107ab152906447836bfbd700a4a295612b3ef059f8f5fb94d88f"
+    },
+    "cv_machine/native/Frm机械臂.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm机械臂.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/Frm机械臂设置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm机械臂设置.Designer.cs",
+      "source_sha256": "496b0a33a847b594f8acdc99563706ea8e26356c525ab8a72f97c9c8fa2468d6",
+      "imported_sha256": "496b0a33a847b594f8acdc99563706ea8e26356c525ab8a72f97c9c8fa2468d6"
+    },
+    "cv_machine/native/Frm机械臂设置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm机械臂设置.cs",
+      "source_sha256": "f4ff7e1a6028baf84564591e092eac9062a48ed5cec206ae89ecf895b79e1c4e",
+      "imported_sha256": "f4ff7e1a6028baf84564591e092eac9062a48ed5cec206ae89ecf895b79e1c4e"
+    },
+    "cv_machine/native/Frm机械臂设置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm机械臂设置.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/Frm样粉瓶.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm样粉瓶.Designer.cs",
+      "source_sha256": "e6c2dc545bb38e6e2a32248ea796e0aef00fb313cfa9f4fb0f0a759581afa6b9",
+      "imported_sha256": "e6c2dc545bb38e6e2a32248ea796e0aef00fb313cfa9f4fb0f0a759581afa6b9"
+    },
+    "cv_machine/native/Frm样粉瓶.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm样粉瓶.cs",
+      "source_sha256": "2e3ac7b073eff15a88215dd84c08a1b42262c7e99a302a16bd6be64ab8e8b276",
+      "imported_sha256": "2e3ac7b073eff15a88215dd84c08a1b42262c7e99a302a16bd6be64ab8e8b276"
+    },
+    "cv_machine/native/Frm样粉瓶.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm样粉瓶.resx",
+      "source_sha256": "2ff164723c5330854f32a1241ee561c0f34c966b5336519b58cd48a21e138a89",
+      "imported_sha256": "2ff164723c5330854f32a1241ee561c0f34c966b5336519b58cd48a21e138a89"
+    },
+    "cv_machine/native/Frm液路选择.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm液路选择.Designer.cs",
+      "source_sha256": "2db2a4056208d21ebb81920ce43960cca9fd303f21e02e16905ac9b3e6d57a45",
+      "imported_sha256": "2db2a4056208d21ebb81920ce43960cca9fd303f21e02e16905ac9b3e6d57a45"
+    },
+    "cv_machine/native/Frm液路选择.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm液路选择.cs",
+      "source_sha256": "a5bb9aebd0a5e838a10646472d333cc20d78afa3500bc31829256bdd387fcb2d",
+      "imported_sha256": "a5bb9aebd0a5e838a10646472d333cc20d78afa3500bc31829256bdd387fcb2d"
+    },
+    "cv_machine/native/Frm液路选择.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm液路选择.resx",
+      "source_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa",
+      "imported_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa"
+    },
+    "cv_machine/native/Frm滑台.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm滑台.Designer.cs",
+      "source_sha256": "a702d6b9b5f9c3d4bfd53a0e658920d479e46d73e4ed69ce456cd3ba64c79817",
+      "imported_sha256": "a702d6b9b5f9c3d4bfd53a0e658920d479e46d73e4ed69ce456cd3ba64c79817"
+    },
+    "cv_machine/native/Frm滑台.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm滑台.cs",
+      "source_sha256": "d11549b74453e4513f66bc31cff38d881ca832b36bf6f17d2ee249816a12eac3",
+      "imported_sha256": "d11549b74453e4513f66bc31cff38d881ca832b36bf6f17d2ee249816a12eac3"
+    },
+    "cv_machine/native/Frm滑台.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm滑台.resx",
+      "source_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa",
+      "imported_sha256": "bcb1c5382f62ca4322dde19689fabf1ff1df010dad0e6282396860aff56c71aa"
+    },
+    "cv_machine/native/Frm粉桶架.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm粉桶架.Designer.cs",
+      "source_sha256": "3c1b218fa4cc836af8a876ab9abef6b50d949b106319d44eac4028e722d769a2",
+      "imported_sha256": "3c1b218fa4cc836af8a876ab9abef6b50d949b106319d44eac4028e722d769a2"
+    },
+    "cv_machine/native/Frm粉桶架.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm粉桶架.cs",
+      "source_sha256": "b4a112ac68465546276e6ec174ab8c2cc208341f9d5915e38a1e86331018dd70",
+      "imported_sha256": "b4a112ac68465546276e6ec174ab8c2cc208341f9d5915e38a1e86331018dd70"
+    },
+    "cv_machine/native/Frm粉桶架.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm粉桶架.resx",
+      "source_sha256": "3ab02d78bc433583583ed72687a759bc08b54ce405fbd0c73a795ab8efdd0b62",
+      "imported_sha256": "3ab02d78bc433583583ed72687a759bc08b54ce405fbd0c73a795ab8efdd0b62"
+    },
+    "cv_machine/native/Frm系统设置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm系统设置.Designer.cs",
+      "source_sha256": "65a43ee52ce02f4622e188cebd57240b0227113579c94cd3751c0bcda3250fb5",
+      "imported_sha256": "65a43ee52ce02f4622e188cebd57240b0227113579c94cd3751c0bcda3250fb5"
+    },
+    "cv_machine/native/Frm系统设置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm系统设置.cs",
+      "source_sha256": "f37d9f2b8c8becee931abe4a58bd33133c5896e696c38c072dd9e89b8fe73a3e",
+      "imported_sha256": "f37d9f2b8c8becee931abe4a58bd33133c5896e696c38c072dd9e89b8fe73a3e"
+    },
+    "cv_machine/native/Frm系统设置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm系统设置.resx",
+      "source_sha256": "7dcb9033774f1e33ecb41778d46588194dfa28f0b8b7eee4451b538329bf65c3",
+      "imported_sha256": "7dcb9033774f1e33ecb41778d46588194dfa28f0b8b7eee4451b538329bf65c3"
+    },
+    "cv_machine/native/Frm金属浴.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm金属浴.Designer.cs",
+      "source_sha256": "e9ebb7bef56337044e6aca58d18fda675569c37a480fb38e286043fb0a88fb45",
+      "imported_sha256": "e9ebb7bef56337044e6aca58d18fda675569c37a480fb38e286043fb0a88fb45"
+    },
+    "cv_machine/native/Frm金属浴.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Frm金属浴.cs",
+      "source_sha256": "7153c5d09b474009cf94cf61ec363b0c03cdfae7664f47ce7d9697ab753a9b24",
+      "imported_sha256": "7153c5d09b474009cf94cf61ec363b0c03cdfae7664f47ce7d9697ab753a9b24"
+    },
+    "cv_machine/native/Frm金属浴.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Frm金属浴.resx",
+      "source_sha256": "906da0cdda73d516363e7baf7ad8aa62c67e2625f6be59b772c9184f362d7c31",
+      "imported_sha256": "906da0cdda73d516363e7baf7ad8aa62c67e2625f6be59b772c9184f362d7c31"
+    },
+    "cv_machine/native/GuiStartup.cs": {
+      "source": "verification/unified-entry-20261209/production-build/GuiStartup.cs",
+      "source_sha256": "aafaca97f288c15a98df552f7ea3807abb795f312f2c7ea19c2c9e28c8a9517a",
+      "imported_sha256": "aafaca97f288c15a98df552f7ea3807abb795f312f2c7ea19c2c9e28c8a9517a"
+    },
+    "cv_machine/native/Modbus.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Modbus.cs",
+      "source_sha256": "df38135eb3a01a558434ffdcd4986a3079f8852ed7fd96929e5f106ea867ce16",
+      "imported_sha256": "df38135eb3a01a558434ffdcd4986a3079f8852ed7fd96929e5f106ea867ce16"
+    },
+    "cv_machine/native/ModbusTCP.cs": {
+      "source": "verification/unified-entry-20261209/production-build/ModbusTCP.cs",
+      "source_sha256": "a31d72ddb6a8da2f446404500493dd6630ae2d20f78fdba9d8bc739bab48220a",
+      "imported_sha256": "a31d72ddb6a8da2f446404500493dd6630ae2d20f78fdba9d8bc739bab48220a"
+    },
+    "cv_machine/native/OperatorControl.cs": {
+      "source": "verification/unified-entry-20261209/production-build/OperatorControl.cs",
+      "source_sha256": "da6408c85e5334f0937b0557fd466aa7f5513853ecc4d48efaa33eae01712d33",
+      "imported_sha256": "da6408c85e5334f0937b0557fd466aa7f5513853ecc4d48efaa33eae01712d33"
+    },
+    "cv_machine/native/Priorityqueue.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Priorityqueue.cs",
+      "source_sha256": "23efb4c89aeccdc03fffb01ee1eacf847d5abdcc71d375e5e67f2a8eeb0d49ed",
+      "imported_sha256": "23efb4c89aeccdc03fffb01ee1eacf847d5abdcc71d375e5e67f2a8eeb0d49ed"
+    },
+    "cv_machine/native/Program.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Program.cs",
+      "source_sha256": "221cbac46b3ba93a799a6030be7509826ae8ef76d01caa50516a23084a11103c",
+      "imported_sha256": "221cbac46b3ba93a799a6030be7509826ae8ef76d01caa50516a23084a11103c"
+    },
+    "cv_machine/native/Properties/AssemblyInfo.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Properties/AssemblyInfo.cs",
+      "source_sha256": "623842d9eb6143c583683d12a33b372d164ab0b1ee429b90cde32f29e3c887b1",
+      "imported_sha256": "623842d9eb6143c583683d12a33b372d164ab0b1ee429b90cde32f29e3c887b1"
+    },
+    "cv_machine/native/Properties/Resources.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Properties/Resources.Designer.cs",
+      "source_sha256": "3fdb1ae887609c23a31a66eb1af8c50843addcb243897deb75cf7a42821689f6",
+      "imported_sha256": "3fdb1ae887609c23a31a66eb1af8c50843addcb243897deb75cf7a42821689f6"
+    },
+    "cv_machine/native/Properties/Resources.resx": {
+      "source": "verification/unified-entry-20261209/production-build/Properties/Resources.resx",
+      "source_sha256": "f2eabdb631f7a1e18b0798360ed76dc9e8c2b0f820c73b975ee55704f75c9baa",
+      "imported_sha256": "f2eabdb631f7a1e18b0798360ed76dc9e8c2b0f820c73b975ee55704f75c9baa"
+    },
+    "cv_machine/native/Properties/Settings.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Properties/Settings.Designer.cs",
+      "source_sha256": "1ec43ea897b10a1c3fdc9a6f6c1075e0a72a53ce59ca61b0db83bb9743b70102",
+      "imported_sha256": "1ec43ea897b10a1c3fdc9a6f6c1075e0a72a53ce59ca61b0db83bb9743b70102"
+    },
+    "cv_machine/native/Properties/Settings.settings": {
+      "source": "verification/unified-entry-20261209/production-build/Properties/Settings.settings",
+      "source_sha256": "f6a4290723520caddd934b8800319c7ca6cc7eeab647059ec89b7a13b1513265",
+      "imported_sha256": "f6a4290723520caddd934b8800319c7ca6cc7eeab647059ec89b7a13b1513265"
+    },
+    "cv_machine/native/Protocol.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Protocol.cs",
+      "source_sha256": "f2d9b2cf636fd4e2c828d248b70176bcc4920ae0001ead7baf106ac772efc42b",
+      "imported_sha256": "f2d9b2cf636fd4e2c828d248b70176bcc4920ae0001ead7baf106ac772efc42b"
+    },
+    "cv_machine/native/Resources/image@1x.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/image@1x.png",
+      "source_sha256": "52e46f8c8af05d4c5195abd48f4dde6597087c940b8eb09add4887d4300ffc48",
+      "imported_sha256": "52e46f8c8af05d4c5195abd48f4dde6597087c940b8eb09add4887d4300ffc48"
+    },
+    "cv_machine/native/Resources/主界面.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/主界面.png",
+      "source_sha256": "1a6e4f2dbeb1b9d71db0eec8f62ff6fdd1f41c9d17fe3737a21243d454661b22",
+      "imported_sha256": "1a6e4f2dbeb1b9d71db0eec8f62ff6fdd1f41c9d17fe3737a21243d454661b22"
+    },
+    "cv_machine/native/Resources/切图 15.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 15.png",
+      "source_sha256": "4a0300ce01b4633e939376a84aada05260406a5baa74ea9ca5d94f38dfd572d3",
+      "imported_sha256": "4a0300ce01b4633e939376a84aada05260406a5baa74ea9ca5d94f38dfd572d3"
+    },
+    "cv_machine/native/Resources/切图 16.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 16.png",
+      "source_sha256": "d2001f9806278c119cd30cce3489e287c158b7213945d688f59a83224de430a0",
+      "imported_sha256": "d2001f9806278c119cd30cce3489e287c158b7213945d688f59a83224de430a0"
+    },
+    "cv_machine/native/Resources/切图 17.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 17.png",
+      "source_sha256": "97aeb084860ec3e85b27537697c9c17c02709fa55f349505a01c8f480bfe7563",
+      "imported_sha256": "97aeb084860ec3e85b27537697c9c17c02709fa55f349505a01c8f480bfe7563"
+    },
+    "cv_machine/native/Resources/切图 18.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 18.png",
+      "source_sha256": "5efc5d1fe952711ba898f68beed7d682078867ece8681a7ee6c4979ad49a2465",
+      "imported_sha256": "5efc5d1fe952711ba898f68beed7d682078867ece8681a7ee6c4979ad49a2465"
+    },
+    "cv_machine/native/Resources/切图 19.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 19.png",
+      "source_sha256": "75b025bfda29c9dc0da86c80222d10b914575fa97c76d6924dff409957b38518",
+      "imported_sha256": "75b025bfda29c9dc0da86c80222d10b914575fa97c76d6924dff409957b38518"
+    },
+    "cv_machine/native/Resources/切图 20.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 20.png",
+      "source_sha256": "c953ac4d4b83d2bbb0917b404085f3aa401ed3cb85d97e0e5ef2b87378b6c528",
+      "imported_sha256": "c953ac4d4b83d2bbb0917b404085f3aa401ed3cb85d97e0e5ef2b87378b6c528"
+    },
+    "cv_machine/native/Resources/切图 21.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 21.png",
+      "source_sha256": "2e77f15a633c5bf2f4d690f3c211b6741539986f11e6699cc59db2861ee0b9f1",
+      "imported_sha256": "2e77f15a633c5bf2f4d690f3c211b6741539986f11e6699cc59db2861ee0b9f1"
+    },
+    "cv_machine/native/Resources/切图 22.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 22.png",
+      "source_sha256": "656eeb432b04c25e84979086d5213c882643b8dcb334ab24945a31604d791ec0",
+      "imported_sha256": "656eeb432b04c25e84979086d5213c882643b8dcb334ab24945a31604d791ec0"
+    },
+    "cv_machine/native/Resources/切图 23 (1).png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 23 (1).png",
+      "source_sha256": "91d42d1a915a79cfc4f3c41997a4fcba73ec95c9a69bebe30a28eeeef456c6a0",
+      "imported_sha256": "91d42d1a915a79cfc4f3c41997a4fcba73ec95c9a69bebe30a28eeeef456c6a0"
+    },
+    "cv_machine/native/Resources/切图 23 (1)1.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 23 (1)1.png",
+      "source_sha256": "91d42d1a915a79cfc4f3c41997a4fcba73ec95c9a69bebe30a28eeeef456c6a0",
+      "imported_sha256": "91d42d1a915a79cfc4f3c41997a4fcba73ec95c9a69bebe30a28eeeef456c6a0"
+    },
+    "cv_machine/native/Resources/切图 23.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 23.png",
+      "source_sha256": "7ec200b20e2f9de1e48e4583e004f220ee40303c5d0d5348cdb7c44e3b193650",
+      "imported_sha256": "7ec200b20e2f9de1e48e4583e004f220ee40303c5d0d5348cdb7c44e3b193650"
+    },
+    "cv_machine/native/Resources/切图 24 (1).png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 24 (1).png",
+      "source_sha256": "18d7396f368d32fb47dd0adafcb20fdde974accd9c4524a5d29543b25583a28e",
+      "imported_sha256": "18d7396f368d32fb47dd0adafcb20fdde974accd9c4524a5d29543b25583a28e"
+    },
+    "cv_machine/native/Resources/切图 24.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 24.png",
+      "source_sha256": "85ae5c048c3bc3f4b3dacd943a2a0ffe62fe02cbd57a7f73fe87c3146902a007",
+      "imported_sha256": "85ae5c048c3bc3f4b3dacd943a2a0ffe62fe02cbd57a7f73fe87c3146902a007"
+    },
+    "cv_machine/native/Resources/切图 40.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 40.png",
+      "source_sha256": "b4f6bc2e7fb8fd9d65c5505d3b55e9bd59d7d349a12357709f40abc3bec865b3",
+      "imported_sha256": "b4f6bc2e7fb8fd9d65c5505d3b55e9bd59d7d349a12357709f40abc3bec865b3"
+    },
+    "cv_machine/native/Resources/切图 42.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 42.png",
+      "source_sha256": "d34959ba5b16ae3a6acc3379c16a10104d8544dc8e6b1e634f533f4252ffb3a3",
+      "imported_sha256": "d34959ba5b16ae3a6acc3379c16a10104d8544dc8e6b1e634f533f4252ffb3a3"
+    },
+    "cv_machine/native/Resources/切图 43.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 43.png",
+      "source_sha256": "1ab2a38afc5645172f7df984748fe0f70fd5d66ef240d1bd454f8d636b5dfdec",
+      "imported_sha256": "1ab2a38afc5645172f7df984748fe0f70fd5d66ef240d1bd454f8d636b5dfdec"
+    },
+    "cv_machine/native/Resources/切图 44.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 44.png",
+      "source_sha256": "c9b017aabbc8401e3202e53c96d804308aa26d1a6426f803df0d850c28391a81",
+      "imported_sha256": "c9b017aabbc8401e3202e53c96d804308aa26d1a6426f803df0d850c28391a81"
+    },
+    "cv_machine/native/Resources/切图 52@1x.jpg": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/切图 52@1x.jpg",
+      "source_sha256": "134281a85ec762fb74a734a28d294df17861882107f8b7784ddd5b5114de04d4",
+      "imported_sha256": "134281a85ec762fb74a734a28d294df17861882107f8b7784ddd5b5114de04d4"
+    },
+    "cv_machine/native/Resources/模型@1x.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/模型@1x.png",
+      "source_sha256": "ee0fcfab64d98542965604f36c0af8b0b6d2f6e630ef669107792df7fd74e803",
+      "imported_sha256": "ee0fcfab64d98542965604f36c0af8b0b6d2f6e630ef669107792df7fd74e803"
+    },
+    "cv_machine/native/Resources/滑台.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/滑台.png",
+      "source_sha256": "7c705e92967bc976654070a20116b8a19fd053bc0f87ae79f7c7a091c22f0086",
+      "imported_sha256": "7c705e92967bc976654070a20116b8a19fd053bc0f87ae79f7c7a091c22f0086"
+    },
+    "cv_machine/native/Resources/边框@1x1.png": {
+      "source": "verification/unified-entry-20261209/production-build/Resources/边框@1x1.png",
+      "source_sha256": "21e2d4646d76319e0eabb2732cba10f33641f74ca2906f84ce4be96cb553c8af",
+      "imported_sha256": "21e2d4646d76319e0eabb2732cba10f33641f74ca2906f84ce4be96cb553c8af"
+    },
+    "cv_machine/native/Setting.cs": {
+      "source": "verification/unified-entry-20261209/production-build/Setting.cs",
+      "source_sha256": "e7a6e4a34bb7224fef761bc6128e951fd9e12e9acaf24ea67c9734782c9f9f4c",
+      "imported_sha256": "e7a6e4a34bb7224fef761bc6128e951fd9e12e9acaf24ea67c9734782c9f9f4c"
+    },
+    "cv_machine/native/SupervisorUi.cs": {
+      "source": "verification/unified-entry-20261209/production-build/SupervisorUi.cs",
+      "source_sha256": "549b1fe2f513b02e929b4c59fddf0ea47d3a040dccc7d37fb1c08b407d6dbdae",
+      "imported_sha256": "549b1fe2f513b02e929b4c59fddf0ea47d3a040dccc7d37fb1c08b407d6dbdae"
+    },
+    "cv_machine/native/agent-integration-provenance.json": {
+      "source": "verification/unified-entry-20261209/production-build/agent-integration-provenance.json",
+      "source_sha256": "6d314d41fe1e857ac20cf3884c59296547424576115848509ce7db8fe132c796",
+      "imported_sha256": "6d314d41fe1e857ac20cf3884c59296547424576115848509ce7db8fe132c796"
+    },
+    "cv_machine/native/model_metadata.json": {
+      "source": "verification/unified-entry-20261209/production-build/model_metadata.json",
+      "source_sha256": "617b1f1e19b260db8fb76f6f34196ba7b1cdf074b3bdc96fb2d0d9eed8d3c236",
+      "imported_sha256": "617b1f1e19b260db8fb76f6f34196ba7b1cdf074b3bdc96fb2d0d9eed8d3c236"
+    },
+    "cv_machine/native/vision_inference.py": {
+      "source": "verification/unified-entry-20261209/production-build/vision_inference.py",
+      "source_sha256": "1a80657fc06dc35415f10521ee51da1ab0bb189e8b1fca342f94d2d737e85fa8",
+      "imported_sha256": "1a80657fc06dc35415f10521ee51da1ab0bb189e8b1fca342f94d2d737e85fa8"
+    },
+    "cv_machine/native/vision_labels.txt": {
+      "source": "verification/unified-entry-20261209/production-build/vision_labels.txt",
+      "source_sha256": "8c80d1dfc8eab2b6beb1bd47437271472956bcfd9fa7c1b222232df2d6f57d35",
+      "imported_sha256": "8c80d1dfc8eab2b6beb1bd47437271472956bcfd9fa7c1b222232df2d6f57d35"
+    },
+    "cv_machine/native/vision_requirements.txt": {
+      "source": "verification/unified-entry-20261209/production-build/vision_requirements.txt",
+      "source_sha256": "2791e782add1632742971e663586bf525e8660fc44898ce8b635ff43aeb6f16c",
+      "imported_sha256": "2791e782add1632742971e663586bf525e8660fc44898ce8b635ff43aeb6f16c"
+    },
+    "cv_machine/native/三工位抽液设置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/三工位抽液设置.Designer.cs",
+      "source_sha256": "5829aa39f73fddffed12dd1e724948ef2750fb00efb99f50fe8d607f7786876b",
+      "imported_sha256": "5829aa39f73fddffed12dd1e724948ef2750fb00efb99f50fe8d607f7786876b"
+    },
+    "cv_machine/native/三工位抽液设置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/三工位抽液设置.cs",
+      "source_sha256": "1c476c01e1d117a8fbf0a9b02cc27773689e0729e6b580ae3c09561e97113b9f",
+      "imported_sha256": "1c476c01e1d117a8fbf0a9b02cc27773689e0729e6b580ae3c09561e97113b9f"
+    },
+    "cv_machine/native/三工位抽液设置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/三工位抽液设置.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/三工位舵机与升降配置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/三工位舵机与升降配置.Designer.cs",
+      "source_sha256": "ce4f4f9f4e25ed9fed4f13e63eba2958ac8db5a96f1d19d1b82174d4ad9f45f4",
+      "imported_sha256": "ce4f4f9f4e25ed9fed4f13e63eba2958ac8db5a96f1d19d1b82174d4ad9f45f4"
+    },
+    "cv_machine/native/三工位舵机与升降配置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/三工位舵机与升降配置.cs",
+      "source_sha256": "69a315ea273cefe08a2910685a09bd1ae1a2c9a6f17710aa1796d97a47ea3c5c",
+      "imported_sha256": "69a315ea273cefe08a2910685a09bd1ae1a2c9a6f17710aa1796d97a47ea3c5c"
+    },
+    "cv_machine/native/三工位舵机与升降配置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/三工位舵机与升降配置.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/其他机械臂点位设置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/其他机械臂点位设置.Designer.cs",
+      "source_sha256": "471b1a6339a8ed73e03d1371ab11836e7eacd67800e560e291d84dbe12b5f87c",
+      "imported_sha256": "471b1a6339a8ed73e03d1371ab11836e7eacd67800e560e291d84dbe12b5f87c"
+    },
+    "cv_machine/native/其他机械臂点位设置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/其他机械臂点位设置.cs",
+      "source_sha256": "e7d426ef35af3bf61522f958ed51edf1334b2e1cac70a3c235174809eb01929c",
+      "imported_sha256": "e7d426ef35af3bf61522f958ed51edf1334b2e1cac70a3c235174809eb01929c"
+    },
+    "cv_machine/native/其他机械臂点位设置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/其他机械臂点位设置.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/分析仪参数设置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/分析仪参数设置.Designer.cs",
+      "source_sha256": "9410a0c2bec9c3867147b9a4d9014a3b48783268bf80a748ba3347bbaa60f0da",
+      "imported_sha256": "9410a0c2bec9c3867147b9a4d9014a3b48783268bf80a748ba3347bbaa60f0da"
+    },
+    "cv_machine/native/分析仪参数设置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/分析仪参数设置.cs",
+      "source_sha256": "dca62272b564f142527879f540f6042c931bdcc579e9a82d7a9c6be8e59bfcb1",
+      "imported_sha256": "dca62272b564f142527879f540f6042c931bdcc579e9a82d7a9c6be8e59bfcb1"
+    },
+    "cv_machine/native/分析仪参数设置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/分析仪参数设置.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/切图 44.ico": {
+      "source": "verification/unified-entry-20261209/production-build/切图 44.ico",
+      "source_sha256": "0b71a4b41240f406c016b8aa07e16289c8d1c2da012880d79f3a7d286da09371",
+      "imported_sha256": "0b71a4b41240f406c016b8aa07e16289c8d1c2da012880d79f3a7d286da09371"
+    },
+    "cv_machine/native/单多工位加液设置界面.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/单多工位加液设置界面.Designer.cs",
+      "source_sha256": "2d39333da5f6cfa54429843f36fc8a4a0229eff2800001d256cadf71cc22ad85",
+      "imported_sha256": "2d39333da5f6cfa54429843f36fc8a4a0229eff2800001d256cadf71cc22ad85"
+    },
+    "cv_machine/native/单多工位加液设置界面.cs": {
+      "source": "verification/unified-entry-20261209/production-build/单多工位加液设置界面.cs",
+      "source_sha256": "e6946ef51298b0e9889f6ef0d41aa0dad39e195cd16d891615931dbc5b32937d",
+      "imported_sha256": "e6946ef51298b0e9889f6ef0d41aa0dad39e195cd16d891615931dbc5b32937d"
+    },
+    "cv_machine/native/单多工位加液设置界面.resx": {
+      "source": "verification/unified-entry-20261209/production-build/单多工位加液设置界面.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/多工位设置界面.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/多工位设置界面.Designer.cs",
+      "source_sha256": "77fd1a46ceb17b50128bad879705a2264758ae350f94dc84eaa654fa5bac7198",
+      "imported_sha256": "77fd1a46ceb17b50128bad879705a2264758ae350f94dc84eaa654fa5bac7198"
+    },
+    "cv_machine/native/多工位设置界面.cs": {
+      "source": "verification/unified-entry-20261209/production-build/多工位设置界面.cs",
+      "source_sha256": "3f2bbf9aaf5daaf233e18fa8038c08036d2b2130a83138ca22dc0f72338969aa",
+      "imported_sha256": "3f2bbf9aaf5daaf233e18fa8038c08036d2b2130a83138ca22dc0f72338969aa"
+    },
+    "cv_machine/native/多工位设置界面.resx": {
+      "source": "verification/unified-entry-20261209/production-build/多工位设置界面.resx",
+      "source_sha256": "ae328a52b3bf1f237e62b322ad914b1c723041b6855025465de3f84bf47cd15f",
+      "imported_sha256": "ae328a52b3bf1f237e62b322ad914b1c723041b6855025465de3f84bf47cd15f"
+    },
+    "cv_machine/native/批量处理队列.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/批量处理队列.Designer.cs",
+      "source_sha256": "f6407ba9a5a8a7a2229db25615b3b29ae8da319444b9bb27d3ae701974da64af",
+      "imported_sha256": "f6407ba9a5a8a7a2229db25615b3b29ae8da319444b9bb27d3ae701974da64af"
+    },
+    "cv_machine/native/批量处理队列.cs": {
+      "source": "verification/unified-entry-20261209/production-build/批量处理队列.cs",
+      "source_sha256": "48bb7b9ceacf4e9038e94b330037eb85abbc57efcee09648d949fa76b8d724a1",
+      "imported_sha256": "48bb7b9ceacf4e9038e94b330037eb85abbc57efcee09648d949fa76b8d724a1"
+    },
+    "cv_machine/native/批量处理队列.resx": {
+      "source": "verification/unified-entry-20261209/production-build/批量处理队列.resx",
+      "source_sha256": "75786345585e8b940b6d7a86155cf94314a87e7ef9aa3b2f18413ee29ea8e8c5",
+      "imported_sha256": "75786345585e8b940b6d7a86155cf94314a87e7ef9aa3b2f18413ee29ea8e8c5"
+    },
+    "cv_machine/native/控制类/1-3工位加液.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/1-3工位加液.cs",
+      "source_sha256": "f456d1996d08e813aa3b425668b63849270ac91edab06aefcc96b7720c749ee1",
+      "imported_sha256": "f456d1996d08e813aa3b425668b63849270ac91edab06aefcc96b7720c749ee1"
+    },
+    "cv_machine/native/控制类/三通道分析服务.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/三通道分析服务.cs",
+      "source_sha256": "5e237d924ea78f7db4e85f4f286c773f0a4c6948e4dc196d97585ed7fa35c1ab",
+      "imported_sha256": "5e237d924ea78f7db4e85f4f286c773f0a4c6948e4dc196d97585ed7fa35c1ab"
+    },
+    "cv_machine/native/控制类/分析仪控制类.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/分析仪控制类.cs",
+      "source_sha256": "8bcaf57a8f38c0666531ab6289a17ccf71f3a965d464f847bc7ab0596402017e",
+      "imported_sha256": "8bcaf57a8f38c0666531ab6289a17ccf71f3a965d464f847bc7ab0596402017e"
+    },
+    "cv_machine/native/控制类/固体加样仪.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/固体加样仪.cs",
+      "source_sha256": "70c531b39673635395321c01ae6b1274971a1fbbe3894eae97e51984c534d496",
+      "imported_sha256": "70c531b39673635395321c01ae6b1274971a1fbbe3894eae97e51984c534d496"
+    },
+    "cv_machine/native/控制类/机械臂控制类.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/机械臂控制类.cs",
+      "source_sha256": "d5ee0898f8af7b674fadde6f9fe7930226b862c37150a62bb1b6e3d321050b60",
+      "imported_sha256": "d5ee0898f8af7b674fadde6f9fe7930226b862c37150a62bb1b6e3d321050b60"
+    },
+    "cv_machine/native/控制类/海康相机控制类.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/海康相机控制类.cs",
+      "source_sha256": "e7b51cc81fb014b588e8dbf773be0be9a29e6ece70cba70d11301d7c1c2c32f7",
+      "imported_sha256": "e7b51cc81fb014b588e8dbf773be0be9a29e6ece70cba70d11301d7c1c2c32f7"
+    },
+    "cv_machine/native/控制类/清洗模块控制.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/清洗模块控制.cs",
+      "source_sha256": "8a6f74954d84de8f892a0b657cab0fab287237af8ab686cf1df7c4f967d35230",
+      "imported_sha256": "8a6f74954d84de8f892a0b657cab0fab287237af8ab686cf1df7c4f967d35230"
+    },
+    "cv_machine/native/控制类/滑台.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/滑台.cs",
+      "source_sha256": "d19495679b1e82e4fcf056cbf5fec40cf4c19b267e22cfa80d0a3996e6fd0a17",
+      "imported_sha256": "d19495679b1e82e4fcf056cbf5fec40cf4c19b267e22cfa80d0a3996e6fd0a17"
+    },
+    "cv_machine/native/控制类/系统运行日志.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/系统运行日志.cs",
+      "source_sha256": "fa67d7e606527e72ea5a9ea0854c4988eb35da76ef01a99243dc2d102e96e276",
+      "imported_sha256": "fa67d7e606527e72ea5a9ea0854c4988eb35da76ef01a99243dc2d102e96e276"
+    },
+    "cv_machine/native/控制类/视觉识别服务.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/视觉识别服务.cs",
+      "source_sha256": "4614da32e7c71b172ee05818a39448b11690388e9c8e84aa30c1e788812dc575",
+      "imported_sha256": "4614da32e7c71b172ee05818a39448b11690388e9c8e84aa30c1e788812dc575"
+    },
+    "cv_machine/native/控制类/邮件通知服务.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/邮件通知服务.cs",
+      "source_sha256": "ea2c6d757b50bd61d1b54e1787e2a0e8364258235f27cd695794bf21acb5df6e",
+      "imported_sha256": "ea2c6d757b50bd61d1b54e1787e2a0e8364258235f27cd695794bf21acb5df6e"
+    },
+    "cv_machine/native/控制类/金属域控制类.cs": {
+      "source": "verification/unified-entry-20261209/production-build/控制类/金属域控制类.cs",
+      "source_sha256": "7563f376423d84e8f183d8d7273a410128fe60bd39f5839234b7eaff24738482",
+      "imported_sha256": "7563f376423d84e8f183d8d7273a410128fe60bd39f5839234b7eaff24738482"
+    },
+    "cv_machine/native/本次集成修改说明.md": {
+      "source": "verification/unified-entry-20261209/production-build/本次集成修改说明.md",
+      "source_sha256": "faefe3d2854976b1680382540063c4c9546afcd8c1b6d46e952ac5d20a104031",
+      "imported_sha256": "faefe3d2854976b1680382540063c4c9546afcd8c1b6d46e952ac5d20a104031"
+    },
+    "cv_machine/native/样粉瓶与粉桶架.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/样粉瓶与粉桶架.Designer.cs",
+      "source_sha256": "57fac33246e12b5b6a1457c5686f5afb427c9a1cd95ae2bfe6572bb9e27f3991",
+      "imported_sha256": "57fac33246e12b5b6a1457c5686f5afb427c9a1cd95ae2bfe6572bb9e27f3991"
+    },
+    "cv_machine/native/样粉瓶与粉桶架.cs": {
+      "source": "verification/unified-entry-20261209/production-build/样粉瓶与粉桶架.cs",
+      "source_sha256": "7aea3287af0f5dbf3b9e069980d3701373373d66ff353f53b9495fa4111fbcc6",
+      "imported_sha256": "7aea3287af0f5dbf3b9e069980d3701373373d66ff353f53b9495fa4111fbcc6"
+    },
+    "cv_machine/native/样粉瓶与粉桶架.resx": {
+      "source": "verification/unified-entry-20261209/production-build/样粉瓶与粉桶架.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/样粉瓶点位控制类.cs": {
+      "source": "verification/unified-entry-20261209/production-build/样粉瓶点位控制类.cs",
+      "source_sha256": "7d851f468c5cafe338cf3b7554a289ee9744d5d314d51d9eb55d1c172d697955",
+      "imported_sha256": "7d851f468c5cafe338cf3b7554a289ee9744d5d314d51d9eb55d1c172d697955"
+    },
+    "cv_machine/native/粉桶架放回点位.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/粉桶架放回点位.Designer.cs",
+      "source_sha256": "a99fac060b8df7560e8c9cd6faf9469c3e2849bd294aefb96ef726b368857f98",
+      "imported_sha256": "a99fac060b8df7560e8c9cd6faf9469c3e2849bd294aefb96ef726b368857f98"
+    },
+    "cv_machine/native/粉桶架放回点位.cs": {
+      "source": "verification/unified-entry-20261209/production-build/粉桶架放回点位.cs",
+      "source_sha256": "2e490e1b99d1f27ab2bcefb1f78a62a42535f4fa9ae2147dd9a1913bbaf6a85a",
+      "imported_sha256": "2e490e1b99d1f27ab2bcefb1f78a62a42535f4fa9ae2147dd9a1913bbaf6a85a"
+    },
+    "cv_machine/native/粉桶架放回点位.resx": {
+      "source": "verification/unified-entry-20261209/production-build/粉桶架放回点位.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/自动化CV测试平台.csproj": {
+      "source": "verification/unified-entry-20261209/production-build/自动化CV测试平台.csproj",
+      "source_sha256": "64e5c383f843ce1390caf3bce4d656144d16795d8c1f556e86d58a49da0a6934",
+      "imported_sha256": "c3051b4dae66b5f534f26e3eed74332df8742abf266cb3a1f35c44d45e524633",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/native/视觉与三通道功能配置说明.md": {
+      "source": "verification/unified-entry-20261209/production-build/视觉与三通道功能配置说明.md",
+      "source_sha256": "5a4306bbd1cac94e0fc0368c96238c53a8cdd669b6ccc5674c842bdd61a14503",
+      "imported_sha256": "5a4306bbd1cac94e0fc0368c96238c53a8cdd669b6ccc5674c842bdd61a14503"
+    },
+    "cv_machine/native/视觉配置追加项.ini": {
+      "source": "verification/unified-entry-20261209/production-build/视觉配置追加项.ini",
+      "source_sha256": "bdd9bec8e9251a6e995cb6a5c60c4d0bb1957808e1fce2b0191afb8fad9e0792",
+      "imported_sha256": "bdd9bec8e9251a6e995cb6a5c60c4d0bb1957808e1fce2b0191afb8fad9e0792"
+    },
+    "cv_machine/native/角度设置.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/角度设置.Designer.cs",
+      "source_sha256": "9359cd931d0b30d519f83aa7758e69c23dec47ac837e324e7d1a6929befa02f3",
+      "imported_sha256": "9359cd931d0b30d519f83aa7758e69c23dec47ac837e324e7d1a6929befa02f3"
+    },
+    "cv_machine/native/角度设置.cs": {
+      "source": "verification/unified-entry-20261209/production-build/角度设置.cs",
+      "source_sha256": "4360f94f1a469d63916cd41d53eba9af180a69a5201a92e068876de99d23c3cd",
+      "imported_sha256": "4360f94f1a469d63916cd41d53eba9af180a69a5201a92e068876de99d23c3cd"
+    },
+    "cv_machine/native/角度设置.resx": {
+      "source": "verification/unified-entry-20261209/production-build/角度设置.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/设置质量和精度.Designer.cs": {
+      "source": "verification/unified-entry-20261209/production-build/设置质量和精度.Designer.cs",
+      "source_sha256": "a0933e37512fc1c729f6bc31df05065ae1a508da8d1e52f4cc520795ef1d3201",
+      "imported_sha256": "a0933e37512fc1c729f6bc31df05065ae1a508da8d1e52f4cc520795ef1d3201"
+    },
+    "cv_machine/native/设置质量和精度.cs": {
+      "source": "verification/unified-entry-20261209/production-build/设置质量和精度.cs",
+      "source_sha256": "0064106803f3db1a4c7c856626078ef336c47c9fba52b49da2320eb6889332ab",
+      "imported_sha256": "0064106803f3db1a4c7c856626078ef336c47c9fba52b49da2320eb6889332ab"
+    },
+    "cv_machine/native/设置质量和精度.resx": {
+      "source": "verification/unified-entry-20261209/production-build/设置质量和精度.resx",
+      "source_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298",
+      "imported_sha256": "4363cd7d5b8671c72442ce1a1bfc10d64ebd24b2d718b54bd4fcd025e4967298"
+    },
+    "cv_machine/native/邮件通知配置追加项.ini": {
+      "source": "verification/unified-entry-20261209/production-build/邮件通知配置追加项.ini",
+      "source_sha256": "30a4c15052b72d91d145d5f133ecb3f1f9878f7db5fc82443769117d6a594b14",
+      "imported_sha256": "bcfa630186a559ccaadf56246f0f562b653c4e88b355ffa9206e6ee61831d0b7",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/native/金属域点位控制类.cs": {
+      "source": "verification/unified-entry-20261209/production-build/金属域点位控制类.cs",
+      "source_sha256": "39fa9112c89a6564c1aaad7881d6c97ebe4c2855bfc7520cc05a881c75420c5d",
+      "imported_sha256": "39fa9112c89a6564c1aaad7881d6c97ebe4c2855bfc7520cc05a881c75420c5d"
+    },
+    "cv_machine/scripts/Deploy-Remote.ps1": {
+      "source": "cv_machine/scripts/Deploy-Remote.ps1",
+      "source_sha256": "42868eaf0b2ba77d5d547e112cbcee236a68fce3ed7b9ba560e9d91eda872e88",
+      "imported_sha256": "42868eaf0b2ba77d5d547e112cbcee236a68fce3ed7b9ba560e9d91eda872e88"
+    },
+    "cv_machine/tests/LocalDeploymentHost.ps1": {
+      "source": "cv_machine/tests/LocalDeploymentHost.ps1",
+      "source_sha256": "fae54bfa84af715d9378f8c9c452099bd4e07efbe0050302c16afc2075b5274a",
+      "imported_sha256": "fae54bfa84af715d9378f8c9c452099bd4e07efbe0050302c16afc2075b5274a"
+    },
+    "cv_machine/tests/agent_child.py": {
+      "source": "verification/unified-entry-20261209/agent_child.py",
+      "source_sha256": "d89844bbb448d6220947d5e5b3c56d59e52e26a3f12b4edb76544d605b297820",
+      "imported_sha256": "ce83ecd22ac472cad026fea7f67ac083b576b519a919ada7edbbf533b98fd272",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/tests/conftest.py": {
+      "source": "cv_machine/tests/conftest.py",
+      "source_sha256": "44deb2968c0daebc6a30ef6cafb9500daa7119bd117eea4e68da303989a31c33",
+      "imported_sha256": "44deb2968c0daebc6a30ef6cafb9500daa7119bd117eea4e68da303989a31c33"
+    },
+    "cv_machine/tests/test_deploy.py": {
+      "source": "cv_machine/tests/test_deploy.py",
+      "source_sha256": "19ee0993987d99f8615255e6d2ab116a7e059bacdc8bba439bab3782dfda4c94",
+      "imported_sha256": "19ee0993987d99f8615255e6d2ab116a7e059bacdc8bba439bab3782dfda4c94"
+    },
+    "cv_machine/tests/test_deploy_end_to_end.py": {
+      "source": "cv_machine/tests/test_deploy_end_to_end.py",
+      "source_sha256": "0cee635e261b4e9600a80ffb27669ffad976d6f9bc039c81dc195e5e98a7863e",
+      "imported_sha256": "b546946229e9eed99b09da920fdeb812c791c176476eb4137746efb63f508f75",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/tests/test_deploy_entrypoint.py": {
+      "source": "cv_machine/tests/test_deploy_entrypoint.py",
+      "source_sha256": "ea765302f83ff3c26701c02aff763e1f178e9f730cbf1cc6a8607b48ba5cbad2",
+      "imported_sha256": "ecae3f9d9b364fc16a0642e92d3ddfe106d2bcc72e614563175f5a8d3042c9fe",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/tests/test_release_default.py": {
+      "source": "cv_machine/tests/test_release_default.py",
+      "source_sha256": "52f530b400d6dec13d337710e25f541b9f02229aff3a9ed2d9d422b6d6056de9",
+      "imported_sha256": "5b20c569ffe96497045a867ce9f9ef5432b364f2e235642d4358f981e48f88f9",
+      "adapted_for_collaboration": true
+    },
+    "cv_machine/tests/test_unified_entries.py": {
+      "source": "verification/unified-entry-20261209/test_entries.py",
+      "source_sha256": "dbc12e2d1c784526d031f485009960fe13b9cb6102300ad5ec4c244a4ccce16a",
+      "imported_sha256": "5fa6fd99e85ce2657b2a2c9e30a88b4382c4432dcbba027fb93319752f003576",
+      "adapted_for_collaboration": true
+    },
+    "cv_workbench/Experience-Pi.py": {
+      "source": "cv_workbench/Experience-Pi.py",
+      "source_sha256": "72960e487ff08bfccdc3fd32196ab6cdcdb7b553c4ad40d4bb208951622fa370",
+      "imported_sha256": "72960e487ff08bfccdc3fd32196ab6cdcdb7b553c4ad40d4bb208951622fa370"
+    },
+    "cv_workbench/__init__.py": {
+      "source": "cv_workbench/__init__.py",
+      "source_sha256": "0d19380b03a1452ab52ea388d2f69d9fe16f9b5c91196897089dd6d668df23e1",
+      "imported_sha256": "0d19380b03a1452ab52ea388d2f69d9fe16f9b5c91196897089dd6d668df23e1"
+    },
+    "cv_workbench/__main__.py": {
+      "source": "cv_workbench/__main__.py",
+      "source_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "imported_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    "cv_workbench/adapters/__init__.py": {
+      "source": "cv_workbench/adapters/__init__.py",
+      "source_sha256": "57ac68a5f7c7114fd402c3d2f04fe3cf330f0c0d1dbdfcaae40f168afccfab5d",
+      "imported_sha256": "57ac68a5f7c7114fd402c3d2f04fe3cf330f0c0d1dbdfcaae40f168afccfab5d"
+    },
+    "cv_workbench/adapters/local_process.py": {
+      "source": "cv_workbench/adapters/local_process.py",
+      "source_sha256": "50f4492b04ec2c29d2d05f9c3fc7ba7ee103e727404a3f0785bb0143ed221772",
+      "imported_sha256": "50f4492b04ec2c29d2d05f9c3fc7ba7ee103e727404a3f0785bb0143ed221772"
+    },
+    "cv_workbench/adapters/rpc.py": {
+      "source": "cv_workbench/adapters/rpc.py",
+      "source_sha256": "81efe12258f887312c63f7a46088a9efb0c5b18450981bde2043da6079b5e432",
+      "imported_sha256": "81efe12258f887312c63f7a46088a9efb0c5b18450981bde2043da6079b5e432"
+    },
+    "cv_workbench/adapters/simulated.py": {
+      "source": "cv_workbench/adapters/simulated.py",
+      "source_sha256": "ab4bc11ddc236d09fc625f837aa7ea64cc16567bf58824db37709f7c91e70e2a",
+      "imported_sha256": "ab4bc11ddc236d09fc625f837aa7ea64cc16567bf58824db37709f7c91e70e2a"
+    },
+    "cv_workbench/adapters/ssh.py": {
+      "source": "cv_workbench/adapters/ssh.py",
+      "source_sha256": "2f8804719d50ee65eed7a30fd05878761c6eb9cef7d23ed91bda0881861606a0",
+      "imported_sha256": "2f8804719d50ee65eed7a30fd05878761c6eb9cef7d23ed91bda0881861606a0"
+    },
+    "cv_workbench/analysis.py": {
+      "source": "cv_workbench/analysis.py",
+      "source_sha256": "db0f29da1a6191ffc4f28d8a0e2d1f580637dec03686d692b960cb9fbcc65f93",
+      "imported_sha256": "db0f29da1a6191ffc4f28d8a0e2d1f580637dec03686d692b960cb9fbcc65f93"
+    },
+    "cv_workbench/authorization.py": {
+      "source": "cv_workbench/authorization.py",
+      "source_sha256": "54f0400300e63d2f092572cf7c52b118a5caaf8304512aab64b7be61e911b67e",
+      "imported_sha256": "54f0400300e63d2f092572cf7c52b118a5caaf8304512aab64b7be61e911b67e"
+    },
+    "cv_workbench/autonomy.py": {
+      "source": "cv_workbench/autonomy.py",
+      "source_sha256": "5c7a919c3e48801909c88a3e670645041eb6bec756b00386eebc39374fc23da2",
+      "imported_sha256": "5c7a919c3e48801909c88a3e670645041eb6bec756b00386eebc39374fc23da2"
+    },
+    "cv_workbench/cli.py": {
+      "source": "cv_workbench/cli.py",
+      "source_sha256": "3a289c1f86046b9868b2e8c12c8c4cfac7dd60fa3f63617890be5ac56215fd4d",
+      "imported_sha256": "3a289c1f86046b9868b2e8c12c8c4cfac7dd60fa3f63617890be5ac56215fd4d"
+    },
+    "cv_workbench/collaboration.py": {
+      "source": "cv_workbench/collaboration.py",
+      "source_sha256": "38d95b6b3b652526ae94433fcce915eafd0880c526ca38a0831534e5004d4380",
+      "imported_sha256": "38d95b6b3b652526ae94433fcce915eafd0880c526ca38a0831534e5004d4380"
+    },
+    "cv_workbench/configure_ssh.py": {
+      "source": "cv_workbench/configure_ssh.py",
+      "source_sha256": "920dea61635c1a44017239cca00d780ae06b850dd0c91b91968e9defb7728133",
+      "imported_sha256": "920dea61635c1a44017239cca00d780ae06b850dd0c91b91968e9defb7728133"
+    },
+    "cv_workbench/contracts.py": {
+      "source": "cv_workbench/contracts.py",
+      "source_sha256": "fa9a75c84879261749d80d31cdce975e01d7fcd747a80cdfe5644b1abf9be3de",
+      "imported_sha256": "fa9a75c84879261749d80d31cdce975e01d7fcd747a80cdfe5644b1abf9be3de"
+    },
+    "cv_workbench/demo.py": {
+      "source": "cv_workbench/demo.py",
+      "source_sha256": "5996c1eef94a00c9eaa18dc063b0b9b0c98ce8934965679cda8ca19f01fdcc0e",
+      "imported_sha256": "5996c1eef94a00c9eaa18dc063b0b9b0c98ce8934965679cda8ca19f01fdcc0e"
+    },
+    "cv_workbench/errors.py": {
+      "source": "cv_workbench/errors.py",
+      "source_sha256": "2e52f13459402e29942520e764a7cdee7a0dccf128598477e6f678597f55822f",
+      "imported_sha256": "2e52f13459402e29942520e764a7cdee7a0dccf128598477e6f678597f55822f"
+    },
+    "cv_workbench/event_stream.py": {
+      "source": "cv_workbench/event_stream.py",
+      "source_sha256": "0ba16438e5c8120a0f42da0c0d9f6d4c494f242ab5b6a9143b23cb86a8a63773",
+      "imported_sha256": "0ba16438e5c8120a0f42da0c0d9f6d4c494f242ab5b6a9143b23cb86a8a63773"
+    },
+    "cv_workbench/execution_context.py": {
+      "source": "cv_workbench/execution_context.py",
+      "source_sha256": "c9974cf6955251d3eafc184693e6a111281b982e5d36909f7096edc0b7b5cb3e",
+      "imported_sha256": "c9974cf6955251d3eafc184693e6a111281b982e5d36909f7096edc0b7b5cb3e"
+    },
+    "cv_workbench/integration.py": {
+      "source": "cv_workbench/integration.py",
+      "source_sha256": "d835b887ce41184b79b7b651a1544c66fddf883c1b395f322c29d894d1a919c1",
+      "imported_sha256": "d835b887ce41184b79b7b651a1544c66fddf883c1b395f322c29d894d1a919c1"
+    },
+    "cv_workbench/interventions.py": {
+      "source": "cv_workbench/interventions.py",
+      "source_sha256": "41e9904972b644f20061cdebdd5391c820ea56f21d2a57556c8c93c5118f3dda",
+      "imported_sha256": "41e9904972b644f20061cdebdd5391c820ea56f21d2a57556c8c93c5118f3dda"
+    },
+    "cv_workbench/launch_control.py": {
+      "source": "cv_workbench/launch_control.py",
+      "source_sha256": "cc12274bcbabf58919844859294dc77cf2c9042234b1c69bdad348f982427b4d",
+      "imported_sha256": "cc12274bcbabf58919844859294dc77cf2c9042234b1c69bdad348f982427b4d"
+    },
+    "cv_workbench/legacy.py": {
+      "source": "cv_workbench/legacy.py",
+      "source_sha256": "53574e2d06cdf5954da15c0242aa0b91fa3596e67837f9d6d4416364f3008c21",
+      "imported_sha256": "53574e2d06cdf5954da15c0242aa0b91fa3596e67837f9d6d4416364f3008c21"
+    },
+    "cv_workbench/mcp_server.py": {
+      "source": "cv_workbench/mcp_server.py",
+      "source_sha256": "ef5fd15c891f0c8c00aeb796f60be3a567d5a1d288fd9d2c59ca04948d91d7f7",
+      "imported_sha256": "ef5fd15c891f0c8c00aeb796f60be3a567d5a1d288fd9d2c59ca04948d91d7f7"
+    },
+    "cv_workbench/operator_console.py": {
+      "source": "cv_workbench/operator_console.py",
+      "source_sha256": "e006ae5d5afec5b70a83e465296b4dc8bfb3c0552654e1e9ed1119c7c775fcbb",
+      "imported_sha256": "e006ae5d5afec5b70a83e465296b4dc8bfb3c0552654e1e9ed1119c7c775fcbb"
+    },
+    "cv_workbench/physical.py": {
+      "source": "cv_workbench/physical.py",
+      "source_sha256": "ba3a5f4b848934235adc62eaa979b9153bebe4f46b83635dac3805289ffc756d",
+      "imported_sha256": "ba3a5f4b848934235adc62eaa979b9153bebe4f46b83635dac3805289ffc756d"
+    },
+    "cv_workbench/pi/__init__.py": {
+      "source": "cv_workbench/pi/__init__.py",
+      "source_sha256": "287e2673be627eca662563bedd49b4d1a970087e2a9a818b19d3fd75f53d6653",
+      "imported_sha256": "287e2673be627eca662563bedd49b4d1a970087e2a9a818b19d3fd75f53d6653"
+    },
+    "cv_workbench/pi/approval_policy.py": {
+      "source": "cv_workbench/pi/approval_policy.py",
+      "source_sha256": "53a954bb287e72a5115091bf6b95341e3cb9190003674200c150a330d8d1d6dc",
+      "imported_sha256": "53a954bb287e72a5115091bf6b95341e3cb9190003674200c150a330d8d1d6dc"
+    },
+    "cv_workbench/pi/client.py": {
+      "source": "cv_workbench/pi/client.py",
+      "source_sha256": "2a0f74d21681e400476a7bdc010aac1ec5bdd3c534e3a732592c07dbf6628a43",
+      "imported_sha256": "2a0f74d21681e400476a7bdc010aac1ec5bdd3c534e3a732592c07dbf6628a43"
+    },
+    "cv_workbench/pi/completion_probe.py": {
+      "source": "cv_workbench/pi/completion_probe.py",
+      "source_sha256": "2437304bd00aa21c1a7182662a49b5d2661a697299eaecc4fdfe61e82823951a",
+      "imported_sha256": "2437304bd00aa21c1a7182662a49b5d2661a697299eaecc4fdfe61e82823951a"
+    },
+    "cv_workbench/pi/config.py": {
+      "source": "cv_workbench/pi/config.py",
+      "source_sha256": "beb0a6dda7d31bf3ea39cae356b37cf52d8b6d82ca74570d150227bc93caf38d",
+      "imported_sha256": "beb0a6dda7d31bf3ea39cae356b37cf52d8b6d82ca74570d150227bc93caf38d"
+    },
+    "cv_workbench/pi/events.py": {
+      "source": "cv_workbench/pi/events.py",
+      "source_sha256": "61a7f257a978e0f48650da1367eee28450a518c31979e47915ddbcd1742e85f6",
+      "imported_sha256": "61a7f257a978e0f48650da1367eee28450a518c31979e47915ddbcd1742e85f6"
+    },
+    "cv_workbench/pi/host.py": {
+      "source": "cv_workbench/pi/host.py",
+      "source_sha256": "868e203cfe7149527f5d6d2c1a6b09774c27cd9579e925984eb1fba6970c70e7",
+      "imported_sha256": "868e203cfe7149527f5d6d2c1a6b09774c27cd9579e925984eb1fba6970c70e7"
+    },
+    "cv_workbench/pi/intent.py": {
+      "source": "cv_workbench/pi/intent.py",
+      "source_sha256": "ef2a910731db38e8352d03eb8f58442ce735b94b47ae5df61f8300404a363a54",
+      "imported_sha256": "ef2a910731db38e8352d03eb8f58442ce735b94b47ae5df61f8300404a363a54"
+    },
+    "cv_workbench/pi/polling.py": {
+      "source": "cv_workbench/pi/polling.py",
+      "source_sha256": "296b4c10891c79e490edaf145562f7fff37bfc932597684affc7390184f2947d",
+      "imported_sha256": "296b4c10891c79e490edaf145562f7fff37bfc932597684affc7390184f2947d"
+    },
+    "cv_workbench/pi/presentation.py": {
+      "source": "cv_workbench/pi/presentation.py",
+      "source_sha256": "5a5b3bc10ac1057c29f8f674586902b5b8ac28caff544901e1509958cf77cc02",
+      "imported_sha256": "5a5b3bc10ac1057c29f8f674586902b5b8ac28caff544901e1509958cf77cc02"
+    },
+    "cv_workbench/pi/probe.py": {
+      "source": "cv_workbench/pi/probe.py",
+      "source_sha256": "5ee6d9e5ee738a058a7291d799adc0210ea2c2d97319c279259807877c555c77",
+      "imported_sha256": "5ee6d9e5ee738a058a7291d799adc0210ea2c2d97319c279259807877c555c77"
+    },
+    "cv_workbench/pi/questions.py": {
+      "source": "cv_workbench/pi/questions.py",
+      "source_sha256": "3d976bc652cc24196daf79fe524e95cb22118396acd01b5988c2c7cff5f9ec6c",
+      "imported_sha256": "3d976bc652cc24196daf79fe524e95cb22118396acd01b5988c2c7cff5f9ec6c"
+    },
+    "cv_workbench/pi/read_loop.py": {
+      "source": "cv_workbench/pi/read_loop.py",
+      "source_sha256": "04ab137adbb4f88d18b413693acef0b9d06c7a5e4811a720aa70ac96bc1e296e",
+      "imported_sha256": "04ab137adbb4f88d18b413693acef0b9d06c7a5e4811a720aa70ac96bc1e296e"
+    },
+    "cv_workbench/pi/runtime.py": {
+      "source": "cv_workbench/pi/runtime.py",
+      "source_sha256": "a9d76688e311d532c29d5c2b9956155c16d1061c604042e326ba74462fc5fb2b",
+      "imported_sha256": "a9d76688e311d532c29d5c2b9956155c16d1061c604042e326ba74462fc5fb2b"
+    },
+    "cv_workbench/pi/terminal.py": {
+      "source": "cv_workbench/pi/terminal.py",
+      "source_sha256": "bb4d6570684c9e593780a3e04c2d59a478f73da00d39970b50c9ae91cc8f7610",
+      "imported_sha256": "bb4d6570684c9e593780a3e04c2d59a478f73da00d39970b50c9ae91cc8f7610"
+    },
+    "cv_workbench/progress.py": {
+      "source": "cv_workbench/progress.py",
+      "source_sha256": "881d5489117cee1d9bc574fb587d78e1ce10edf12dd5bc6ca9dadeeb4dd8e7b7",
+      "imported_sha256": "881d5489117cee1d9bc574fb587d78e1ce10edf12dd5bc6ca9dadeeb4dd8e7b7"
+    },
+    "cv_workbench/requirements-dev.txt": {
+      "source": "cv_workbench/requirements-dev.txt",
+      "source_sha256": "4d4864b3b3461bdc560d1409422dd378cf97065646f54ea9c1fd6bf04b091cad",
+      "imported_sha256": "4d4864b3b3461bdc560d1409422dd378cf97065646f54ea9c1fd6bf04b091cad"
+    },
+    "cv_workbench/requirements.lock.txt": {
+      "source": "cv_workbench/requirements.lock.txt",
+      "source_sha256": "a6dc7c8923dda4f1d276f5a56231dfa84133e58a8015bfd49740be09ce06258b",
+      "imported_sha256": "a6dc7c8923dda4f1d276f5a56231dfa84133e58a8015bfd49740be09ce06258b"
+    },
+    "cv_workbench/requirements.txt": {
+      "source": "cv_workbench/requirements.txt",
+      "source_sha256": "6b1ddb19a2b0c07272510bb9c9e51a6fa15b7e9e89431a20e90ac51eb79c2aa2",
+      "imported_sha256": "6b1ddb19a2b0c07272510bb9c9e51a6fa15b7e9e89431a20e90ac51eb79c2aa2"
+    },
+    "cv_workbench/result_bundle.py": {
+      "source": "cv_workbench/result_bundle.py",
+      "source_sha256": "f7cf01bd34cb0405041169503021f412512d0709614048a6eedded7e7c4c8e1e",
+      "imported_sha256": "f7cf01bd34cb0405041169503021f412512d0709614048a6eedded7e7c4c8e1e"
+    },
+    "cv_workbench/run.py": {
+      "source": "cv_workbench/run.py",
+      "source_sha256": "364d99dcc2352f906127b7fe121cefca5a069b3315460fa9c8ebcba414e31739",
+      "imported_sha256": "364d99dcc2352f906127b7fe121cefca5a069b3315460fa9c8ebcba414e31739"
+    },
+    "cv_workbench/service.py": {
+      "source": "cv_workbench/service.py",
+      "source_sha256": "8cd8cf0f0b33f58447a29b1ffc0a991f84faf4d41cd1d0d6ad112ec980b2c814",
+      "imported_sha256": "8cd8cf0f0b33f58447a29b1ffc0a991f84faf4d41cd1d0d6ad112ec980b2c814"
+    },
+    "cv_workbench/site-physical-policy.example.json": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "8f7a6dafeff0c34de7e25aa271a9011a8af00a8b114e2e335f0e5a18aae10589"
+    },
+    "cv_workbench/skills/cv-workbench/SKILL.md": {
+      "source": "cv_workbench/skills/cv-workbench/SKILL.md",
+      "source_sha256": "153c46cec4f58669ec7c8d2565c28cc4ac0f8c58874c499f4fc965f14e1a3f84",
+      "imported_sha256": "153c46cec4f58669ec7c8d2565c28cc4ac0f8c58874c499f4fc965f14e1a3f84"
+    },
+    "cv_workbench/storage.py": {
+      "source": "cv_workbench/storage.py",
+      "source_sha256": "341699d61eb00158eb84d2ffe011c09e66935c1612472596239179552922da0a",
+      "imported_sha256": "341699d61eb00158eb84d2ffe011c09e66935c1612472596239179552922da0a"
+    },
+    "cv_workbench/supervisor.py": {
+      "source": "cv_workbench/supervisor.py",
+      "source_sha256": "2aeec3c8e43fb078c91ac0586d822af30c15f24664805a9dc22bea7c03076c4f",
+      "imported_sha256": "2aeec3c8e43fb078c91ac0586d822af30c15f24664805a9dc22bea7c03076c4f"
+    },
+    "cv_workbench/tools.py": {
+      "source": "cv_workbench/tools.py",
+      "source_sha256": "27877ef1e65d88dfc2db870aa028589951665691d34855a2e9da2f688843d55e",
+      "imported_sha256": "27877ef1e65d88dfc2db870aa028589951665691d34855a2e9da2f688843d55e"
+    },
+    "cv_workbench/workspace.py": {
+      "source": "cv_workbench/workspace.py",
+      "source_sha256": "f9db6be773accaafab29ecf51b8d8cba631f627f7cc7e50ebc2bfc29b88d5e1d",
+      "imported_sha256": "f9db6be773accaafab29ecf51b8d8cba631f627f7cc7e50ebc2bfc29b88d5e1d"
+    },
+    "docs/B端桌面接入说明.md": {
+      "source": "docs/B端桌面接入说明.md",
+      "source_sha256": "cd3f1f1d654465a622d4a30effaab41d9d69e5c6310d65d88d9ef7b6c7c78f23",
+      "imported_sha256": "cd3f1f1d654465a622d4a30effaab41d9d69e5c6310d65d88d9ef7b6c7c78f23"
+    },
+    "docs/architecture.md": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "feb524a570f4b8f540170470fd2a7d9ce3d932ff897b8bce90c743511ed79210"
+    },
+    "docs/development.md": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "8a52bc14500e0f5a7ab3fda5662fdb43834166fc596b5b136df9640776dc14c4"
+    },
+    "docs/import-validation.md": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "ff4d4a922c2a58d94a1dfabbddef7c665d92ee6046f5f2b3ab028b8acc230706"
+    },
+    "docs/原部署说明参考.md": {
+      "source": "docs/原部署说明参考.md",
+      "source_sha256": "aa022deaf25b6b737fed62aaddebb5fa4df063117ffd4165a35d99e4c37e5d80",
+      "imported_sha256": "aa022deaf25b6b737fed62aaddebb5fa4df063117ffd4165a35d99e4c37e5d80"
+    },
+    "releases/cv-machine-v16-20261209-r12-3-unified-entry/CV_Machine.zip": {
+      "source": "releases/cv-machine-v16-20261209-r12-3-unified-entry/CV_Machine.zip",
+      "source_sha256": "b37bb8326a7d1f044bcb8cb81818cdf430934176c8d40da2ef8bdaeacbf9a8a5",
+      "imported_sha256": "b37bb8326a7d1f044bcb8cb81818cdf430934176c8d40da2ef8bdaeacbf9a8a5"
+    },
+    "scripts/Build-Native.ps1": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "8ddbe688417fc7c1d4a6349eb740564fbcea9ebd54143f19603ff2b4481a9a85"
+    },
+    "scripts/check_snapshot.py": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "f64003595cbc5c259ada4071ff1641e68e047c736752a1db47bc63d11b9aae46"
+    },
+    "scripts/package_native.py": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "f8504fa6fe037df41bd0d59d68b78a55557740a02918607bf8b2a12555a920e7"
+    },
+    "vendor-sdk/ECCore.1.0.0.0.Fakes.dll": {
+      "source": "vendor-sdk/ECCore.1.0.0.0.Fakes.dll",
+      "source_sha256": "864933319bcb0cb11f9189aba3e8849c17ced3d7dcb99fffdbe57e51637eadd9",
+      "imported_sha256": "864933319bcb0cb11f9189aba3e8849c17ced3d7dcb99fffdbe57e51637eadd9"
+    },
+    "vendor-sdk/ECCore.dll": {
+      "source": "vendor-sdk/ECCore.dll",
+      "source_sha256": "39ed99310a0a4487d7f126ded2b78facf27a3c27eae4d2abb3596c3a88586161",
+      "imported_sha256": "39ed99310a0a4487d7f126ded2b78facf27a3c27eae4d2abb3596c3a88586161"
+    },
+    "vendor-sdk/Microsoft.QualityTools.Testing.Fakes.dll": {
+      "source": "vendor-sdk/Microsoft.QualityTools.Testing.Fakes.dll",
+      "source_sha256": "ee8ee34030bf8822624e8c5302a06c711e5bf45d8826dc4102576394ab22904b",
+      "imported_sha256": "ee8ee34030bf8822624e8c5302a06c711e5bf45d8826dc4102576394ab22904b"
+    },
+    "vendor-sdk/MvCameraControl.Net.dll": {
+      "source": "vendor-sdk/MvCameraControl.Net.dll",
+      "source_sha256": "b0f420263e771ed64d2b2a4558f7b214dff2e8968e5940656db25ab7500ff5f4",
+      "imported_sha256": "b0f420263e771ed64d2b2a4558f7b214dff2e8968e5940656db25ab7500ff5f4"
+    },
+    "verification/index.html": {
+      "source": "verification/index.html",
+      "source_sha256": "8d46ab3303289ed47bfc50ef83ace43c6f9d852fc9a93fc478ce9e5253e30f59",
+      "imported_sha256": "d7e8df10bb6978dc15f45269b7923ae5d2adbe87332c072edf3ca5006356c2cb",
+      "adapted_for_collaboration": true
+    },
+    "verification/test_frontend.py": {
+      "source": "verification/test_frontend.py",
+      "source_sha256": "a0838ca2b88795e35e661fa1a661c5be542a24b3a1c24ff00545aaae65d0cc01",
+      "imported_sha256": "d920fd552394117f57b8e8f6e05a8def23307bc19dd74cae42949bad99fd5128",
+      "adapted_for_collaboration": true
+    },
+    "verification/verify_local.py": {
+      "source": "collaboration tooling/documentation/template",
+      "imported_sha256": "3fed76ddd07678be0d64d6ca7e0053e5a2a25797735f1137ee5a22900d5edfa3"
+    },
+    "一键部署CV.cmd": {
+      "source": "一键部署CV.cmd",
+      "source_sha256": "dac131ecdf72c38e9e8d18b6f1007bc6c294666df9e38b5f0c7d05bb6acca360",
+      "imported_sha256": "dac131ecdf72c38e9e8d18b6f1007bc6c294666df9e38b5f0c7d05bb6acca360"
+    },
+    "先看这里.md": {
+      "source": "先看这里.md",
+      "source_sha256": "647a6e0594afe20992715da63914562bb98c70fce4c63a5a867a0daeb7f268a4",
+      "imported_sha256": "d5d37205648dd0bd6e03aa3870829df93d6bf983a65e198b5e8573396370bf1b",
+      "adapted_for_collaboration": true
+    },
+    "启动Agent.cmd": {
+      "source": "启动Agent.cmd",
+      "source_sha256": "635244832055daf8e91e8c041a3ecd5ad898e4b32cd25b228008d89abc3d4c07",
+      "imported_sha256": "635244832055daf8e91e8c041a3ecd5ad898e4b32cd25b228008d89abc3d4c07"
+    },
+    "启动工作台.cmd": {
+      "source": "启动工作台.cmd",
+      "source_sha256": "f119325c4259b03955a76d9a78fbb12458a4776405e980ee48db0df6edd94a44",
+      "imported_sha256": "f119325c4259b03955a76d9a78fbb12458a4776405e980ee48db0df6edd94a44"
+    },
+    "启动部署测试.cmd": {
+      "source": "启动部署测试.cmd",
+      "source_sha256": "66811043de30c1d9d8f6a9a33aea15f783f1922f0d6d764cfb54b931b3cd4013",
+      "imported_sha256": "66811043de30c1d9d8f6a9a33aea15f783f1922f0d6d764cfb54b931b3cd4013"
+    }
+  }
+}

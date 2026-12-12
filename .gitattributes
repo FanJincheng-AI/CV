@@ -1,0 +1,9 @@
+# Keep imported D-drive source bytes, BOMs and line endings unchanged.
+* -text
+*.png binary
+*.jpg binary
+*.ico binary
+*.dll binary
+*.zip binary
+*.xlsx binary
+

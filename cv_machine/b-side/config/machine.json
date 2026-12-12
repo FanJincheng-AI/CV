@@ -1,0 +1,12 @@
+{
+  "schema": "cv-machine-config/1",
+  "machine_id": "lab-cv-01",
+  "data_root": "../data",
+  "bridge_root": "../bridge",
+  "application": "",
+  "native_root": "",
+  "potential_unit": "",
+  "current_unit": "",
+  "execution_enabled": false,
+  "expected_source_evidence": "v15_source_gui"
+}

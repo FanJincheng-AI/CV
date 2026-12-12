@@ -1,0 +1,2341 @@
+{
+  "schema": "cv-interface-inventory/1",
+  "tool_name": "cv_async",
+  "tool_parameters_sha256": "279beb6045e62c5a9efe9e0bee31657a7ded2e347dd09290b252de6a22e2e445",
+  "operation_count": 200,
+  "operations": [
+    {
+      "const": "analyzer.connect",
+      "description": "连接并初始化分析仪设备 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：连接设备。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer.data",
+      "description": "读取分析仪 Time/E/I 实验数据 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：ShowExperimentDataAsync。 参数顺序：1) selectMachineId: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer.machines",
+      "description": "枚举已连接分析仪号机 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：获取号机。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer.prepare",
+      "description": "Validate analyzer CV parameters against the source SDK 具名参数路由，不传 arguments.steps；提交 machine_id 与 fields 对象，返回原 CV DTO 与 ECCore 参数签名预检。不会启动分析仪。"
+    },
+    {
+      "const": "analyzer.start",
+      "description": "启动指定号机的多圈循环伏安实验 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：启动多圈循环伏安。 参数顺序：1) machineId: System.Int32 (required); 2) 参数: 自动化CV测试平台.分析仪参数 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer.start_thread",
+      "description": "通过旧线程入口启动分析仪实验 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：StartExperimentByThread。 参数顺序：1) experimentType: ECCore.ExperimentType (required); allowed values: Circle_Voltammetry_Multiple_Cycles_New_StepHeight; 2) machineId: System.Int32 (required); 3) 分析仪参数: 自动化CV测试平台.分析仪参数 (required); 4) experimentName: System.String (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：Starts the original analyzer worker thread and returns without a completion result. Use analyzer.status/data to observe it and analyzer.stop to stop it in the same persistent CLR session. Hardware remains disabled by default. 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer.status",
+      "description": "查询指定号机是否正在实验 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：是否正在实验。 参数顺序：1) machineId: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer.stop",
+      "description": "停止分析仪实验并等待停止确认 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：停止并等待Async。 参数顺序：1) machineId: System.Int32 (required); 2) timeoutMilliseconds: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "analyzer_ui.csv_load",
+      "description": "按原曲线转换规则读取CSV工件 本地 CSV 适配器，不传 arguments.steps；artifact 是配置目录内的 CSV 文件名。保存另需 series；不打开原窗体文件对话框。"
+    },
+    {
+      "const": "analyzer_ui.csv_save",
+      "description": "按原曲线格式保存CSV工件 本地 CSV 适配器，不传 arguments.steps；artifact 是配置目录内的 CSV 文件名。保存另需 series；不打开原窗体文件对话框。"
+    },
+    {
+      "const": "analyzer_ui.run",
+      "description": "Run the original analyzer UI detection action 原始 C# 类型：自动化CV测试平台.Frm分析仪。 原方法：bt检测_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The original private WinForms event starts a single-channel CV analysis. It requires an analyzer/device session and has not been exercised without hardware."
+    },
+    {
+      "const": "assembly.attribute.write",
+      "description": "拒绝改写已声明的程序集属性（只读边界）"
+    },
+    {
+      "const": "assembly.metadata",
+      "description": "只读程序集身份元数据（Properties/AssemblyInfo.cs 声明值）"
+    },
+    {
+      "const": "assembly.version",
+      "description": "AssemblyVersion/AssemblyFileVersion = 1.0.0.0（无通配符替换）"
+    },
+    {
+      "const": "batch.add_sample",
+      "description": "Add a selected sample to the batch 原始 C# 类型：自动化CV测试平台.批量处理队列。 原方法：bt添加样品_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The exact WinForms source method is present, but this operation is not bound in the current public Agent registry/NativeHost. It requires the same live batch-form state; no form was instantiated and no file was written or loaded."
+    },
+    {
+      "const": "batch.load",
+      "description": "读取原CV队列JSON字段结构到显式批次快照 本地批次 JSON 快照适配器，不传 arguments.steps；artifact 是配置目录内的 JSON 文件名。save 另需 data；不读取或修改活动主窗体队列。"
+    },
+    {
+      "const": "batch.remove",
+      "description": "按原队列窗体事件删除显式批次样品 调用原批次窗体的刷新/鼠标事件，不传 arguments.steps；同一 NativeHost 会话首次调用时传 data 四字段快照初始化原 CV 静态字段，后续调用省略 data 以保留队列修改；状态不与桌面主程序内存共享。 还需 arguments.sample_id；删除操作对应原队列‘操作’列的点击。首次调用同时传 data。"
+    },
+    {
+      "const": "batch.reorder",
+      "description": "按原队列窗体事件调整显式批次顺序 调用原批次窗体的刷新/鼠标事件，不传 arguments.steps；同一 NativeHost 会话首次调用时传 data 四字段快照初始化原 CV 静态字段，后续调用省略 data 以保留队列修改；状态不与桌面主程序内存共享。 还需 arguments.sample_id 与 direction=up/down；首次调用同时传 data。首尾边界返回无变化，避免触发原下移分支的越界缺陷。"
+    },
+    {
+      "const": "batch.save",
+      "description": "保存显式批次快照为原CV队列JSON字段结构 本地批次 JSON 快照适配器，不传 arguments.steps；artifact 是配置目录内的 JSON 文件名。save 另需 data；不读取或修改活动主窗体队列。"
+    },
+    {
+      "const": "batch.summary",
+      "description": "按原队列刷新事件计算批次质量与体积 调用原批次窗体的刷新/鼠标事件，不传 arguments.steps；同一 NativeHost 会话首次调用时传 data 四字段快照初始化原 CV 静态字段，后续调用省略 data 以保留队列修改；状态不与桌面主程序内存共享。 首次调用传 arguments.data；返回原窗体计算的样品位置、粉桶位置、固体质量与加液体积。"
+    },
+    {
+      "const": "bath.speed",
+      "description": "设置金属浴目标转速 原始 C# 类型：自动化CV测试平台.控制类.金属域控制类。 原方法：设置转速。 参数顺序：1) 目标转速: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "bath.status",
+      "description": "读取金属浴温度和运行状态 原始 C# 类型：自动化CV测试平台.控制类.金属域控制类。 原方法：获取状态。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Collections.Generic.Dictionary`2[System.String,System.Int32]]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "bath.temperature",
+      "description": "设置金属浴目标温度（原始 0.01 度单位） 原始 C# 类型：自动化CV测试平台.控制类.金属域控制类。 原方法：设置温度。 参数顺序：1) 目标温度: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "bath_grid.count",
+      "description": "金属域点位控制类"
+    },
+    {
+      "const": "bath_grid.first_empty",
+      "description": "金属域点位控制类"
+    },
+    {
+      "const": "bath_grid.first_used",
+      "description": "金属域点位控制类"
+    },
+    {
+      "const": "bath_grid.reset",
+      "description": "金属域点位控制类"
+    },
+    {
+      "const": "bath_grid.set_get",
+      "description": "金属域点位控制类"
+    },
+    {
+      "const": "bath_ui.calibration_read",
+      "description": "读取金属浴温度校准值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_温度校准值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source passes count 0 to Modbus.Command03 at register 0x000D; the intended read length is unresolved."
+    },
+    {
+      "const": "bath_ui.calibration_write",
+      "description": "设置金属浴温度校准值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bu_温度校准值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.d_read",
+      "description": "读取金属浴 D 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_D值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source requests 598 registers from 0x000C; preserve this literal value and confirm against the device protocol before integration."
+    },
+    {
+      "const": "bath_ui.d_write",
+      "description": "设置金属浴 D 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_D值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.i_read",
+      "description": "读取金属浴 I 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_I值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.i_write",
+      "description": "设置金属浴 I 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_I值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.load",
+      "description": "调用原金属浴配置加载事件并返回窗体值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：Frm金属浴_Load。 这是具名原窗体事件路由，不要传 arguments.steps；save 接受 values，load 不接受额外参数。 原文件名不一致：save 写 金属域配置.json，load 读 金属浴配置.json；接口保留并返回这一源行为。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The original form handlers are callable in software-only isolation. Source filename mismatch is preserved: save writes 金属域配置.json, while load reads 金属浴配置.json."
+    },
+    {
+      "const": "bath_ui.p_read",
+      "description": "读取金属浴 P 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_P值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source requests 2026 registers from 0x000A; preserve this literal value and confirm against the device protocol before integration."
+    },
+    {
+      "const": "bath_ui.p_write",
+      "description": "设置金属浴 P 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_P值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.save",
+      "description": "调用原金属浴配置保存事件并观察文件写入 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt保存_Click。 这是具名原窗体事件路由，不要传 arguments.steps；save 接受 values，load 不接受额外参数。 原文件名不一致：save 写 金属域配置.json，load 读 金属浴配置.json；接口保留并返回这一源行为。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The original form handlers are callable in software-only isolation. Source filename mismatch is preserved: save writes 金属域配置.json, while load reads 金属浴配置.json."
+    },
+    {
+      "const": "bath_ui.station_read",
+      "description": "读取金属浴 Modbus 站号 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_站号读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.station_write",
+      "description": "设置金属浴 Modbus 站号 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_站号设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+    },
+    {
+      "const": "bath_ui.stop",
+      "description": "执行金属浴窗体关闭按钮动作 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt关闭_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source sets temperature to zero and returns immediately if that call reports true, so the later speed=0 call is skipped; do not expose this as a complete stop operation."
+    },
+    {
+      "const": "camera.capture",
+      "description": "camera.capture"
+    },
+    {
+      "const": "camera.close",
+      "description": "camera.close"
+    },
+    {
+      "const": "camera.connect",
+      "description": "camera.connect"
+    },
+    {
+      "const": "clean.close",
+      "description": "关闭清洗模块 原始 C# 类型：自动化CV测试平台.控制类.清洗模块控制。 原方法：关闭清洗模块。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "clean.open",
+      "description": "打开清洗模块 原始 C# 类型：自动化CV测试平台.控制类.清洗模块控制。 原方法：打开清洗模块。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "com.create_instance",
+      "description": "拒绝 COM 对象创建（程序集声明为不可见）"
+    },
+    {
+      "const": "com.posture",
+      "description": "COM 可见性姿态：ComVisible(false) 与惰性 GUID 元数据"
+    },
+    {
+      "const": "com.register",
+      "description": "拒绝 COM 注册/类型库创建（程序集声明为不可见）"
+    },
+    {
+      "const": "config.read",
+      "description": "Setting.ReadItem"
+    },
+    {
+      "const": "config.write",
+      "description": "Setting.WriteItem"
+    },
+    {
+      "const": "cv.analyze",
+      "description": "离线调用用户提供的 cv_streamlit_app_v9 源码。arguments.dataset 指向含 v9-policy.json 和完整性封印 execution/results.json、CSV 的目录。参数写入 policy；不再接受旧近似 profile；不访问网站。返回 units、measurements、warnings、status。"
+    },
+    {
+      "const": "cv.bad_data",
+      "description": "Reject invalid or incomplete analyzer data 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+    },
+    {
+      "const": "cv.campaign.resume",
+      "description": "校验检查点后恢复原模拟自动循环 模拟循环专用，通过配置的本地或 SSH 模拟执行器执行。arguments.campaign 为检查点名。start 另需 dataset、repeatability_mV、validation_scope=synthetic/website，可选 max_rounds、scenario、profile。status/resume 只传 campaign。依据结果中的 status/business_ok/objective_met 判断进展。"
+    },
+    {
+      "const": "cv.campaign.start",
+      "description": "从本次参数启动有验收门槛的模拟自动循环 模拟循环专用，通过配置的本地或 SSH 模拟执行器执行。arguments.campaign 为检查点名。start 另需 dataset、repeatability_mV、validation_scope=synthetic/website，可选 max_rounds、scenario、profile。status/resume 只传 campaign。依据结果中的 status/business_ok/objective_met 判断进展。"
+    },
+    {
+      "const": "cv.campaign.status",
+      "description": "只读查询自动循环检查点和控制进程状态 模拟循环专用，通过配置的本地或 SSH 模拟执行器执行。arguments.campaign 为检查点名。start 另需 dataset、repeatability_mV、validation_scope=synthetic/website，可选 max_rounds、scenario、profile。status/resume 只传 campaign。依据结果中的 status/business_ok/objective_met 判断进展。"
+    },
+    {
+      "const": "cv.loop.advance",
+      "description": "绑定本轮反馈，执行Agent完整重设计的下一轮方案、参数更新或结束 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+    },
+    {
+      "const": "cv.loop.resume",
+      "description": "查询原执行任务并接收结果，不重复执行已提交实验 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+    },
+    {
+      "const": "cv.loop.start",
+      "description": "审阅实验人员敲定的首轮方案并原样执行，不允许Agent修改首轮 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+    },
+    {
+      "const": "cv.loop.status",
+      "description": "读取本轮原始结果和 Agent 决策上下文 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+    },
+    {
+      "const": "cv.loop.stop",
+      "description": "独立停止整个配置工作区与 worker，arguments.campaign 为有效实验名。先锁定新提交，后请求原会话 analyzer.stop/status；读取 device_stop_confirmed。SSH 不通只确认本地锁定，不能声称设备已停。"
+    },
+    {
+      "const": "cv.missing_parameters",
+      "description": "Reject a batch with missing sample parameters 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+    },
+    {
+      "const": "cv.qualify",
+      "description": "离线运行冻结科学对照，分别报告自动分析和标注复算 离线运行冻结对照，返回逐项差异和 qualified_scopes；标注复算通过不代表自动分析通过。可选 profile、validation_scope（默认 website）。"
+    },
+    {
+      "const": "cv.resume",
+      "description": "Resume only failed channels after source pause 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+    },
+    {
+      "const": "cv.retry",
+      "description": "Retry failed channels through the source execution path 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+    },
+    {
+      "const": "cv.run",
+      "description": "Execute the configured three-channel sample batch 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+    },
+    {
+      "const": "cv.skip_empty",
+      "description": "Skip empty channels without starting hardware 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+    },
+    {
+      "const": "designer.dispose",
+      "description": "Designer Dispose(bool)：释放 components 容器并始终链式调用 base.Dispose"
+    },
+    {
+      "const": "form.close",
+      "description": "关闭主界面：执行 Dispose 路径并停止 tim时间 计时器"
+    },
+    {
+      "const": "inference.image",
+      "description": "inference.image"
+    },
+    {
+      "const": "inference.softmax",
+      "description": "inference.softmax"
+    },
+    {
+      "const": "liquid.aspirate",
+      "description": "Aspirate liquid 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：抽液。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required); 3) 液量: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.dispense_single",
+      "description": "Set single-station liquid volume 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：单液量设置。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required); 3) 液量: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.drain",
+      "description": "Drain at well 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：排液。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.lift",
+      "description": "Move lift 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：舵机升降。 参数顺序：1) 步数: System.Int32 (required); 2) 速度: System.Int32 (optional); 3) 最高速度: System.Int32 (optional); 4) 加速时间: System.Int32 (optional); 5) 容差: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.lift_status",
+      "description": "Read lift state 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：获取升降电机状态。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.manual_raw",
+      "description": "Manual raw pump and status UI actions 原始 C# 类型：自动化CV测试平台.Frm三工位移液模组。 原方法：bt_孔位_Click、bt_液量设置_Click、bt_复位_Click、ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：These are private WinForms event handlers that read form controls, enqueue work, and may write raw COM2 commands. The headless host has no safe UI/queue seam; the timer handler does not return a structured observation."
+    },
+    {
+      "const": "liquid.pump_status",
+      "description": "Read pump ready state 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：获取状态。 参数顺序：1) 地址: System.String (required); 2) 超时时间毫秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.reset_multi",
+      "description": "Reset selected pump 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：多复位。 参数顺序：1) 地址: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.reset_single",
+      "description": "Reset single station 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：复位。 参数顺序：1) 地址: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.rotate_multi",
+      "description": "Rotate multi-station servo 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：多舵机旋转。 参数顺序：1) 地址: System.String (required); 2) 旋转角度: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.rotate_single",
+      "description": "Rotate single servo 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：单舵机旋转。 参数顺序：1) 地址: System.String (required); 2) 旋转角度: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.select_port",
+      "description": "Select pump well 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：孔位。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.transfer",
+      "description": "Transfer between wells 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：多液量设置。 参数顺序：1) 地址: System.String (required); 2) 抽孔位: System.String (required); 3) 液量: System.String (required); 4) 排孔位: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid.zero",
+      "description": "Set lift zero point 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：置于0点。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "liquid_route.speed",
+      "description": "设置液路目标转速 原始 C# 类型：自动化CV测试平台.Frm液路选择。 原方法：bt_目标转速设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This ID maps to a private Frm液路选择 event, not a direct controller method. It depends on form controls and the global Priorityqueue. The handler checks serialPort2.IsOpen but sends through COM1Comand, which uses serialPort1; resolve this source inconsistency and provide a safe form-independent adapter before exposing it."
+    },
+    {
+      "const": "liquid_route.status",
+      "description": "读取液路温度与运行状态 原始 C# 类型：自动化CV测试平台.Frm液路选择。 原方法：ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This ID maps to a private Frm液路选择 event, not a direct controller method. It depends on form controls and the global Priorityqueue. The handler checks serialPort2.IsOpen but sends through COM1Comand, which uses serialPort1; resolve this source inconsistency and provide a safe form-independent adapter before exposing it."
+    },
+    {
+      "const": "liquid_route.temperature",
+      "description": "设置液路目标温度 原始 C# 类型：自动化CV测试平台.Frm液路选择。 原方法：bt_目标温度设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This ID maps to a private Frm液路选择 event, not a direct controller method. It depends on form controls and the global Priorityqueue. The handler checks serialPort2.IsOpen but sends through COM1Comand, which uses serialPort1; resolve this source inconsistency and provide a safe form-independent adapter before exposing it."
+    },
+    {
+      "const": "modbus.Command01",
+      "description": "Modbus.Command01"
+    },
+    {
+      "const": "modbus.Command03",
+      "description": "Modbus.Command03"
+    },
+    {
+      "const": "modbus.Command04",
+      "description": "Modbus.Command04"
+    },
+    {
+      "const": "modbus.Command05",
+      "description": "Modbus.Command05"
+    },
+    {
+      "const": "modbus.Command06",
+      "description": "Modbus.Command06"
+    },
+    {
+      "const": "modbus.Command10",
+      "description": "Modbus.Command10"
+    },
+    {
+      "const": "modbus.ModBusCRC",
+      "description": "Modbus.ModBusCRC"
+    },
+    {
+      "const": "modbus_tcp.Command01",
+      "description": "Moubus_TCP.Command01"
+    },
+    {
+      "const": "modbus_tcp.Command03",
+      "description": "Moubus_TCP.Command03"
+    },
+    {
+      "const": "modbus_tcp.Command04",
+      "description": "Moubus_TCP.Command04"
+    },
+    {
+      "const": "modbus_tcp.Command05",
+      "description": "Moubus_TCP.Command05"
+    },
+    {
+      "const": "modbus_tcp.Command06",
+      "description": "Moubus_TCP.Command06"
+    },
+    {
+      "const": "modbus_tcp.Command10",
+      "description": "Moubus_TCP.Command10"
+    },
+    {
+      "const": "modbus_tcp.Dommand03",
+      "description": "Moubus_TCP.Dommand03"
+    },
+    {
+      "const": "modbus_tcp.Dommand06",
+      "description": "Moubus_TCP.Dommand06"
+    },
+    {
+      "const": "modbus_tcp.ModBusCRC",
+      "description": "Moubus_TCP.ModBusCRC"
+    },
+    {
+      "const": "multi_recipe.add",
+      "description": "调用原多工位配方添加事件"
+    },
+    {
+      "const": "multi_recipe.item",
+      "description": "管理多工位配方行（设置/查询/删除）"
+    },
+    {
+      "const": "multi_recipe.load",
+      "description": "调用原多工位配方加载事件"
+    },
+    {
+      "const": "multi_recipe.run",
+      "description": "Enqueue the source multi-station liquid recipe 原始 C# 类型：自动化CV测试平台.Frm三工位移液模组。 原方法：bt运行_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The handler iterates active multi-recipe controls and enqueues physical pump/valve/servo calls. It requires same-session recipe controls, a live shared queue and device feedback."
+    },
+    {
+      "const": "multi_recipe.save",
+      "description": "调用原多工位配方保存事件"
+    },
+    {
+      "const": "operation.dispatch",
+      "description": "通过稳定能力 ID 调用原项目中的一项或多项功能"
+    },
+    {
+      "const": "point_editor.data",
+      "description": "角度设置"
+    },
+    {
+      "const": "point_editor.down",
+      "description": "角度设置"
+    },
+    {
+      "const": "point_editor.remove",
+      "description": "角度设置"
+    },
+    {
+      "const": "point_editor.up",
+      "description": "角度设置"
+    },
+    {
+      "const": "points.add",
+      "description": "Add one intermediate or terminal robot point 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt添加_Click。 使用具名 PointConfigSession 路由，不传 arguments.steps；跨调用保留该 point_id 的原窗体状态。 Agent 参数：point_id；fields 必须含 类型=中间/终止 和关节1–关节6，可选滑台/圈内脉冲/夹爪。 原 Get类型() 返回映射：中间为 1、终止为 0；结果直接保留原方法返回。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "points.home",
+      "description": "Execute the configured reverse/home point sequence 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt_回零_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Requires the original queue plus robot/slide communication and observed device feedback; the software-only session refuses to dispatch it."
+    },
+    {
+      "const": "points.load",
+      "description": "Load point rows and slide/gripper values by identifier 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：Frm机械臂设置_Load。 使用具名 PointConfigSession 路由，不传 arguments.steps；跨调用保留该 point_id 的原窗体状态。 Agent 参数：point_id；读取同一 NativeHost 会话中的原点位窗体及点位文件。 原 Get类型() 返回映射：中间为 1、终止为 0；结果直接保留原方法返回。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "points.query",
+      "description": "Query the six current robot joint positions 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt查询_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Requires the original queue plus robot/slide communication and observed device feedback; the software-only session refuses to dispatch it."
+    },
+    {
+      "const": "points.run",
+      "description": "Execute the configured robot point sequence 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：btn运行_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Requires the original queue plus robot/slide communication and observed device feedback; the software-only session refuses to dispatch it."
+    },
+    {
+      "const": "points.save",
+      "description": "Persist the current point list under its point identifier 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt_保存_Click。 使用具名 PointConfigSession 路由，不传 arguments.steps；跨调用保留该 point_id 的原窗体状态。 Agent 参数：point_id；可选 settings 对象含滑台/圈内脉冲/夹爪。仅报告文件写入观察，不把源 void 返回当作成功。 原 Get类型() 返回映射：中间为 1、终止为 0；结果直接保留原方法返回。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "program.main",
+      "description": "以单入口启动主界面窗口（Application.Run(Frm主界面)）"
+    },
+    {
+      "const": "program.startup",
+      "description": "启动引导：EnableVisualStyles → SetCompatibleTextRenderingDefault(false) → Application.Run(Frm主界面)"
+    },
+    {
+      "const": "queue.checkpoint",
+      "description": "可恢复检查点：检查不通过时暂停，恢复后强制复检"
+    },
+    {
+      "const": "queue.clear",
+      "description": "清空待执行队列（仅用于明确放弃当前批次）"
+    },
+    {
+      "const": "queue.exception",
+      "description": "查询未处理任务异常并触发安全联锁"
+    },
+    {
+      "const": "queue.job_status",
+      "description": "Query a submitted queue job"
+    },
+    {
+      "const": "queue.pause",
+      "description": "协作式暂停：当前动作返回后不再取出下一项任务"
+    },
+    {
+      "const": "queue.priority",
+      "description": "按优先级加入设备任务（数字越小越先执行）"
+    },
+    {
+      "const": "queue.resume",
+      "description": "人工恢复：释放暂停信号，返回是否确实处于暂停中"
+    },
+    {
+      "const": "queue.status",
+      "description": "查询队列暂停状态/暂停原因/待执行任务数"
+    },
+    {
+      "const": "queue.wait_resume",
+      "description": "在任务内部暂停并等待人工恢复"
+    },
+    {
+      "const": "rack.select",
+      "description": "配置粉桶架位质量精度并提交原样品设置事件 原始 C# 类型：自动化CV测试平台.Frm粉桶架。 原方法：粉桶架_Click、bt_添加设置_Click。 直接提供已选择的 slot/quality/precision 列表；适配器逐项运行原质量/精度确认事件，再运行 Frm粉桶架.bt_添加设置_Click。不会弹出鼠标选择对话框。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：A named NativeHost session accepts explicitly chosen 5x5 slots, runs the original quality/precision confirmation for each, and invokes the original add-settings event. It does not run the original slot-button mouse event or share state with the desktop CV process."
+    },
+    {
+      "const": "recipe.execute",
+      "description": "按行序执行多工位加液配置数据"
+    },
+    {
+      "const": "recipe.read",
+      "description": "读取多工位加液配置数据（只读工件）"
+    },
+    {
+      "const": "recipe.save",
+      "description": "保存多工位加液配置数据整文件"
+    },
+    {
+      "const": "robot.configure_serial",
+      "description": "Configure robot Modbus mode over TCP 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：机械臂串口配置。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.connect",
+      "description": "Ensure the TCP session is connected 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：确保连接正常。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.grip_close",
+      "description": "Close gripper 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：夹爪夹住。 参数顺序：1) 夹爪位置: System.Int32 (optional); 2) 夹爪力矩: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.grip_open",
+      "description": "Open gripper 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：夹爪松开。 参数顺序：1) 夹爪位置: System.Int32 (optional); 2) 夹爪力矩: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.grip_status",
+      "description": "Read gripper status 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：获取夹爪状态。 参数顺序：1) 目标夹爪状态: System.String (required); 2) 最大等待秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.move",
+      "description": "Run ordered joint trajectory 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：机械臂运行。 参数顺序：1) 点位列表: System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Int32]] (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.query",
+      "description": "Query six live joints 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：机械臂点位查询。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "robot.trajectory_status",
+      "description": "Wait for trajectory completion 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：等待轨迹完成。 参数顺序：1) 最大等待秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "sample.select",
+      "description": "Select an available left/right 5x5 sample-bottle point 原始 C# 类型：自动化CV测试平台.Frm样粉瓶。 原方法：样粉瓶_Click、添加点位。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：The original click event reads available points from a private Frm主界面 controller and opens a modal Frm单工位加液 editor. It does not commit to the batch dictionary. Constructing Frm主界面 would open serial ports, while closing the nested editor immediately would report a selection with no committed recipe or shared desktop state. No safe NativeHost route is currently available."
+    },
+    {
+      "const": "sample_grid.count",
+      "description": "样粉瓶点位控制类"
+    },
+    {
+      "const": "sample_grid.find_all",
+      "description": "样粉瓶点位控制类"
+    },
+    {
+      "const": "sample_grid.find_first",
+      "description": "样粉瓶点位控制类"
+    },
+    {
+      "const": "sample_grid.reset",
+      "description": "样粉瓶点位控制类"
+    },
+    {
+      "const": "sample_grid.reset_all",
+      "description": "样粉瓶点位控制类"
+    },
+    {
+      "const": "sample_grid.set_get",
+      "description": "样粉瓶点位控制类"
+    },
+    {
+      "const": "settings.aspirate",
+      "description": "读取或保存三泵抽液量设置 原始 C# 类型：自动化CV测试平台.三工位抽液设置。 原方法：三工位抽液设置_Load、bt保存_Click。 这是具名参数路由，不要传 arguments.steps；具体 load/save 分支由 arguments.action 选择。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 Agent 参数：action=load 对应第一个原方法，action=save 对应第二个原方法；save 还需要该操作对应的 values 对象。 save 的 values 字段：一号抽液泵、二号抽液泵、三号抽液泵。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "settings.cv",
+      "description": "按原CV DTO与ECCore签名预检完整的CV参数（不启动仪器） 具名参数路由，不传 arguments.steps；提交 machine_id 与 fields 对象，返回原 CV DTO 与 ECCore 参数签名预检。不会启动分析仪。"
+    },
+    {
+      "const": "settings.data_directory",
+      "description": "保存并回读分析仪数据目录 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：path 为已存在的绝对目录。固定键：分析仪保存路径。"
+    },
+    {
+      "const": "settings.mass",
+      "description": "通过原设置质量和精度窗体确认质量与标准/精细选项 原始 C# 类型：自动化CV测试平台.设置质量和精度。 原方法：bt确定_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "settings.robot",
+      "description": "保存并回读 CV 配置中的机械臂 IP 与端口 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：ip 与 port 字符串。固定键：机械臂IP、机械臂端口。"
+    },
+    {
+      "const": "settings.serial1",
+      "description": "保存并回读 CV 配置中的串口号1 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：value 为串口号1 的原文本框字符串。固定键：串口号1。"
+    },
+    {
+      "const": "settings.serial2",
+      "description": "保存并回读 CV 配置中的移液模组串口号 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：value 为移液模组串口号的原文本框字符串。固定键：移液模组串口号。"
+    },
+    {
+      "const": "settings.zones",
+      "description": "读取或保存四项吸液/废液区旋转与升降设置 原始 C# 类型：自动化CV测试平台.三工位舵机与升降配置。 原方法：三工位舵机与升降配置_Load、bt添加_Click。 这是具名参数路由，不要传 arguments.steps；具体 load/save 分支由 arguments.action 选择。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 Agent 参数：action=load 对应第一个原方法，action=save 对应第二个原方法；save 还需要该操作对应的 values 对象。 save 的 values 字段：吸液区旋转、吸液区升降、废液区旋转、废液区升降。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "single_recipe.add",
+      "description": "调用原单工位配方添加事件"
+    },
+    {
+      "const": "single_recipe.item",
+      "description": "管理单工位配方行（设置/查询/删除）"
+    },
+    {
+      "const": "single_recipe.load",
+      "description": "调用原单工位配方加载事件"
+    },
+    {
+      "const": "single_recipe.run",
+      "description": "Enqueue the source single-station liquid recipe 原始 C# 类型：自动化CV测试平台.Frm单工位加液。 原方法：bt运行_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The handler enqueues physical pump and servo calls through Priorityqueue and reads the source recipe artifact. It requires a live, shared queue and explicit hardware permission."
+    },
+    {
+      "const": "single_recipe.save",
+      "description": "调用原单工位配方保存事件并读取隔离会话结果 原始 C# 类型：自动化CV测试平台.Frm单工位加液。 原方法：bt保存_Click。 Agent 参数：sample_id 与 rows 数组；每行必须含孔位、排液量、加液量三个 Int32 字符串，孔位不得重复。 适配器调用原 bt添加_Click 和 bt保存_Click，并自动关闭 NativeHost 内原分析仪参数模态窗；结果只写入隔离 Frm主界面.单工位参数内存，不写文件、不与桌面 CV 进程共享。 原保存事件重复调用会追加旧记录而非清除；返回完整会话内记录和本次新增数。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：Source saves to Frm主界面.单工位参数 in NativeHost memory only; repeated calls append rows because the original handler does not clear prior values 未解决限制：未记录"
+    },
+    {
+      "const": "single_recipe.zones",
+      "description": "调用原单工位液体区/废液区写入事件"
+    },
+    {
+      "const": "slide.home",
+      "description": "将滑台回到原点 原始 C# 类型：自动化CV测试平台.控制类.滑台。 原方法：回原点。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "slide.manual",
+      "description": "调用滑台窗体的移动、回零和实时速度事件 原始 C# 类型：自动化CV测试平台.Frm滑台。 原方法：bt_设备位置1_Click、bt_回原点_Click、ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：These private WinForms handlers read controls, enqueue actions in the global Priorityqueue, and call the physical slide methods. They are three separate events, not one atomic callable operation; the shared host has no form session."
+    },
+    {
+      "const": "slide.move",
+      "description": "按目标圈数和圈内位置移动滑台 原始 C# 类型：自动化CV测试平台.控制类.滑台。 原方法：设置位置。 参数顺序：1) 目标位置: System.Int32 (required); 2) 圈内位置: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "slide.speed",
+      "description": "读取滑台速度 原始 C# 类型：自动化CV测试平台.控制类.滑台。 原方法：查询速度。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Nullable`1[System.Int32]]。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.abort",
+      "description": "Abort dosing 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：中止加料指令。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.align",
+      "description": "Align powder canister 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：粉筒对齐。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.door_open",
+      "description": "Move door to maximum 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：舱门最大。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.door_reset",
+      "description": "Reset dosing door 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：舱门复位。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.dose",
+      "description": "Dispense requested mass 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：出料。 参数顺序：1) 质量: System.Int32 (required); 2) 质量标准: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.dose_status",
+      "description": "Read dosing and weight status 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：加料状态。 参数顺序：1) 需要状态: System.Int32 (optional); 2) 轮询间隔毫秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.lift_reset",
+      "description": "Reset lift position 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：复位升降杆。 参数顺序：1) 位置: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.manual",
+      "description": "Manual controls and realtime display 原始 C# 类型：自动化CV测试平台.Frm固体加样仪。 原方法：bt_舱门复位、bt_粉筒对齐、bt_舱门最大、bt_中止加料指令、bt_出料_Click、bt_复位升降杆_Click、bt设置_Click、ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：The stable ID groups WinForms controls and a timer handler. These methods require a live form instance, hardware-backed COM1, and mutable UI state; the timer updates labels instead of returning a structured Agent observation."
+    },
+    {
+      "const": "solid.set_address",
+      "description": "Set device address 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：设置地址。 参数顺序：1) 地址: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "solid.task_status",
+      "description": "Wait for dosing task state 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：查询加样任务状态。 参数顺序：1) 需要状态: System.Int32 (required); 2) 超时时间毫秒: System.Int32 (optional); 3) 轮询间隔毫秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+    },
+    {
+      "const": "source.field",
+      "description": "读取原项目可观测成员（例如 tim时间.Enabled）"
+    },
+    {
+      "const": "source.method",
+      "description": "调用原项目公开方法（例如 Frm样粉瓶.标志返回）"
+    },
+    {
+      "const": "transport.com1",
+      "description": "Frm主界面.COM1Comand"
+    },
+    {
+      "const": "transport.com2",
+      "description": "Frm主界面.COM2Comand"
+    },
+    {
+      "const": "transport.com3",
+      "description": "Frm主界面.COM3Comand"
+    },
+    {
+      "const": "vision.failures",
+      "description": "vision.failures"
+    },
+    {
+      "const": "vision.infer",
+      "description": "vision.infer"
+    },
+    {
+      "const": "workflow.cv_acid",
+      "description": "Dispatch fixed acid-wash CV parameters for a three-channel batch 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：三通道固定参数分析仪执行。 参数顺序：1) 文件后缀: System.String (required); 2) 参数文件名: System.String (required); 3) 包装键: System.String (required); 4) 三通道批次序号: System.Int32 (required); 5) 三通道样品: System.String[] (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.cv_reference",
+      "description": "Dispatch fixed reference CV parameters for a three-channel batch 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：三通道固定参数分析仪执行。 参数顺序：1) 文件后缀: System.String (required); 2) 参数文件名: System.String (required); 3) 包装键: System.String (required); 4) 三通道批次序号: System.Int32 (required); 5) 三通道样品: System.String[] (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.cv_sample",
+      "description": "Dispatch per-sample CV parameters for a three-channel batch 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：三通道分析仪执行。 参数顺序：1) text: System.String (required); 2) 三通道批次序号: System.Int32 (required); 3) 三通道样品: System.String[] (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.downstream",
+      "description": "Run the downstream station grouping motion 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：后续运动。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.grab",
+      "description": "Move the robot to grab a named point 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：机械臂抓。 参数顺序：1) 抓取编号: System.String (required); 2) 退回编号: System.String (required); 3) 列数: System.Int32 (required); 4) 夹爪力矩: System.Int32 (optional)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.initialize",
+      "description": "Run initial equipment motion 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：初始运动。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.parse_position",
+      "description": "按 Frm主界面.ParsePosition 的字符切分规则解析样品位置（不启动窗体） 纯位置字符串适配器，不传 arguments.steps；提交 arguments.input。不会构造主窗体或接触设备。"
+    },
+    {
+      "const": "workflow.place",
+      "description": "Move the robot to place at a named point 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：机械臂放。 参数顺序：1) 目标编号: System.String (required); 2) 退回编号: System.String (required); 3) 列数: System.Int32 (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.rack_place",
+      "description": "Return a powder container to a rack point 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：粉桶架放。 参数顺序：1) 目标编号: System.String (required); 2) 退回编号: System.String (required); 3) 列数: System.Int32 (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.reset",
+      "description": "Reset the source robot and stations 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：Ps_复位_method、复位运动。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.shutdown",
+      "description": "Release camera and event subscriptions when the main form closes 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：Frm主界面_FormClosed。 参数顺序：1) sender: System.Object (required); 2) e: System.Windows.Forms.FormClosedEventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：A WinForms lifecycle callback, not a safe standalone Agent operation; no main form or camera session was created."
+    },
+    {
+      "const": "workflow.single_liquid",
+      "description": "Run the single-station recipe for a sample group 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：单工位运行。 参数顺序：1) 样品编号组Key: System.String (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+    },
+    {
+      "const": "workflow.start",
+      "description": "Run the source automatic sample workflow 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：ps_称重舱门打开_method。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This is an async-void main-form workflow that reads private sample dictionaries, queues work, controls multiple devices, and swallows its outer exception. There is no safe caller-supplied state or terminal result contract."
+    },
+    {
+      "const": "workflow.vision_a",
+      "description": "Checkpoint A: accept only EMPTY at or above configured confidence 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：执行视觉检查Async。 参数顺序：1) 期望类别: System.String (required); 2) 检查点名称: System.String (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The exact method is private to the main WinForms form and performs capture/inference inside the workflow. The planned gate boundary accepts a fresh vision observation, but the existing method does not expose that observation as a caller argument. No main-form instance or camera was started."
+    },
+    {
+      "const": "workflow.vision_b",
+      "description": "Checkpoint B: accept only NORMAL at or above configured confidence 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：执行视觉检查Async。 参数顺序：1) 期望类别: System.String (required); 2) 检查点名称: System.String (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The exact method is private to the main WinForms form and performs capture/inference inside the workflow. The planned gate boundary accepts a fresh vision observation, but the existing method does not expose that observation as a caller argument. No main-form instance or camera was started."
+    }
+  ],
+  "cv_parameter_fields": {
+    "是否使用初始电位": "bool",
+    "开始电位": "number",
+    "开始电位的参考类型": "enum",
+    "顶点电位1": "number",
+    "顶点电位1参考类型": "enum",
+    "顶点电位2": "number",
+    "顶点电位2参考类型": "enum",
+    "是否使用最终电位": "bool",
+    "最终电位": "number",
+    "最终电位参考类型": "enum",
+    "扫描速率": "positive",
+    "扫描圈数": "count",
+    "电压量程是否自动": "enum",
+    "电压量程": "text",
+    "电流量程是否自动": "enum",
+    "电流量程": "text",
+    "电压滤波是否自动": "enum",
+    "电压滤波": "text",
+    "电流滤波是否自动": "enum",
+    "电流滤波": "text",
+    "静置时间": "nonnegative",
+    "电位间隔": "positive"
+  },
+  "tool_parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "analyzer.connect",
+          "analyzer.data",
+          "analyzer.machines",
+          "analyzer.prepare",
+          "analyzer.start",
+          "analyzer.start_thread",
+          "analyzer.status",
+          "analyzer.stop",
+          "analyzer_ui.csv_load",
+          "analyzer_ui.csv_save",
+          "analyzer_ui.run",
+          "assembly.attribute.write",
+          "assembly.metadata",
+          "assembly.version",
+          "batch.add_sample",
+          "batch.load",
+          "batch.remove",
+          "batch.reorder",
+          "batch.save",
+          "batch.summary",
+          "bath.speed",
+          "bath.status",
+          "bath.temperature",
+          "bath_grid.count",
+          "bath_grid.first_empty",
+          "bath_grid.first_used",
+          "bath_grid.reset",
+          "bath_grid.set_get",
+          "bath_ui.calibration_read",
+          "bath_ui.calibration_write",
+          "bath_ui.d_read",
+          "bath_ui.d_write",
+          "bath_ui.i_read",
+          "bath_ui.i_write",
+          "bath_ui.load",
+          "bath_ui.p_read",
+          "bath_ui.p_write",
+          "bath_ui.save",
+          "bath_ui.station_read",
+          "bath_ui.station_write",
+          "bath_ui.stop",
+          "camera.capture",
+          "camera.close",
+          "camera.connect",
+          "clean.close",
+          "clean.open",
+          "com.create_instance",
+          "com.posture",
+          "com.register",
+          "config.read",
+          "config.write",
+          "cv.analyze",
+          "cv.bad_data",
+          "cv.campaign.resume",
+          "cv.campaign.start",
+          "cv.campaign.status",
+          "cv.loop.advance",
+          "cv.loop.resume",
+          "cv.loop.start",
+          "cv.loop.status",
+          "cv.loop.stop",
+          "cv.missing_parameters",
+          "cv.qualify",
+          "cv.resume",
+          "cv.retry",
+          "cv.run",
+          "cv.skip_empty",
+          "designer.dispose",
+          "form.close",
+          "inference.image",
+          "inference.softmax",
+          "liquid.aspirate",
+          "liquid.dispense_single",
+          "liquid.drain",
+          "liquid.lift",
+          "liquid.lift_status",
+          "liquid.manual_raw",
+          "liquid.pump_status",
+          "liquid.reset_multi",
+          "liquid.reset_single",
+          "liquid.rotate_multi",
+          "liquid.rotate_single",
+          "liquid.select_port",
+          "liquid.transfer",
+          "liquid.zero",
+          "liquid_route.speed",
+          "liquid_route.status",
+          "liquid_route.temperature",
+          "modbus.Command01",
+          "modbus.Command03",
+          "modbus.Command04",
+          "modbus.Command05",
+          "modbus.Command06",
+          "modbus.Command10",
+          "modbus.ModBusCRC",
+          "modbus_tcp.Command01",
+          "modbus_tcp.Command03",
+          "modbus_tcp.Command04",
+          "modbus_tcp.Command05",
+          "modbus_tcp.Command06",
+          "modbus_tcp.Command10",
+          "modbus_tcp.Dommand03",
+          "modbus_tcp.Dommand06",
+          "modbus_tcp.ModBusCRC",
+          "multi_recipe.add",
+          "multi_recipe.item",
+          "multi_recipe.load",
+          "multi_recipe.run",
+          "multi_recipe.save",
+          "operation.dispatch",
+          "point_editor.data",
+          "point_editor.down",
+          "point_editor.remove",
+          "point_editor.up",
+          "points.add",
+          "points.home",
+          "points.load",
+          "points.query",
+          "points.run",
+          "points.save",
+          "program.main",
+          "program.startup",
+          "queue.checkpoint",
+          "queue.clear",
+          "queue.exception",
+          "queue.job_status",
+          "queue.pause",
+          "queue.priority",
+          "queue.resume",
+          "queue.status",
+          "queue.wait_resume",
+          "rack.select",
+          "recipe.execute",
+          "recipe.read",
+          "recipe.save",
+          "robot.configure_serial",
+          "robot.connect",
+          "robot.grip_close",
+          "robot.grip_open",
+          "robot.grip_status",
+          "robot.move",
+          "robot.query",
+          "robot.trajectory_status",
+          "sample.select",
+          "sample_grid.count",
+          "sample_grid.find_all",
+          "sample_grid.find_first",
+          "sample_grid.reset",
+          "sample_grid.reset_all",
+          "sample_grid.set_get",
+          "settings.aspirate",
+          "settings.cv",
+          "settings.data_directory",
+          "settings.mass",
+          "settings.robot",
+          "settings.serial1",
+          "settings.serial2",
+          "settings.zones",
+          "single_recipe.add",
+          "single_recipe.item",
+          "single_recipe.load",
+          "single_recipe.run",
+          "single_recipe.save",
+          "single_recipe.zones",
+          "slide.home",
+          "slide.manual",
+          "slide.move",
+          "slide.speed",
+          "solid.abort",
+          "solid.align",
+          "solid.door_open",
+          "solid.door_reset",
+          "solid.dose",
+          "solid.dose_status",
+          "solid.lift_reset",
+          "solid.manual",
+          "solid.set_address",
+          "solid.task_status",
+          "source.field",
+          "source.method",
+          "transport.com1",
+          "transport.com2",
+          "transport.com3",
+          "vision.failures",
+          "vision.infer",
+          "workflow.cv_acid",
+          "workflow.cv_reference",
+          "workflow.cv_sample",
+          "workflow.downstream",
+          "workflow.grab",
+          "workflow.initialize",
+          "workflow.parse_position",
+          "workflow.place",
+          "workflow.rack_place",
+          "workflow.reset",
+          "workflow.shutdown",
+          "workflow.single_liquid",
+          "workflow.start",
+          "workflow.vision_a",
+          "workflow.vision_b"
+        ],
+        "oneOf": [
+          {
+            "const": "analyzer.connect",
+            "description": "连接并初始化分析仪设备 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：连接设备。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer.data",
+            "description": "读取分析仪 Time/E/I 实验数据 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：ShowExperimentDataAsync。 参数顺序：1) selectMachineId: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer.machines",
+            "description": "枚举已连接分析仪号机 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：获取号机。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer.prepare",
+            "description": "Validate analyzer CV parameters against the source SDK 具名参数路由，不传 arguments.steps；提交 machine_id 与 fields 对象，返回原 CV DTO 与 ECCore 参数签名预检。不会启动分析仪。"
+          },
+          {
+            "const": "analyzer.start",
+            "description": "启动指定号机的多圈循环伏安实验 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：启动多圈循环伏安。 参数顺序：1) machineId: System.Int32 (required); 2) 参数: 自动化CV测试平台.分析仪参数 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer.start_thread",
+            "description": "通过旧线程入口启动分析仪实验 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：StartExperimentByThread。 参数顺序：1) experimentType: ECCore.ExperimentType (required); allowed values: Circle_Voltammetry_Multiple_Cycles_New_StepHeight; 2) machineId: System.Int32 (required); 3) 分析仪参数: 自动化CV测试平台.分析仪参数 (required); 4) experimentName: System.String (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：Starts the original analyzer worker thread and returns without a completion result. Use analyzer.status/data to observe it and analyzer.stop to stop it in the same persistent CLR session. Hardware remains disabled by default. 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer.status",
+            "description": "查询指定号机是否正在实验 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：是否正在实验。 参数顺序：1) machineId: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer.stop",
+            "description": "停止分析仪实验并等待停止确认 原始 C# 类型：自动化CV测试平台.控制类.分析仪控制类。 原方法：停止并等待Async。 参数顺序：1) machineId: System.Int32 (required); 2) timeoutMilliseconds: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "analyzer_ui.csv_load",
+            "description": "按原曲线转换规则读取CSV工件 本地 CSV 适配器，不传 arguments.steps；artifact 是配置目录内的 CSV 文件名。保存另需 series；不打开原窗体文件对话框。"
+          },
+          {
+            "const": "analyzer_ui.csv_save",
+            "description": "按原曲线格式保存CSV工件 本地 CSV 适配器，不传 arguments.steps；artifact 是配置目录内的 CSV 文件名。保存另需 series；不打开原窗体文件对话框。"
+          },
+          {
+            "const": "analyzer_ui.run",
+            "description": "Run the original analyzer UI detection action 原始 C# 类型：自动化CV测试平台.Frm分析仪。 原方法：bt检测_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The original private WinForms event starts a single-channel CV analysis. It requires an analyzer/device session and has not been exercised without hardware."
+          },
+          {
+            "const": "assembly.attribute.write",
+            "description": "拒绝改写已声明的程序集属性（只读边界）"
+          },
+          {
+            "const": "assembly.metadata",
+            "description": "只读程序集身份元数据（Properties/AssemblyInfo.cs 声明值）"
+          },
+          {
+            "const": "assembly.version",
+            "description": "AssemblyVersion/AssemblyFileVersion = 1.0.0.0（无通配符替换）"
+          },
+          {
+            "const": "batch.add_sample",
+            "description": "Add a selected sample to the batch 原始 C# 类型：自动化CV测试平台.批量处理队列。 原方法：bt添加样品_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The exact WinForms source method is present, but this operation is not bound in the current public Agent registry/NativeHost. It requires the same live batch-form state; no form was instantiated and no file was written or loaded."
+          },
+          {
+            "const": "batch.load",
+            "description": "读取原CV队列JSON字段结构到显式批次快照 本地批次 JSON 快照适配器，不传 arguments.steps；artifact 是配置目录内的 JSON 文件名。save 另需 data；不读取或修改活动主窗体队列。"
+          },
+          {
+            "const": "batch.remove",
+            "description": "按原队列窗体事件删除显式批次样品 调用原批次窗体的刷新/鼠标事件，不传 arguments.steps；同一 NativeHost 会话首次调用时传 data 四字段快照初始化原 CV 静态字段，后续调用省略 data 以保留队列修改；状态不与桌面主程序内存共享。 还需 arguments.sample_id；删除操作对应原队列‘操作’列的点击。首次调用同时传 data。"
+          },
+          {
+            "const": "batch.reorder",
+            "description": "按原队列窗体事件调整显式批次顺序 调用原批次窗体的刷新/鼠标事件，不传 arguments.steps；同一 NativeHost 会话首次调用时传 data 四字段快照初始化原 CV 静态字段，后续调用省略 data 以保留队列修改；状态不与桌面主程序内存共享。 还需 arguments.sample_id 与 direction=up/down；首次调用同时传 data。首尾边界返回无变化，避免触发原下移分支的越界缺陷。"
+          },
+          {
+            "const": "batch.save",
+            "description": "保存显式批次快照为原CV队列JSON字段结构 本地批次 JSON 快照适配器，不传 arguments.steps；artifact 是配置目录内的 JSON 文件名。save 另需 data；不读取或修改活动主窗体队列。"
+          },
+          {
+            "const": "batch.summary",
+            "description": "按原队列刷新事件计算批次质量与体积 调用原批次窗体的刷新/鼠标事件，不传 arguments.steps；同一 NativeHost 会话首次调用时传 data 四字段快照初始化原 CV 静态字段，后续调用省略 data 以保留队列修改；状态不与桌面主程序内存共享。 首次调用传 arguments.data；返回原窗体计算的样品位置、粉桶位置、固体质量与加液体积。"
+          },
+          {
+            "const": "bath.speed",
+            "description": "设置金属浴目标转速 原始 C# 类型：自动化CV测试平台.控制类.金属域控制类。 原方法：设置转速。 参数顺序：1) 目标转速: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "bath.status",
+            "description": "读取金属浴温度和运行状态 原始 C# 类型：自动化CV测试平台.控制类.金属域控制类。 原方法：获取状态。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Collections.Generic.Dictionary`2[System.String,System.Int32]]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "bath.temperature",
+            "description": "设置金属浴目标温度（原始 0.01 度单位） 原始 C# 类型：自动化CV测试平台.控制类.金属域控制类。 原方法：设置温度。 参数顺序：1) 目标温度: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "bath_grid.count",
+            "description": "金属域点位控制类"
+          },
+          {
+            "const": "bath_grid.first_empty",
+            "description": "金属域点位控制类"
+          },
+          {
+            "const": "bath_grid.first_used",
+            "description": "金属域点位控制类"
+          },
+          {
+            "const": "bath_grid.reset",
+            "description": "金属域点位控制类"
+          },
+          {
+            "const": "bath_grid.set_get",
+            "description": "金属域点位控制类"
+          },
+          {
+            "const": "bath_ui.calibration_read",
+            "description": "读取金属浴温度校准值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_温度校准值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source passes count 0 to Modbus.Command03 at register 0x000D; the intended read length is unresolved."
+          },
+          {
+            "const": "bath_ui.calibration_write",
+            "description": "设置金属浴温度校准值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bu_温度校准值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.d_read",
+            "description": "读取金属浴 D 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_D值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source requests 598 registers from 0x000C; preserve this literal value and confirm against the device protocol before integration."
+          },
+          {
+            "const": "bath_ui.d_write",
+            "description": "设置金属浴 D 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_D值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.i_read",
+            "description": "读取金属浴 I 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_I值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.i_write",
+            "description": "设置金属浴 I 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_I值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.load",
+            "description": "调用原金属浴配置加载事件并返回窗体值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：Frm金属浴_Load。 这是具名原窗体事件路由，不要传 arguments.steps；save 接受 values，load 不接受额外参数。 原文件名不一致：save 写 金属域配置.json，load 读 金属浴配置.json；接口保留并返回这一源行为。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The original form handlers are callable in software-only isolation. Source filename mismatch is preserved: save writes 金属域配置.json, while load reads 金属浴配置.json."
+          },
+          {
+            "const": "bath_ui.p_read",
+            "description": "读取金属浴 P 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_P值读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source requests 2026 registers from 0x000A; preserve this literal value and confirm against the device protocol before integration."
+          },
+          {
+            "const": "bath_ui.p_write",
+            "description": "设置金属浴 P 值 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_P值设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.save",
+            "description": "调用原金属浴配置保存事件并观察文件写入 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt保存_Click。 这是具名原窗体事件路由，不要传 arguments.steps；save 接受 values，load 不接受额外参数。 原文件名不一致：save 写 金属域配置.json，load 读 金属浴配置.json；接口保留并返回这一源行为。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The original form handlers are callable in software-only isolation. Source filename mismatch is preserved: save writes 金属域配置.json, while load reads 金属浴配置.json."
+          },
+          {
+            "const": "bath_ui.station_read",
+            "description": "读取金属浴 Modbus 站号 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_站号读取_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.station_write",
+            "description": "设置金属浴 Modbus 站号 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt_站号设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable."
+          },
+          {
+            "const": "bath_ui.stop",
+            "description": "执行金属浴窗体关闭按钮动作 原始 C# 类型：自动化CV测试平台.Frm金属浴。 原方法：bt关闭_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Exact private WinForms event signature is confirmed. The handler depends on Frm金属浴 controls/global Priorityqueue and sends or reads live COM1 Modbus; the shared NativeHost has no form session and hardware is unavailable. Source sets temperature to zero and returns immediately if that call reports true, so the later speed=0 call is skipped; do not expose this as a complete stop operation."
+          },
+          {
+            "const": "camera.capture",
+            "description": "camera.capture"
+          },
+          {
+            "const": "camera.close",
+            "description": "camera.close"
+          },
+          {
+            "const": "camera.connect",
+            "description": "camera.connect"
+          },
+          {
+            "const": "clean.close",
+            "description": "关闭清洗模块 原始 C# 类型：自动化CV测试平台.控制类.清洗模块控制。 原方法：关闭清洗模块。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "clean.open",
+            "description": "打开清洗模块 原始 C# 类型：自动化CV测试平台.控制类.清洗模块控制。 原方法：打开清洗模块。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "com.create_instance",
+            "description": "拒绝 COM 对象创建（程序集声明为不可见）"
+          },
+          {
+            "const": "com.posture",
+            "description": "COM 可见性姿态：ComVisible(false) 与惰性 GUID 元数据"
+          },
+          {
+            "const": "com.register",
+            "description": "拒绝 COM 注册/类型库创建（程序集声明为不可见）"
+          },
+          {
+            "const": "config.read",
+            "description": "Setting.ReadItem"
+          },
+          {
+            "const": "config.write",
+            "description": "Setting.WriteItem"
+          },
+          {
+            "const": "cv.analyze",
+            "description": "离线调用用户提供的 cv_streamlit_app_v9 源码。arguments.dataset 指向含 v9-policy.json 和完整性封印 execution/results.json、CSV 的目录。参数写入 policy；不再接受旧近似 profile；不访问网站。返回 units、measurements、warnings、status。"
+          },
+          {
+            "const": "cv.bad_data",
+            "description": "Reject invalid or incomplete analyzer data 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+          },
+          {
+            "const": "cv.campaign.resume",
+            "description": "校验检查点后恢复原模拟自动循环 模拟循环专用，通过配置的本地或 SSH 模拟执行器执行。arguments.campaign 为检查点名。start 另需 dataset、repeatability_mV、validation_scope=synthetic/website，可选 max_rounds、scenario、profile。status/resume 只传 campaign。依据结果中的 status/business_ok/objective_met 判断进展。"
+          },
+          {
+            "const": "cv.campaign.start",
+            "description": "从本次参数启动有验收门槛的模拟自动循环 模拟循环专用，通过配置的本地或 SSH 模拟执行器执行。arguments.campaign 为检查点名。start 另需 dataset、repeatability_mV、validation_scope=synthetic/website，可选 max_rounds、scenario、profile。status/resume 只传 campaign。依据结果中的 status/business_ok/objective_met 判断进展。"
+          },
+          {
+            "const": "cv.campaign.status",
+            "description": "只读查询自动循环检查点和控制进程状态 模拟循环专用，通过配置的本地或 SSH 模拟执行器执行。arguments.campaign 为检查点名。start 另需 dataset、repeatability_mV、validation_scope=synthetic/website，可选 max_rounds、scenario、profile。status/resume 只传 campaign。依据结果中的 status/business_ok/objective_met 判断进展。"
+          },
+          {
+            "const": "cv.loop.advance",
+            "description": "绑定本轮反馈，执行Agent完整重设计的下一轮方案、参数更新或结束 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+          },
+          {
+            "const": "cv.loop.resume",
+            "description": "查询原执行任务并接收结果，不重复执行已提交实验 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+          },
+          {
+            "const": "cv.loop.start",
+            "description": "审阅实验人员敲定的首轮方案并原样执行，不允许Agent修改首轮 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+          },
+          {
+            "const": "cv.loop.status",
+            "description": "读取本轮原始结果和 Agent 决策上下文 Agent 决策闭环，模型运行器通过 --analysis-config 自动执行 v9 离线分析；原始循环操作接收绑定的外部反馈。start: campaign,dataset,goal，可选 max_rounds,allowed_fields,bounds,review,expected_input_sha256。首轮只能审阅后原样执行；收到结果后才能重设计下一轮。status/resume: campaign。advance: campaign,expected_round,result_sha256,feedback,action,reason，可选 experiment_plan 或 parameter_updates（二选一）、objective_met。外部反馈须绑定本轮结果；按 next_operation 继续，结果内含参数、原始文件和历史。"
+          },
+          {
+            "const": "cv.loop.stop",
+            "description": "独立停止整个配置工作区与 worker，arguments.campaign 为有效实验名。先锁定新提交，后请求原会话 analyzer.stop/status；读取 device_stop_confirmed。SSH 不通只确认本地锁定，不能声称设备已停。"
+          },
+          {
+            "const": "cv.missing_parameters",
+            "description": "Reject a batch with missing sample parameters 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+          },
+          {
+            "const": "cv.qualify",
+            "description": "离线运行冻结科学对照，分别报告自动分析和标注复算 离线运行冻结对照，返回逐项差异和 qualified_scopes；标注复算通过不代表自动分析通过。可选 profile、validation_scope（默认 website）。"
+          },
+          {
+            "const": "cv.resume",
+            "description": "Resume only failed channels after source pause 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+          },
+          {
+            "const": "cv.retry",
+            "description": "Retry failed channels through the source execution path 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+          },
+          {
+            "const": "cv.run",
+            "description": "Execute the configured three-channel sample batch 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+          },
+          {
+            "const": "cv.skip_empty",
+            "description": "Skip empty channels without starting hardware 原始 C# 类型：自动化CV测试平台.控制类.三通道分析服务。 原方法：执行Async。 参数顺序：1) 文件后缀: System.String (required); 2) 样品编号: System.String[] (required); 3) 参数表: System.Collections.Generic.Dictionary`2[System.String,自动化CV测试平台.分析仪参数] (required); 4) 固体参数记录: System.Collections.Generic.Dictionary`2[System.String,System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Double]]] (required); 5) 批处理批次号: System.String (required); 6) 三通道批次序号: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：Exact static method mapping only. Before hardware can be enabled, analyzer.connect must initialize ECCore in the same persistent CLR session; queue.resume must share that session if source execution pauses. The method may wait for manual recovery, writes CSV/log files under source-configured paths, and returns only a Boolean. No call or device feedback has been observed. 未解决限制：未记录"
+          },
+          {
+            "const": "designer.dispose",
+            "description": "Designer Dispose(bool)：释放 components 容器并始终链式调用 base.Dispose"
+          },
+          {
+            "const": "form.close",
+            "description": "关闭主界面：执行 Dispose 路径并停止 tim时间 计时器"
+          },
+          {
+            "const": "inference.image",
+            "description": "inference.image"
+          },
+          {
+            "const": "inference.softmax",
+            "description": "inference.softmax"
+          },
+          {
+            "const": "liquid.aspirate",
+            "description": "Aspirate liquid 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：抽液。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required); 3) 液量: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.dispense_single",
+            "description": "Set single-station liquid volume 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：单液量设置。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required); 3) 液量: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.drain",
+            "description": "Drain at well 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：排液。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.lift",
+            "description": "Move lift 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：舵机升降。 参数顺序：1) 步数: System.Int32 (required); 2) 速度: System.Int32 (optional); 3) 最高速度: System.Int32 (optional); 4) 加速时间: System.Int32 (optional); 5) 容差: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.lift_status",
+            "description": "Read lift state 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：获取升降电机状态。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.manual_raw",
+            "description": "Manual raw pump and status UI actions 原始 C# 类型：自动化CV测试平台.Frm三工位移液模组。 原方法：bt_孔位_Click、bt_液量设置_Click、bt_复位_Click、ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：These are private WinForms event handlers that read form controls, enqueue work, and may write raw COM2 commands. The headless host has no safe UI/queue seam; the timer handler does not return a structured observation."
+          },
+          {
+            "const": "liquid.pump_status",
+            "description": "Read pump ready state 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：获取状态。 参数顺序：1) 地址: System.String (required); 2) 超时时间毫秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.reset_multi",
+            "description": "Reset selected pump 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：多复位。 参数顺序：1) 地址: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.reset_single",
+            "description": "Reset single station 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：复位。 参数顺序：1) 地址: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.rotate_multi",
+            "description": "Rotate multi-station servo 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：多舵机旋转。 参数顺序：1) 地址: System.String (required); 2) 旋转角度: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.rotate_single",
+            "description": "Rotate single servo 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：单舵机旋转。 参数顺序：1) 地址: System.String (required); 2) 旋转角度: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.select_port",
+            "description": "Select pump well 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：孔位。 参数顺序：1) 地址: System.String (required); 2) 孔位: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.transfer",
+            "description": "Transfer between wells 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：多液量设置。 参数顺序：1) 地址: System.String (required); 2) 抽孔位: System.String (required); 3) 液量: System.String (required); 4) 排孔位: System.String (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid.zero",
+            "description": "Set lift zero point 原始 C# 类型：自动化CV测试平台.控制类._1_3工位加液。 原方法：置于0点。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "liquid_route.speed",
+            "description": "设置液路目标转速 原始 C# 类型：自动化CV测试平台.Frm液路选择。 原方法：bt_目标转速设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This ID maps to a private Frm液路选择 event, not a direct controller method. It depends on form controls and the global Priorityqueue. The handler checks serialPort2.IsOpen but sends through COM1Comand, which uses serialPort1; resolve this source inconsistency and provide a safe form-independent adapter before exposing it."
+          },
+          {
+            "const": "liquid_route.status",
+            "description": "读取液路温度与运行状态 原始 C# 类型：自动化CV测试平台.Frm液路选择。 原方法：ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This ID maps to a private Frm液路选择 event, not a direct controller method. It depends on form controls and the global Priorityqueue. The handler checks serialPort2.IsOpen but sends through COM1Comand, which uses serialPort1; resolve this source inconsistency and provide a safe form-independent adapter before exposing it."
+          },
+          {
+            "const": "liquid_route.temperature",
+            "description": "设置液路目标温度 原始 C# 类型：自动化CV测试平台.Frm液路选择。 原方法：bt_目标温度设置_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This ID maps to a private Frm液路选择 event, not a direct controller method. It depends on form controls and the global Priorityqueue. The handler checks serialPort2.IsOpen but sends through COM1Comand, which uses serialPort1; resolve this source inconsistency and provide a safe form-independent adapter before exposing it."
+          },
+          {
+            "const": "modbus.Command01",
+            "description": "Modbus.Command01"
+          },
+          {
+            "const": "modbus.Command03",
+            "description": "Modbus.Command03"
+          },
+          {
+            "const": "modbus.Command04",
+            "description": "Modbus.Command04"
+          },
+          {
+            "const": "modbus.Command05",
+            "description": "Modbus.Command05"
+          },
+          {
+            "const": "modbus.Command06",
+            "description": "Modbus.Command06"
+          },
+          {
+            "const": "modbus.Command10",
+            "description": "Modbus.Command10"
+          },
+          {
+            "const": "modbus.ModBusCRC",
+            "description": "Modbus.ModBusCRC"
+          },
+          {
+            "const": "modbus_tcp.Command01",
+            "description": "Moubus_TCP.Command01"
+          },
+          {
+            "const": "modbus_tcp.Command03",
+            "description": "Moubus_TCP.Command03"
+          },
+          {
+            "const": "modbus_tcp.Command04",
+            "description": "Moubus_TCP.Command04"
+          },
+          {
+            "const": "modbus_tcp.Command05",
+            "description": "Moubus_TCP.Command05"
+          },
+          {
+            "const": "modbus_tcp.Command06",
+            "description": "Moubus_TCP.Command06"
+          },
+          {
+            "const": "modbus_tcp.Command10",
+            "description": "Moubus_TCP.Command10"
+          },
+          {
+            "const": "modbus_tcp.Dommand03",
+            "description": "Moubus_TCP.Dommand03"
+          },
+          {
+            "const": "modbus_tcp.Dommand06",
+            "description": "Moubus_TCP.Dommand06"
+          },
+          {
+            "const": "modbus_tcp.ModBusCRC",
+            "description": "Moubus_TCP.ModBusCRC"
+          },
+          {
+            "const": "multi_recipe.add",
+            "description": "调用原多工位配方添加事件"
+          },
+          {
+            "const": "multi_recipe.item",
+            "description": "管理多工位配方行（设置/查询/删除）"
+          },
+          {
+            "const": "multi_recipe.load",
+            "description": "调用原多工位配方加载事件"
+          },
+          {
+            "const": "multi_recipe.run",
+            "description": "Enqueue the source multi-station liquid recipe 原始 C# 类型：自动化CV测试平台.Frm三工位移液模组。 原方法：bt运行_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The handler iterates active multi-recipe controls and enqueues physical pump/valve/servo calls. It requires same-session recipe controls, a live shared queue and device feedback."
+          },
+          {
+            "const": "multi_recipe.save",
+            "description": "调用原多工位配方保存事件"
+          },
+          {
+            "const": "operation.dispatch",
+            "description": "通过稳定能力 ID 调用原项目中的一项或多项功能"
+          },
+          {
+            "const": "point_editor.data",
+            "description": "角度设置"
+          },
+          {
+            "const": "point_editor.down",
+            "description": "角度设置"
+          },
+          {
+            "const": "point_editor.remove",
+            "description": "角度设置"
+          },
+          {
+            "const": "point_editor.up",
+            "description": "角度设置"
+          },
+          {
+            "const": "points.add",
+            "description": "Add one intermediate or terminal robot point 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt添加_Click。 使用具名 PointConfigSession 路由，不传 arguments.steps；跨调用保留该 point_id 的原窗体状态。 Agent 参数：point_id；fields 必须含 类型=中间/终止 和关节1–关节6，可选滑台/圈内脉冲/夹爪。 原 Get类型() 返回映射：中间为 1、终止为 0；结果直接保留原方法返回。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "points.home",
+            "description": "Execute the configured reverse/home point sequence 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt_回零_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Requires the original queue plus robot/slide communication and observed device feedback; the software-only session refuses to dispatch it."
+          },
+          {
+            "const": "points.load",
+            "description": "Load point rows and slide/gripper values by identifier 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：Frm机械臂设置_Load。 使用具名 PointConfigSession 路由，不传 arguments.steps；跨调用保留该 point_id 的原窗体状态。 Agent 参数：point_id；读取同一 NativeHost 会话中的原点位窗体及点位文件。 原 Get类型() 返回映射：中间为 1、终止为 0；结果直接保留原方法返回。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "points.query",
+            "description": "Query the six current robot joint positions 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt查询_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Requires the original queue plus robot/slide communication and observed device feedback; the software-only session refuses to dispatch it."
+          },
+          {
+            "const": "points.run",
+            "description": "Execute the configured robot point sequence 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：btn运行_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：Requires the original queue plus robot/slide communication and observed device feedback; the software-only session refuses to dispatch it."
+          },
+          {
+            "const": "points.save",
+            "description": "Persist the current point list under its point identifier 原始 C# 类型：自动化CV测试平台.Frm机械臂设置。 原方法：bt_保存_Click。 使用具名 PointConfigSession 路由，不传 arguments.steps；跨调用保留该 point_id 的原窗体状态。 Agent 参数：point_id；可选 settings 对象含滑台/圈内脉冲/夹爪。仅报告文件写入观察，不把源 void 返回当作成功。 原 Get类型() 返回映射：中间为 1、终止为 0；结果直接保留原方法返回。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "program.main",
+            "description": "以单入口启动主界面窗口（Application.Run(Frm主界面)）"
+          },
+          {
+            "const": "program.startup",
+            "description": "启动引导：EnableVisualStyles → SetCompatibleTextRenderingDefault(false) → Application.Run(Frm主界面)"
+          },
+          {
+            "const": "queue.checkpoint",
+            "description": "可恢复检查点：检查不通过时暂停，恢复后强制复检"
+          },
+          {
+            "const": "queue.clear",
+            "description": "清空待执行队列（仅用于明确放弃当前批次）"
+          },
+          {
+            "const": "queue.exception",
+            "description": "查询未处理任务异常并触发安全联锁"
+          },
+          {
+            "const": "queue.job_status",
+            "description": "Query a submitted queue job"
+          },
+          {
+            "const": "queue.pause",
+            "description": "协作式暂停：当前动作返回后不再取出下一项任务"
+          },
+          {
+            "const": "queue.priority",
+            "description": "按优先级加入设备任务（数字越小越先执行）"
+          },
+          {
+            "const": "queue.resume",
+            "description": "人工恢复：释放暂停信号，返回是否确实处于暂停中"
+          },
+          {
+            "const": "queue.status",
+            "description": "查询队列暂停状态/暂停原因/待执行任务数"
+          },
+          {
+            "const": "queue.wait_resume",
+            "description": "在任务内部暂停并等待人工恢复"
+          },
+          {
+            "const": "rack.select",
+            "description": "配置粉桶架位质量精度并提交原样品设置事件 原始 C# 类型：自动化CV测试平台.Frm粉桶架。 原方法：粉桶架_Click、bt_添加设置_Click。 直接提供已选择的 slot/quality/precision 列表；适配器逐项运行原质量/精度确认事件，再运行 Frm粉桶架.bt_添加设置_Click。不会弹出鼠标选择对话框。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：A named NativeHost session accepts explicitly chosen 5x5 slots, runs the original quality/precision confirmation for each, and invokes the original add-settings event. It does not run the original slot-button mouse event or share state with the desktop CV process."
+          },
+          {
+            "const": "recipe.execute",
+            "description": "按行序执行多工位加液配置数据"
+          },
+          {
+            "const": "recipe.read",
+            "description": "读取多工位加液配置数据（只读工件）"
+          },
+          {
+            "const": "recipe.save",
+            "description": "保存多工位加液配置数据整文件"
+          },
+          {
+            "const": "robot.configure_serial",
+            "description": "Configure robot Modbus mode over TCP 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：机械臂串口配置。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.connect",
+            "description": "Ensure the TCP session is connected 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：确保连接正常。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.grip_close",
+            "description": "Close gripper 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：夹爪夹住。 参数顺序：1) 夹爪位置: System.Int32 (optional); 2) 夹爪力矩: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.grip_open",
+            "description": "Open gripper 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：夹爪松开。 参数顺序：1) 夹爪位置: System.Int32 (optional); 2) 夹爪力矩: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.grip_status",
+            "description": "Read gripper status 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：获取夹爪状态。 参数顺序：1) 目标夹爪状态: System.String (required); 2) 最大等待秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.move",
+            "description": "Run ordered joint trajectory 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：机械臂运行。 参数顺序：1) 点位列表: System.Collections.Generic.List`1[System.Collections.Generic.Dictionary`2[System.String,System.Int32]] (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.query",
+            "description": "Query six live joints 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：机械臂点位查询。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "robot.trajectory_status",
+            "description": "Wait for trajectory completion 原始 C# 类型：自动化CV测试平台.控制类.机械臂控制类。 原方法：等待轨迹完成。 参数顺序：1) 最大等待秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "sample.select",
+            "description": "Select an available left/right 5x5 sample-bottle point 原始 C# 类型：自动化CV测试平台.Frm样粉瓶。 原方法：样粉瓶_Click、添加点位。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：The original click event reads available points from a private Frm主界面 controller and opens a modal Frm单工位加液 editor. It does not commit to the batch dictionary. Constructing Frm主界面 would open serial ports, while closing the nested editor immediately would report a selection with no committed recipe or shared desktop state. No safe NativeHost route is currently available."
+          },
+          {
+            "const": "sample_grid.count",
+            "description": "样粉瓶点位控制类"
+          },
+          {
+            "const": "sample_grid.find_all",
+            "description": "样粉瓶点位控制类"
+          },
+          {
+            "const": "sample_grid.find_first",
+            "description": "样粉瓶点位控制类"
+          },
+          {
+            "const": "sample_grid.reset",
+            "description": "样粉瓶点位控制类"
+          },
+          {
+            "const": "sample_grid.reset_all",
+            "description": "样粉瓶点位控制类"
+          },
+          {
+            "const": "sample_grid.set_get",
+            "description": "样粉瓶点位控制类"
+          },
+          {
+            "const": "settings.aspirate",
+            "description": "读取或保存三泵抽液量设置 原始 C# 类型：自动化CV测试平台.三工位抽液设置。 原方法：三工位抽液设置_Load、bt保存_Click。 这是具名参数路由，不要传 arguments.steps；具体 load/save 分支由 arguments.action 选择。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 Agent 参数：action=load 对应第一个原方法，action=save 对应第二个原方法；save 还需要该操作对应的 values 对象。 save 的 values 字段：一号抽液泵、二号抽液泵、三号抽液泵。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "settings.cv",
+            "description": "按原CV DTO与ECCore签名预检完整的CV参数（不启动仪器） 具名参数路由，不传 arguments.steps；提交 machine_id 与 fields 对象，返回原 CV DTO 与 ECCore 参数签名预检。不会启动分析仪。"
+          },
+          {
+            "const": "settings.data_directory",
+            "description": "保存并回读分析仪数据目录 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：path 为已存在的绝对目录。固定键：分析仪保存路径。"
+          },
+          {
+            "const": "settings.mass",
+            "description": "通过原设置质量和精度窗体确认质量与标准/精细选项 原始 C# 类型：自动化CV测试平台.设置质量和精度。 原方法：bt确定_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "settings.robot",
+            "description": "保存并回读 CV 配置中的机械臂 IP 与端口 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：ip 与 port 字符串。固定键：机械臂IP、机械臂端口。"
+          },
+          {
+            "const": "settings.serial1",
+            "description": "保存并回读 CV 配置中的串口号1 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：value 为串口号1 的原文本框字符串。固定键：串口号1。"
+          },
+          {
+            "const": "settings.serial2",
+            "description": "保存并回读 CV 配置中的移液模组串口号 使用具名设置写入适配，不传 arguments.steps；执行原 Setting.WriteItem 后立即用 ReadItem 回读。 Agent 参数：value 为移液模组串口号的原文本框字符串。固定键：移液模组串口号。"
+          },
+          {
+            "const": "settings.zones",
+            "description": "读取或保存四项吸液/废液区旋转与升降设置 原始 C# 类型：自动化CV测试平台.三工位舵机与升降配置。 原方法：三工位舵机与升降配置_Load、bt添加_Click。 这是具名参数路由，不要传 arguments.steps；具体 load/save 分支由 arguments.action 选择。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 Agent 参数：action=load 对应第一个原方法，action=save 对应第二个原方法；save 还需要该操作对应的 values 对象。 save 的 values 字段：吸液区旋转、吸液区升降、废液区旋转、废液区升降。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "single_recipe.add",
+            "description": "调用原单工位配方添加事件"
+          },
+          {
+            "const": "single_recipe.item",
+            "description": "管理单工位配方行（设置/查询/删除）"
+          },
+          {
+            "const": "single_recipe.load",
+            "description": "调用原单工位配方加载事件"
+          },
+          {
+            "const": "single_recipe.run",
+            "description": "Enqueue the source single-station liquid recipe 原始 C# 类型：自动化CV测试平台.Frm单工位加液。 原方法：bt运行_Click。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The handler enqueues physical pump and servo calls through Priorityqueue and reads the source recipe artifact. It requires a live, shared queue and explicit hardware permission."
+          },
+          {
+            "const": "single_recipe.save",
+            "description": "调用原单工位配方保存事件并读取隔离会话结果 原始 C# 类型：自动化CV测试平台.Frm单工位加液。 原方法：bt保存_Click。 Agent 参数：sample_id 与 rows 数组；每行必须含孔位、排液量、加液量三个 Int32 字符串，孔位不得重复。 适配器调用原 bt添加_Click 和 bt保存_Click，并自动关闭 NativeHost 内原分析仪参数模态窗；结果只写入隔离 Frm主界面.单工位参数内存，不写文件、不与桌面 CV 进程共享。 原保存事件重复调用会追加旧记录而非清除；返回完整会话内记录和本次新增数。 原事件签名参数由适配器内部提供，不作为 Agent 参数：sender: System.Object (required); e: System.EventArgs (required)。 hardware_required=false；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：Source saves to Frm主界面.单工位参数 in NativeHost memory only; repeated calls append rows because the original handler does not clear prior values 未解决限制：未记录"
+          },
+          {
+            "const": "single_recipe.zones",
+            "description": "调用原单工位液体区/废液区写入事件"
+          },
+          {
+            "const": "slide.home",
+            "description": "将滑台回到原点 原始 C# 类型：自动化CV测试平台.控制类.滑台。 原方法：回原点。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "slide.manual",
+            "description": "调用滑台窗体的移动、回零和实时速度事件 原始 C# 类型：自动化CV测试平台.Frm滑台。 原方法：bt_设备位置1_Click、bt_回原点_Click、ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：These private WinForms handlers read controls, enqueue actions in the global Priorityqueue, and call the physical slide methods. They are three separate events, not one atomic callable operation; the shared host has no form session."
+          },
+          {
+            "const": "slide.move",
+            "description": "按目标圈数和圈内位置移动滑台 原始 C# 类型：自动化CV测试平台.控制类.滑台。 原方法：设置位置。 参数顺序：1) 目标位置: System.Int32 (required); 2) 圈内位置: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "slide.speed",
+            "description": "读取滑台速度 原始 C# 类型：自动化CV测试平台.控制类.滑台。 原方法：查询速度。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Nullable`1[System.Int32]]。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.abort",
+            "description": "Abort dosing 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：中止加料指令。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.align",
+            "description": "Align powder canister 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：粉筒对齐。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.door_open",
+            "description": "Move door to maximum 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：舱门最大。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.door_reset",
+            "description": "Reset dosing door 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：舱门复位。 原方法无参数。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.dose",
+            "description": "Dispense requested mass 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：出料。 参数顺序：1) 质量: System.Int32 (required); 2) 质量标准: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.dose_status",
+            "description": "Read dosing and weight status 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：加料状态。 参数顺序：1) 需要状态: System.Int32 (optional); 2) 轮询间隔毫秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.lift_reset",
+            "description": "Reset lift position 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：复位升降杆。 参数顺序：1) 位置: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.manual",
+            "description": "Manual controls and realtime display 原始 C# 类型：自动化CV测试平台.Frm固体加样仪。 原方法：bt_舱门复位、bt_粉筒对齐、bt_舱门最大、bt_中止加料指令、bt_出料_Click、bt_复位升降杆_Click、bt设置_Click、ti_实时数据_Tick。 参数顺序：1) sender: System.Object (required); 2) e: System.EventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：The stable ID groups WinForms controls and a timer handler. These methods require a live form instance, hardware-backed COM1, and mutable UI state; the timer updates labels instead of returning a structured Agent observation."
+          },
+          {
+            "const": "solid.set_address",
+            "description": "Set device address 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：设置地址。 参数顺序：1) 地址: System.Int32 (required)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "solid.task_status",
+            "description": "Wait for dosing task state 原始 C# 类型：自动化CV测试平台.控制类.固体加样仪。 原方法：查询加样任务状态。 参数顺序：1) 需要状态: System.Int32 (required); 2) 超时时间毫秒: System.Int32 (optional); 3) 轮询间隔毫秒: System.Int32 (optional)。 通过 arguments.steps 提交且只提交一个源步骤；method 必须是上列精确原方法之一，args 按上述顺序传递。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：未记录。 运行约束：未记录 未解决限制：未记录"
+          },
+          {
+            "const": "source.field",
+            "description": "读取原项目可观测成员（例如 tim时间.Enabled）"
+          },
+          {
+            "const": "source.method",
+            "description": "调用原项目公开方法（例如 Frm样粉瓶.标志返回）"
+          },
+          {
+            "const": "transport.com1",
+            "description": "Frm主界面.COM1Comand"
+          },
+          {
+            "const": "transport.com2",
+            "description": "Frm主界面.COM2Comand"
+          },
+          {
+            "const": "transport.com3",
+            "description": "Frm主界面.COM3Comand"
+          },
+          {
+            "const": "vision.failures",
+            "description": "vision.failures"
+          },
+          {
+            "const": "vision.infer",
+            "description": "vision.infer"
+          },
+          {
+            "const": "workflow.cv_acid",
+            "description": "Dispatch fixed acid-wash CV parameters for a three-channel batch 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：三通道固定参数分析仪执行。 参数顺序：1) 文件后缀: System.String (required); 2) 参数文件名: System.String (required); 3) 包装键: System.String (required); 4) 三通道批次序号: System.Int32 (required); 5) 三通道样品: System.String[] (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.cv_reference",
+            "description": "Dispatch fixed reference CV parameters for a three-channel batch 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：三通道固定参数分析仪执行。 参数顺序：1) 文件后缀: System.String (required); 2) 参数文件名: System.String (required); 3) 包装键: System.String (required); 4) 三通道批次序号: System.Int32 (required); 5) 三通道样品: System.String[] (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.cv_sample",
+            "description": "Dispatch per-sample CV parameters for a three-channel batch 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：三通道分析仪执行。 参数顺序：1) text: System.String (required); 2) 三通道批次序号: System.Int32 (required); 3) 三通道样品: System.String[] (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.downstream",
+            "description": "Run the downstream station grouping motion 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：后续运动。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.grab",
+            "description": "Move the robot to grab a named point 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：机械臂抓。 参数顺序：1) 抓取编号: System.String (required); 2) 退回编号: System.String (required); 3) 列数: System.Int32 (required); 4) 夹爪力矩: System.Int32 (optional)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.initialize",
+            "description": "Run initial equipment motion 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：初始运动。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.parse_position",
+            "description": "按 Frm主界面.ParsePosition 的字符切分规则解析样品位置（不启动窗体） 纯位置字符串适配器，不传 arguments.steps；提交 arguments.input。不会构造主窗体或接触设备。"
+          },
+          {
+            "const": "workflow.place",
+            "description": "Move the robot to place at a named point 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：机械臂放。 参数顺序：1) 目标编号: System.String (required); 2) 退回编号: System.String (required); 3) 列数: System.Int32 (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.rack_place",
+            "description": "Return a powder container to a rack point 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：粉桶架放。 参数顺序：1) 目标编号: System.String (required); 2) 退回编号: System.String (required); 3) 列数: System.Int32 (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.reset",
+            "description": "Reset the source robot and stations 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：Ps_复位_method、复位运动。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.shutdown",
+            "description": "Release camera and event subscriptions when the main form closes 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：Frm主界面_FormClosed。 参数顺序：1) sender: System.Object (required); 2) e: System.Windows.Forms.FormClosedEventArgs (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：A WinForms lifecycle callback, not a safe standalone Agent operation; no main form or camera session was created."
+          },
+          {
+            "const": "workflow.single_liquid",
+            "description": "Run the single-station recipe for a sample group 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：单工位运行。 参数顺序：1) 样品编号组Key: System.String (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：The CLR method exists, but there is no public workflow.* dispatch route in the current shared Agent registry/NativeHost. Main-form state and hardware remain unbound; no source call was made."
+          },
+          {
+            "const": "workflow.start",
+            "description": "Run the source automatic sample workflow 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：ps_称重舱门打开_method。 原方法无参数。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Void。 运行约束：未记录 未解决限制：This is an async-void main-form workflow that reads private sample dictionaries, queues work, controls multiple devices, and swallows its outer exception. There is no safe caller-supplied state or terminal result contract."
+          },
+          {
+            "const": "workflow.vision_a",
+            "description": "Checkpoint A: accept only EMPTY at or above configured confidence 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：执行视觉检查Async。 参数顺序：1) 期望类别: System.String (required); 2) 检查点名称: System.String (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The exact method is private to the main WinForms form and performs capture/inference inside the workflow. The planned gate boundary accepts a fresh vision observation, but the existing method does not expose that observation as a caller argument. No main-form instance or camera was started."
+          },
+          {
+            "const": "workflow.vision_b",
+            "description": "Checkpoint B: accept only NORMAL at or above configured confidence 原始 C# 类型：自动化CV测试平台.Frm主界面。 原方法：执行视觉检查Async。 参数顺序：1) 期望类别: System.String (required); 2) 检查点名称: System.String (required)。 hardware_required=true；需要硬件的操作默认 hardware_enabled=false，须由部署配置显式启用。 stateful=true。 原方法返回：System.Threading.Tasks.Task`1[System.Boolean]。 运行约束：未记录 未解决限制：The exact method is private to the main WinForms form and performs capture/inference inside the workflow. The planned gate boundary accepts a fresh vision observation, but the existing method does not expose that observation as a caller argument. No main-form instance or camera was started."
+          }
+        ],
+        "description": "已注册的能力 ID；按对应分支说明选择方法和参数。"
+      },
+      "arguments": {
+        "type": "object",
+        "description": "能力专用命名参数或原源码步骤，详细规则由派发入口校验。",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "原项目的完整 C# 类型名。"
+                },
+                "method": {
+                  "type": "string",
+                  "description": "精确允许的方法见 operation 对应的 oneOf 说明。"
+                },
+                "args": {
+                  "type": "array",
+                  "description": "按 operation 说明中的参数顺序填写；optional 标记描述原 C# 签名，实际是否可省略仍由该操作校验规则决定。",
+                  "items": {}
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ]
+            }
+          },
+          "point_id": {
+            "type": "string"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "values": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "quality": {
+            "type": "string"
+          },
+          "precision": {
+            "type": "string",
+            "enum": [
+              "标准",
+              "精细"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "load",
+              "save",
+              "set",
+              "query",
+              "delete",
+              "continue",
+              "stop"
+            ]
+          },
+          "row_id": {
+            "type": "string"
+          },
+          "sample_id": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "racks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slot": {
+                  "type": "string",
+                  "pattern": "^(左|右)[1-5]-[1-5]$"
+                },
+                "quality": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "precision": {
+                  "type": "string",
+                  "enum": [
+                    "标准",
+                    "精细"
+                  ]
+                }
+              },
+              "required": [
+                "slot",
+                "quality",
+                "precision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "孔位": {
+                  "type": "string",
+                  "pattern": "^-?\\d+$"
+                },
+                "排液量": {
+                  "type": "string",
+                  "pattern": "^-?\\d+$"
+                },
+                "加液量": {
+                  "type": "string",
+                  "pattern": "^-?\\d+$"
+                }
+              },
+              "required": [
+                "孔位",
+                "排液量",
+                "加液量"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "类型": {
+                "type": "string",
+                "enum": [
+                  "中间",
+                  "终止"
+                ]
+              },
+              "关节1": {
+                "type": "string"
+              },
+              "关节2": {
+                "type": "string"
+              },
+              "关节3": {
+                "type": "string"
+              },
+              "关节4": {
+                "type": "string"
+              },
+              "关节5": {
+                "type": "string"
+              },
+              "关节6": {
+                "type": "string"
+              },
+              "滑台": {
+                "type": "string"
+              },
+              "圈内脉冲": {
+                "type": "string"
+              },
+              "夹爪": {
+                "type": "string"
+              }
+            }
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "滑台": {
+                "type": "string"
+              },
+              "圈内脉冲": {
+                "type": "string"
+              },
+              "夹爪": {
+                "type": "string"
+              }
+            }
+          },
+          "zone": {
+            "type": "string",
+            "enum": [
+              "liquid",
+              "waste"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "port": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "settings.data_directory 的现存绝对目录。"
+          },
+          "input": {
+            "type": "string",
+            "description": "workflow.parse_position 的样品位置输入。"
+          },
+          "artifact": {
+            "type": "string",
+            "description": "在已配置工件目录中的文件名。"
+          },
+          "dataset": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "description": "cv.analyze 的数据集目录名。"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "cycle": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "last",
+                      "all"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                ]
+              },
+              "sample_prominence_mA": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "reference_prominence_mA": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "distance_points": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "smoothing_points": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "drift_warning_mV": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "reference_smoothing_method": {
+                "type": "string",
+                "enum": [
+                  "moving_average",
+                  "savgol"
+                ]
+              },
+              "reference_selection": {
+                "type": "string",
+                "enum": [
+                  "dominant_pair",
+                  "strict_pair"
+                ]
+              },
+              "reference_dominance_ratio": {
+                "type": "number",
+                "exclusiveMinimum": 1
+              },
+              "baseline_method": {
+                "type": "string",
+                "enum": [
+                  "stable_linear",
+                  "fixed_window"
+                ]
+              },
+              "baseline_stability_fraction": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "campaign": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allowed_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bounds": {
+            "type": "object"
+          },
+          "expected_round": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "result_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "feedback": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "enum": [
+                  "manual",
+                  "offline",
+                  "test_stub"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "usable",
+                  "review_required",
+                  "failed"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "metrics": {
+                "type": "object"
+              },
+              "provenance": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "provider",
+              "status",
+              "summary"
+            ],
+            "additionalProperties": false
+          },
+          "reason": {
+            "type": "string"
+          },
+          "parameter_updates": {
+            "type": "object"
+          },
+          "experiment_plan": {
+            "type": "object",
+            "description": "仅advance可用的下一轮完整实验方案替换：batch四字段、sample_order样品顺序、source_documents原程序参比/酸洗/多工位配置；不提供身份或轮号。"
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "approved": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "approved",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "expected_input_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "objective_met": {
+            "type": "boolean"
+          },
+          "repeatability_mV": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_rounds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "validation_scope": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "website"
+            ]
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "good",
+              "bad-reference",
+              "channel-failure",
+              "missing-file"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "description": "batch.save 或 batch.summary/reorder/remove 的显式批次快照，必须包含空瓶字典、分析仪参数、金属浴参数、单工位参数。",
+            "properties": {
+              "空瓶字典": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "分析仪参数": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "金属浴参数": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "单工位参数": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "空瓶字典",
+              "分析仪参数",
+              "金属浴参数",
+              "单工位参数"
+            ],
+            "additionalProperties": false
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "points"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "operation",
+      "arguments"
+    ]
+  },
+  "model_startup_contract": "platforms/cv_async/parts/local_analysis/engine/agent_contract.json",
+  "raw_model_wrapper_tool": "cv_loop; see README.md#agent; not the same envelope as cv_async"
+}

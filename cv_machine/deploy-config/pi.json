@@ -1,0 +1,9 @@
+{
+  "schema": "cv-pi/1",
+  "runtime": "C:/path/to/standalone/codex.exe",
+  "runtime_version": "0.153.2",
+  "base_url": "",
+  "model": "",
+  "key_env": "CV_MODEL_API_KEY",
+  "wire_api": "responses"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "cv-results/1",
+  "run_id": "analytical-gaussians",
+  "plan_sha256": "ddfc26bef01cb7bea69d3c55807e10b7f2b67364d60ff128b297723899dfcf67",
+  "evidence": "synthetic",
+  "scenario": "good",
+  "measurements": [
+    {
+      "position": "左1-1",
+      "group": 1,
+      "channel": 1,
+      "status": "completed",
+      "before": {
+        "file": "measurement-1-before.csv",
+        "channel": 1,
+        "potential_unit": "V",
+        "current_unit": "A",
+        "trusted": true,
+        "qc_flag": "normal"
+      },
+      "after": {
+        "file": "measurement-1-after.csv",
+        "channel": 1,
+        "potential_unit": "V",
+        "current_unit": "A",
+        "trusted": true,
+        "qc_flag": "normal"
+      },
+      "sample": {
+        "file": "measurement-1-sample.csv",
+        "channel": 1,
+        "potential_unit": "V",
+        "current_unit": "A"
+      }
+    }
+  ]
+}

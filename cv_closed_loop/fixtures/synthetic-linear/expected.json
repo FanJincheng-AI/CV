@@ -1,0 +1,19 @@
+{
+  "reference_mV": 210.0,
+  "drift_mV": 20.0,
+  "status": "usable",
+  "peaks": [
+    {
+      "kind": "oxidation",
+      "potential_mV": 480.0,
+      "potential_vs_DmFc_mV": 270.0,
+      "height_mA": 0.009
+    },
+    {
+      "kind": "reduction",
+      "potential_mV": 400.0,
+      "potential_vs_DmFc_mV": 190.0,
+      "height_mA": -0.008
+    }
+  ]
+}

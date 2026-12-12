@@ -1,0 +1,7 @@
+mcp==1.30.0
+jsonschema==4.26.0
+numpy==2.5.2
+pandas==3.1.1
+scipy==1.18.1
+openpyxl==3.1.5
+prompt_toolkit==3.0.52
