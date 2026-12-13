@@ -21,7 +21,15 @@ def invalidate_files(workbench,task_id,message_id):
     if summary.is_file():
         backup=directory/'analysis-summary-before-intervention.json'
         if not backup.exists():atomic_bytes(backup,summary.read_bytes())
-        save(summary,{**load(summary),**marker})
+        try:
+            prior=load(summary)
+        except WorkbenchError as exc:
+            if exc.code!='INVALID_JSON':raise
+            prior=None
+        # The original bytes are archived above. A damaged view must not
+        # prevent the incident from being recorded or a stop being requested.
+        if not isinstance(prior,dict):prior={'previous_summary_unreadable':True}
+        save(summary,{**prior,**marker})
     index=directory/'result-index.html'
     if index.is_file():
         text=index.read_text(encoding='utf-8')
@@ -146,15 +154,26 @@ def resolve(workbench,message_id,decision):
     if kind=='return' and not decision['changes']:
         if prior and not (decision.get('no_change') and not prior.get('change_context')):
             return _save(workbench,row,'needs_clarification',question='之前的现场变更尚未核对：'+prior.get('question','请补充实际改动和是否沿用原目标。'))
-        if decision.get('pause_future'):workbench.operator_automation(True)
-        workbench.operator_control('agent')
-        if decision['continue'] in {'future','both'}:workbench.operator_automation(False)
+        # Validate the whole return before releasing control or changing a pause.
+        future=decision['continue'] in {'future','both'}
+        if not decision['return_to_agent'] or (future and decision.get('pause_future')):
+            return _save(workbench,row,'needs_clarification',question='请确认是否交还控制权，以及后续轮次是否仍需暂停。')
+        if future and not row.get('campaign'):
+            return _save(workbench,row,'needs_clarification',question='请明确要继续的实验目标。')
         if decision['continue'] in {'current','both'}:
             if row['active_task_count']!=1:return _save(workbench,row,'needs_clarification',question='请明确要继续的原任务。')
             status=workbench.task_status(row['task_id'])
+            if status.get('stale') or status['state'] in TERMINAL or status['state'] in {'unknown','stop_requested','submission_pending'}:
+                return _save(workbench,row,'needs_clarification',question='原任务不能确认可继续，请核对任务状态。')
             if status['state']=='awaiting_operator':
                 if not decision.get('checked'):return _save(workbench,row,'needs_clarification',question='原任务是人工暂停，请说明现场检查是否完成。')
-                workbench.control(row['task_id'],'resume')
+                workbench.control(row['task_id'],'resume',expected_version=status['state_version'])
+        # A task-specific return never reopens independently suspended campaigns.
+        if row.get('campaign') and (future or decision.get('pause_future')):
+            if not workbench.store.setting('campaign:'+row['campaign'],{}).get('finished'):
+                workbench.pause_automation(row['campaign'],not future)
+                if future:workbench.store.set_setting('pi_auto_events_enabled',True)
+        workbench.operator_control('agent')
         return _save(workbench,row,'ready')
     if not decision['changes'] and not row.get('recovery_after_stop'):return _save(workbench,row,'needs_clarification',question='请说明实际修改了什么，以及影响当前轮还是下一轮。')
     workbench.operator_control('human')
@@ -168,7 +187,7 @@ def resolve(workbench,message_id,decision):
     if (status.get('stale') or status['state']=='unknown') and not reported_hot:return _save(workbench,row,'waiting_original_end',question='原任务执行状态尚未确认，先核对原任务，不能新开一轮。')
     # The original CV snapshots parameters at measurement start. A proposed hot
     # edit is not an implemented operation, and ambiguity is not physical evidence.
-    if any(c.get('target')!='next' and c.get('applied') is not True for c in decision['changes']):
+    if not reported_hot and any(c.get('target')!='next' and c.get('applied') is not True for c in decision['changes']):
         return _save(workbench,row,'needs_clarification',error_code='HOT_CHANGE_NOT_SUPPORTED',
             question='原版不支持修改正在采集的扫描或测量中换样。是否仅调整尚未开始的下一轮？当前任务未被修改或重开。')
     if prior.get('error_code')=='UNSUPPORTED_HOT_CHANGE' and not row.get('change_context'):
@@ -185,6 +204,9 @@ def resolve(workbench,message_id,decision):
             physical=deepcopy(prior['change_context']);batch=deepcopy(prior['next_batch'])
         questions=[];affects_current=any(c.get('applied') is True and c.get('target')!='next' for c in decision['changes'])
         for change in decision['changes']:
+            if reported_hot and not change.get('applied'):
+                # A proposed edit in the same message is not a physical fact.
+                continue
             position=change['position']
             if position not in batch['空瓶字典']:questions.append('请明确变更的样品位置。');continue
             target=change.get('target')
@@ -222,6 +244,8 @@ def resolve(workbench,message_id,decision):
         return _save(workbench,row,'needs_clarification',error_code='UNSUPPORTED_HOT_CHANGE',
             question='已报告当前采集条件实际改变，旧数据已隔离并请求停止；这不是原版支持的热修改。现场核对并解除停止后，请明确仅用于下一轮的方案；不会自动重测或恢复旧任务。')
     if row['questions']:return _save(workbench,row,'needs_clarification',question='；'.join(dict.fromkeys(row['questions'])))
+    if decision.get('pause_future') and decision['continue'] in {'future','both'}:
+        return _save(workbench,row,'needs_clarification',question='后续轮次同时收到暂停和继续要求，请确认是否继续。')
     status=workbench.task_status(task['task_id'])
     if status.get('stale') or (row['affects_current'] and status['state'] not in TERMINAL):
         return _save(workbench,row,'waiting_original_end',question='等待原任务结束回执；保留原任务，不重复执行。')

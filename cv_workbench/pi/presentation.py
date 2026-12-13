@@ -88,6 +88,14 @@ def result_summary(item):
     if isinstance(data.get("events"), list): pieces.append(f"返回{len(data['events'])}条任务事件")
     if data.get("all_devices_stopped") is False: pieces.append("未确认全设备停止")
     if data.get("reason"): pieces.append(str(data["reason"]))
+    if item.get("tool") == "cv_analysis_run":
+        if data.get("analysis_status") == "failed":
+            if data.get("error") == "curve needs finite data and strictly increasing time":
+                pieces.append("请核对时间是否严格递增，以及时间、电位和电流是否均为有限数值")
+            pieces.append("请查看分析报告，核对后只重试分析，不重做实验")
+            return False, "；".join(pieces)
+        if data.get("analysis_status") == "needs_review":
+            return None, "；".join(pieces)
     return True, "；".join(pieces) or "业务接口已返回结果"
 
 

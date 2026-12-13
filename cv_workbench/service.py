@@ -8,7 +8,7 @@ import re
 from .adapters.rpc import RpcMachine
 from .adapters.simulated import SimulatedMachine
 from .errors import WorkbenchError
-from .storage import Store, atomic_bytes, confined, digest, encoded, exclusive_file, load, parse_json, save
+from .storage import Store, atomic_bytes, confined, digest, encoded, exclusive_file, load, native_path, parse_json, save
 from .workspace import Workspace
 from .collaboration import capture,require_current,snapshot as authority_snapshot
 
@@ -214,7 +214,7 @@ class Workbench:
         parent = self.store.get('tasks', plan['parent_task_id']) if plan.get('parent_task_id') else None
         parent_batch = self.store.get('plans', parent['plan_id'])['batch'] if parent else None
         physical = self.physical_check(plan['batch'], parent_batch)
-        original = self.workspace.root / "plans" / plan_id / "original.json"
+        original = native_path(self.workspace.root / "plans" / plan_id / "original.json")
         if sha256(original.read_bytes()).hexdigest() != plan["raw_sha256"]:
             raise WorkbenchError("PLAN_CHANGED", "原件已变化，必须作为新方案导入")
         if plan["source"] == "agent" and not self.workspace.policy["allow_agent_plans"]:
@@ -396,6 +396,10 @@ class Workbench:
             prior=setting('campaign:'+campaign);scope=setting('authorization:'+campaign)
             if self.actor=='agent' and setting('operator_control').get('controller')=='human':
                 raise WorkbenchError('OPERATOR_HAS_CONTROL','人工已接管，不能改变设备或目标权限')
+            if prior.get('finished') and outcome is not None:
+                if (prior.get('outcome'),prior.get('task_id'),prior.get('reason')) != (outcome,task_id,reason):
+                    raise WorkbenchError('CAMPAIGN_COMPLETED','目标已有结束记录，不能通过重复提交改写原结论')
+                return {"campaign":campaign,"future_agent_submissions_paused":True,"current_experiment_changed":False,**prior}
             if prior.get('finished') and not paused:
                 if self.actor!='operator' or scope.get('authorization_id')==prior.get('completion_authorization_id'):
                     raise WorkbenchError('CAMPAIGN_COMPLETED','本次目标已经结束；旧授权不会自动重新开始，需要明确新目标/授权')
@@ -467,6 +471,8 @@ class Workbench:
         task = self.store.get("tasks", task_id)
         self.connect()
         value = self.machine.manifest(task_id)
+        if not isinstance(value, dict):
+            raise WorkbenchError("INVALID_MANIFEST", "执行端没有返回文件清单对象")
         if (value.get("task_id") != task_id or value.get("machine_id") != self.workspace.machine["machine_id"]
                 or value.get("plan_sha256") != task["request"]["plan_sha256"] or value.get("sealed") is not True):
             raise WorkbenchError("MANIFEST_IDENTITY_MISMATCH", "文件清单未封存或不属于当前任务")
@@ -475,13 +481,19 @@ class Workbench:
             raise WorkbenchError("INVALID_MANIFEST", "文件清单数量不合法")
         identifiers, paths = set(), set()
         for row in rows:
-            if (not isinstance(row.get("artifact_id"), str) or row["artifact_id"] in identifiers
-                    or row.get("path") in paths or type(row.get("size")) is not int
+            if (not isinstance(row, dict) or not isinstance(row.get("artifact_id"), str)
+                    or not row["artifact_id"] or row["artifact_id"] in identifiers
+                    or not isinstance(row.get("role"), str) or not row["role"]
+                    or not isinstance(row.get("path"), str) or not row["path"]
+                    or not isinstance(row.get("sha256"), str) or type(row.get("size")) is not int
                     or not 0 <= row["size"] <= self.workspace.max_artifact_bytes
                     or not re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", ""))):
                 raise WorkbenchError("INVALID_MANIFEST", "文件身份、大小或哈希不合法")
-            confined(self.workspace.root / "tasks" / task_id / "download", row["path"])
-            identifiers.add(row["artifact_id"]); paths.add(row["path"])
+            target = confined(self.workspace.root / "tasks" / task_id / "download", row["path"])
+            if target in paths or target.with_name(target.name+".part") in paths:
+                raise WorkbenchError("INVALID_MANIFEST", "清单中的文件或临时下载路径重复")
+            identifiers.add(row["artifact_id"])
+            paths.update((target,target.with_name(target.name+".part")))
         target = self.workspace.root / "tasks" / task_id / "manifest.json"
         if target.exists() and load(target) != value:
             raise WorkbenchError("MANIFEST_CHANGED", "已封存文件清单发生变化")
@@ -547,17 +559,27 @@ class Workbench:
 
     def _analyze_ready(self,task_id):
         self.fetch(task_id)
-        cached_path=self.workspace.root/'tasks'/task_id/'analysis-summary.json'
-        if cached_path.is_file():
-            cached=load(cached_path)
-            report=Path(cached.get('report_ref',''))
-            if (cached.get('analysis_status') in {'completed','needs_review'} and report.is_file()
-                    and cached.get('report_sha256')==digest(load(report))
-                    and cached.get('policy_sha256')==digest(load(self.workspace.config_path.parent/'analysis-policy.json'))
-                    and cached.get('input_result_sha256')==digest(load(self.workspace.root/'tasks'/task_id/'download/results.json'))):
+        # Recover the human-facing files from the worker's task-bound snapshot.
+        # Never trust a report path or numerical results from an editable view.
+        policy=load(self.workspace.config_path.parent/'analysis-policy.json')
+        result=load(self.workspace.root/'tasks'/task_id/'download/results.json')
+        identity=digest({'result':result,'policy':policy})
+        directory=native_path(self.workspace.root/'analysis'/task_id/identity)
+        task=self.store.get('tasks',task_id)
+        if task.get('analysis_id')==identity and task.get('worker_summary_sha256'):
+            try:
+                cached=load(directory/'summary.json')
+                verified=(isinstance(cached,dict) and cached.get('task_id')==task_id
+                          and cached.get('analysis_id')==identity
+                          and cached.get('analysis_status') in {'completed','needs_review'}
+                          and digest(cached)==task['worker_summary_sha256']
+                          and cached.get('report_sha256')==digest(load(directory/'report.json')))
+            except (FileNotFoundError,WorkbenchError,ValueError):
+                verified=False
+            if verified:
                 from .result_bundle import publish
-                cached=publish(self.workspace,self.store.get('tasks',task_id),cached)
-                return self._record_analysis_summary(task_id,cached)
+                cached=publish(self.workspace,task,{**cached,'report_ref':str(directory/'report.json')})
+                return self._record_analysis_summary(task_id,cached,task['worker_summary_sha256'])
         with self.store.transaction() as db:
             task=json.loads(db.execute('SELECT body FROM tasks WHERE id=?',(task_id,)).fetchone()[0])
             task.update(analysis_status='running',analysis_attempts=task.get('analysis_attempts',0)+1);task.pop('analysis_error',None)
@@ -566,12 +588,13 @@ class Workbench:
         emit(self.workspace.root, '结果已就绪，正在运行本机v9分析：'+task_id)
         from .analysis import run_isolated
         summary = run_isolated(self.workspace, self.store.get("tasks", task_id))
+        worker_hash=digest(summary)
         from .result_bundle import publish
         summary = publish(self.workspace,self.store.get('tasks',task_id),summary)
         emit(self.workspace.root, '本机v9分析已返回：'+summary['analysis_status'])
-        return self._record_analysis_summary(task_id,summary)
+        return self._record_analysis_summary(task_id,summary,worker_hash)
 
-    def _record_analysis_summary(self,task_id,summary):
+    def _record_analysis_summary(self,task_id,summary,worker_hash):
         provenance=self.store.get('tasks',task_id)
         summary={**summary,'context_revision':provenance.get('context_revision'),'sample_context':provenance.get('sample_context',{}),
                  'historical_context':provenance.get('context_revision')!=self.store.setting('physical_context',{}).get('revision')}
@@ -581,7 +604,7 @@ class Workbench:
             task = json.loads(db.execute("SELECT body FROM tasks WHERE id=?", (task_id,)).fetchone()[0])
             if task.get('invalidated_by_intervention'):
                 raise WorkbenchError('RESULT_CONTEXT_INVALIDATED','分析落盘前现场已变更，不能恢复旧结果的有效状态')
-            task.update(analysis_status=summary["analysis_status"], analysis_id=summary["analysis_id"])
+            task.update(analysis_status=summary["analysis_status"], analysis_id=summary["analysis_id"],worker_summary_sha256=worker_hash)
             task.pop('analysis_error',None)
             db.execute("UPDATE tasks SET body=? WHERE id=?", (encoded(task).decode(), task_id))
         return summary
