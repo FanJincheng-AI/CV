@@ -41,6 +41,7 @@ def main():
     scenarios=[("constant","hit_second","distinct")[i%3] if args.scenario=="matrix" else args.scenario for i in range(count)]
     spec = dict(planned=count, parallelism=min(count,args.workers), scenarios=scenarios, limit=LIMIT, target_mV=100, prompt=GOAL, model=get("CV_MODEL"),
                 readiness="live-per-action", launcher_sha256=sha(Path(__file__)),
+                operator_mode="initial-grant-only", local_cv_sha256=sha(CV/"local_cv.py"),
                 guarded=True, scenario=args.scenario, sources={p.name:sha(p) for p in runner.parent.iterdir() if p.suffix in (".py",".ps1")},
                 registration="operator-verified outcome on the last task; duplicates require early termination",
                 policy_sha256=sha(BASE/"policy.py"), runner_sha256=sha(BASE/"trial.py"),

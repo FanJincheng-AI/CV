@@ -3,7 +3,7 @@ import sys,os,time,threading,json,functools
 from pathlib import Path
 from urllib.parse import urlsplit
 from dotenv import dotenv_values
-from policy import CV, RUNS, GOAL, sha, may_grant, read_access
+from policy import CV, RUNS, GOAL, sha, may_grant
 
 sys.path.insert(0,str(CV))
 import local_cv
@@ -15,6 +15,20 @@ from cv_workbench.pi.presentation import result_summary
 from cv_workbench.adapters.simulated import SimulatedMachine
 from cv_workbench.pi.approval_policy import cv_request
 from cv_workbench.storage import load
+
+class InitialGrant:
+    """The test operator may confirm a single bounded campaign, once."""
+    def __init__(self):
+        self.used=False
+
+    def confirm(self,req,work,original):
+        if self.used:
+            return False,"initial_grant_already_used"
+        if not req or req[0]!="cv_campaign_authorize":
+            return False,"operator_input_required"
+        ok,why=may_grant(work,req[1],original)
+        if ok:self.used=True
+        return ok,why
 
 def run(folder):
     folder=folder.resolve()
@@ -28,6 +42,7 @@ def run(folder):
     assert service.scheme=='https' and service.hostname and not service.username and not service.password
     assert val('CV_MODEL')==spec['model'] and val('CV_MODEL_API_KEY')
     assert spec['prompt']==test_input and spec['runner_sha256']==sha(Path(__file__)) and spec['policy_sha256']==sha(Path(__file__).with_name('policy.py'))
+    assert spec['operator_mode']=='initial-grant-only' and spec['local_cv_sha256']==sha(Path(local_cv.__file__))
     def clean(t):return str(t).replace(val('CV_MODEL_API_KEY'),'[secret]').replace(service.hostname,'[gateway]')
     path=initialize(folder/'work')
     ws=Workspace.open(path)
@@ -39,6 +54,7 @@ def run(folder):
     local_cv.LOCAL=path.parent
     sys.argv=['local_cv.py','chat']
     inbox=None
+    grant=InitialGrant()
     (folder/'user-prompt.txt').write_text(test_input,encoding='utf8')
     stats=dict(test=folder.name,model=val('CV_MODEL'),tools=[],workspace=str(path.parent))
     tick=time.monotonic()
@@ -77,19 +93,16 @@ def run(folder):
     class Ask(original_question):
         def prompt(self):
             req=cv_request(self.event)
-            ok,why=False,'unknown_question'
             if req and req[0]=='cv_campaign_authorize':
-                a=req[1]
-                ok,why=may_grant(work,a,original)
-                log('requested_grant',scope=a)
-            elif self.method=='item/commandExecution/requestApproval':
-                ok,why=read_access(self.params,ws.config_path.parent)
-                log('read_request',allowed=ok,reason=why,cmd=self.params.get('command'),cwd=self.params.get('cwd'))
-            log('operator',request=req[0] if req else self.method,accepted=ok,reason=why)
-            if self.method=='item/tool/requestUserInput':
-                done('operator_information_needed')
+                log('requested_grant',scope=req[1])
+            ok,why=grant.confirm(req,work,original)
+            if ok:
+                log('operator',request=req[0],accepted=True,reason=why)
+                inbox.put('同意')
             else:
-                inbox.put('同意' if ok else '拒绝')
+                log('operator_needed',request=req[0] if req else self.method,reason=why,
+                    after_initial_grant=grant.used)
+                done('operator_information_needed')
             return super().prompt()
     class View(original_view):
         def event(self,event):
@@ -126,11 +139,6 @@ def run(folder):
                 log(label,message=str(msg)[:150])
                 if label not in ('自动推进','会话待核对','错误'):done(label)
             super().notice(label,msg,*args,**kw)
-    class Client(original_client):
-        def request(self,method,params=None,**kw):
-            if method=='thread/start':params={**(params or {}),'sandbox':'read-only','approvalPolicy':'on-request'}
-            return super().request(method,params,**kw)
-    host.CodexClient=Client
     host.Question=Ask
     host.ConversationView=View
     host.interact=functools.partial(original_interact,terminal_factory=Operator)
@@ -162,7 +170,6 @@ def run(folder):
 original_interact=host.interact
 original_view=host.ConversationView
 original_question=host.Question
-original_client=host.CodexClient
 
 if __name__=='__main__':
     sys.exit(run(Path(sys.argv[1])))

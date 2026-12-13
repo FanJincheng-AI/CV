@@ -6,7 +6,7 @@ from pathlib import Path
 from lab import (CV, GOAL, RUNS, INITIAL, Bench, Workspace, WorkbenchError, load, save,
                  prepare, start_worker, sha, require)
 from gate import operator_validate,intake
-from reading import read_access
+from verify import lines,verify_unattended
 import trial
 from cv_workbench import service
 from cv_workbench.pi import config, intent
@@ -58,7 +58,6 @@ def main(path):
     Bench.start_runner=start
     trial.initialize=initialize
     trial.may_grant=approve
-    trial.read_access=read_access
     trial.original_interact=functools.partial(trial.original_interact,intent_interpreter=interpret)
     config.mcp_text=mcp_text
     # Keep the goal unchanged. The simulator reports its contract via status.
@@ -71,8 +70,13 @@ def main(path):
     result["verified"]=False
     if (base/"verified-result.json").is_file():
         report=load(base/"verified-result.json")
-        result["verified"]=bool(result.get("stop")=="registered" and report["outcome"]==result["operator_decision"]
-                                and not s.get("held") and len(report["rounds"])==result["tasks"] and rc==0)
+        try:
+            verify_unattended(lines(path/"trace.jsonl"))
+        except ValueError as ex:
+            result["unattended_issue"]=str(ex)
+        else:
+            result["verified"]=bool(result.get("stop")=="registered" and report["outcome"]==result["operator_decision"]
+                                    and not s.get("held") and len(report["rounds"])==result["tasks"] and rc==0)
     save(path/"result.json",result)
     return rc if rc else int(not result["verified"])
 

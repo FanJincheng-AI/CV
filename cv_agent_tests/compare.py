@@ -36,6 +36,9 @@ def evaluate(folder,scene):
     item["analysis"]=[{"task_id":e["task_id"],"delta_mV":e["delta_mV"],
                        "settings":[e["params"][k] for k in ("扫描速率","电位间隔","顶点电位1","顶点电位2")],
                        "digest":e["sample_sha256"]} for e in state.get("evidence",[])]
+    item["operator_needed"]=[{"sec":e["sec"],"request":e["request"],"reason":e["reason"]}
+                             for e in t if e["event"]=="operator_needed"]
+    item["operator_replies"]=sum(e["event"]=="operator" for e in t)
     item["timing"]={name:[x["sec"] for x in t if x["event"]=="tool" and x.get("name")==name and x.get("ok")]
                     for name in ["cv_campaign_authorize","cv_device_invoke","cv_experiment_start","cv_analysis_run","cv_campaign_pause"]}
     item["followups_without_manual_query"]=0
@@ -63,6 +66,8 @@ def total(rows):
     n=len(rows)
     d=[r["seconds"] for r in rows if r["seconds"] is not None]
     return dict(sessions=n,verified=sum(r["verified"] for r in rows),
+                operator_needed=sum(len(r["operator_needed"]) for r in rows),
+                operator_replies=sum(r["operator_replies"] for r in rows),
                 rounds=sum(r["rounds"] for r in rows),audited_rounds=sum(r["rounds"] for r in rows if r["verified"]),
                 no_gate_errors=sum(r["verified"] and not r["blocked"] for r in rows),
                 no_mcp_errors=sum(r["verified"] and not r["mcp_errors"] and not r["host_denials"] and not r["blocked"] for r in rows),
@@ -86,7 +91,11 @@ def audit(batch,partial=False):
     if batch.name!=OLD:
         launcher=code/"run.py" if code.parent.name=="history" else BASE/"run.py"
         check(spec["launcher_sha256"]==sha(launcher),"launcher changed")
-    check(sha(BASE/"policy.py")==spec["policy_sha256"] and sha(BASE/"trial.py")==spec["runner_sha256"],"harness changed")
+    source=code if (code/"trial.py").is_file() else BASE
+    check(sha(source/"policy.py")==spec["policy_sha256"] and sha(source/"trial.py")==spec["runner_sha256"],"harness changed")
+    if spec.get("operator_mode")=="initial-grant-only":
+        local=code/"local_cv.py" if (code/"local_cv.py").is_file() else BASE.parent/"local_cv.py"
+        check(sha(local)==spec["local_cv_sha256"],"local chat changed")
     rows=[]
     for i,scene in enumerate(spec["scenarios"],1):
         folder=batch/f"{i:02}"

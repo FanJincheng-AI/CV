@@ -14,6 +14,8 @@ def check(v,msg):
     if not v:raise ValueError(msg)
 
 def source_directory(batch):
+    archive=BASE/"history"/("guarded-"+batch.name)
+    if archive.is_dir():return archive
     archives={"20261213-204829":"guarded-204829",
               "offline-20261213-204701-594945":"guarded-204829",
               "20261213-210442":"guarded-210442",
@@ -27,6 +29,21 @@ def table(path,query):
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         return db.execute(query).fetchall()
 def lines(f):return [json.loads(l) for l in f.read_text(encoding="utf8").splitlines()]
+
+def verify_unattended(trace):
+    replies=[(i,e) for i,e in enumerate(trace) if e["event"]=="operator"]
+    check(len(replies)==1 and replies[0][1]["request"]=="cv_campaign_authorize"
+          and replies[0][1]["accepted"] is True,"expected a single initial approval")
+    check(not any(e["event"] in ("read_request","operator_needed","other_action")
+                  for e in trace),"operator request or non-CV action")
+    grants=[i for i,e in enumerate(trace) if e["event"]=="tool"
+            and e["name"]=="cv_campaign_authorize" and e["ok"]]
+    starts=[i for i,e in enumerate(trace) if e["event"]=="tool"
+            and e["name"]=="cv_experiment_start" and e["ok"]]
+    check(len(grants)==1 and starts and replies[0][0]<grants[0]<starts[0],"initial grant order")
+    check(trace[-1]["event"]=="end" and trace[-1]["grants"]==1
+          and [e["reason"] for e in trace if e["event"]=="host_exit"]==["registered"],
+          "unattended session did not finish")
 
 def verify(folder,scene,live):
     spec=load(folder.parent/"series.json")
@@ -60,6 +77,8 @@ def verify(folder,scene,live):
     closed=settings["campaign:"+auth[0]["campaign"]]
     check(closed["task_id"]==jobs[-1][0] and closed["outcome"]==outcome and closed["finished"] and closed["paused"],"closure mismatch")
     if live:
+        if spec.get("operator_mode")=="initial-grant-only":
+            verify_unattended(lines(folder/"trace.jsonl"))
         msgs=[v["text"] for k,v in settings.items() if k.startswith("operator_message:")]
         check(msgs==[GOAL] and (folder/"user-prompt.txt").read_text(encoding="utf8")==GOAL,"unexpected user messages")
         check(load(folder/"result.json")["verified"],"unverified process or exit")
