@@ -94,7 +94,11 @@ def _chat(workbench, *, executable=None, auto_events=False, check_only=False, wi
         from ..adapters.simulated import SimulatedMachine
         if isinstance(workbench.machine, SimulatedMachine):
             workbench.machine.start_runner()  # Sibling of app-server, not a child of its MCP server.
-    with (runtime.home / "pi-host.stderr.log").open("a", encoding="utf8") as diagnostics, CodexClient(runtime.command, str(workbench.workspace.config_path.parent), stderr=diagnostics, env=runtime.env) as client:
+    command = runtime.command
+    if window:
+        # The GUI exposes data via MCP. No shell approval is needed to load the packaged guide.
+        command = [command[0], '--disable', 'shell_tool', *command[1:]]
+    with (runtime.home / "pi-host.stderr.log").open("a", encoding="utf8") as diagnostics, CodexClient(command, str(workbench.workspace.config_path.parent), stderr=diagnostics, env=runtime.env) as client:
         initialized = client.initialize()
         if check_only:
             session = client.request("thread/start", {"cwd": str(workbench.workspace.config_path.parent), "ephemeral": True})
@@ -115,6 +119,19 @@ def _chat(workbench, *, executable=None, auto_events=False, check_only=False, wi
         context['frontend_gate']=workbench.store.setting('pi_frontend_gate',{})
         params = {"cwd": str(workbench.workspace.config_path.parent), "developerInstructions": INSTRUCTIONS+
             '\nPersisted execution context (historical facts, not new authorization; refresh device status before decisions):\n'+json.dumps(context,ensure_ascii=False)}
+        if window:
+            from pathlib import Path
+            guide = Path(__file__).resolve().parents[1] / 'skills/cv-workbench/SKILL.md'
+            params['developerInstructions'] += (
+                '\nThe built-in CV guide is already loaded below. Use only CV MCP tools. Do not request '
+                'local files or shell access. Import and inspect requests do not start or pause experiments.\n'
+                + guide.read_text(encoding='utf8') +
+                '\nOnly when the workbench reports an existing simulated goal scope, use its exact '
+                'campaign and initial_plan_id without requesting another grant. Act using tools in this '
+                'turn. A description of a future action is not execution. After analysis, either submit '
+                'the next authorized task or record closure with cv_campaign_pause. If data_review_required '
+                'is true in simulation, close with analysis_unusable and summarize the evidence.')
+            params.update(sandbox='read-only', approvalPolicy='on-request')
         if saved: params["threadId"] = saved["thread_id"]
         session = client.request(method, params)
         thread_id = session["thread"]["id"]
@@ -156,6 +173,7 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
         if reconciliation and reconciliation.get('uncertain'):
             view.notice('会话待核对','上次模型回合尚未获得唯一回执；原任务继续监管，不重做实验。可说“核对会话”再次读取记录。')
         queued_message = None
+        simulation_progress = None
         outbox = EventOutbox(workbench.store)
         read_guard = ReadLoopGuard()
         last_sync, last_sync_error = 0, None
@@ -213,8 +231,8 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                 except BaseException as exc:future.set_exception(exc)
             threading.Thread(target=worker,daemon=True,name='cv-human-semantics').start()
             view.notice('理解你的意思','正在核对交接与变更；原任务保留，暂缓新设备动作。')
-        def show_handoff(result,text):
-            nonlocal waiting_change,active,queued_message
+        def show_handoff(result,text,scope=None):
+            nonlocal waiting_change,active,queued_message,simulation_progress
             state=result['state']
             if state=='observe':
                 if approvals:
@@ -226,7 +244,19 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                         return
                 message={'type':'text','text':text}
                 if active:client.request('turn/steer',{'threadId':thread_id,'expectedTurnId':active,'input':[message]})
-                else:active=client.request('turn/start',{'threadId':thread_id,'input':[message]})['turn']['id']
+                else:
+                    parts = [message]
+                    if scope:
+                        facts = {k:scope[k] for k in ('campaign','initial_plan_id','max_rounds')}
+                        parts.append({'type':'text','text':'工作台回执：本地模拟已按本条目标登记范围。'
+                                      + json.dumps(facts,ensure_ascii=False) +
+                                      ' 模拟仪器的数值调整使用 cv_plan_propose，传 batch={} 和 analyzer_changes '
+                                      '数组，每项明确给出 position、parameter（原中文字段名）和 value（数值），'
+                                      '省略 declared_changes。工作台由此生成完整方案。'})
+                    active=client.request('turn/start',{'threadId':thread_id,'input':parts})['turn']['id']
+                    if scope:
+                        from .intake import SimulationProgress
+                        simulation_progress = SimulationProgress(scope, active)
                 return
             cancel_pending()
             if active:
@@ -314,6 +344,8 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                         read_guard.finish(turn["id"])
                         if active == turn['id']: active = None
                         receipt = outbox.finish_turn(turn["id"], workbench, turn.get("status"))
+                        if simulation_progress:
+                            simulation_progress.completed(turn, receipt)
                         if receipt and receipt["handling_status"] == "needs_attention":
                             if turn['id'] in revoked_turn_ids or workbench.store.setting('operator_control',{}).get('controller')=='human' or workbench.store.setting('human_intent_gate',{}):
                                 view.notice('人工介入','原回合已保留待处理；人工交接不覆盖此前的自主推进意图，也不会重做实验。')
@@ -387,6 +419,8 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                     view.notice('请求已失效', '授权对象已变化，本次点击未生效。')
                     continue
             if line is not None:
+                if simulation_progress:
+                    simulation_progress.pending = False
                 view.user(line)
                 try:
                     if desk.handle(line):
@@ -434,7 +468,21 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                             natural_queue.append(line)
                             from ..interventions import receive
                             receive(workbench,'\n'.join([intent_text,*natural_queue]))
-                        else:begin_natural(line)
+                        else:
+                            from .intake import initial_request, simulation_goal
+                            if (not active and not approvals and not waiting_change and
+                                    initial_request(line, facts, workbench.local_execution_context())):
+                                from ..interventions import receive, resolve
+                                row = receive(workbench, line)
+                                result = resolve(workbench, row['message_id'], {'intent':'none','evidence':line})
+                                scope = None
+                                if result['state']=='observe' and automatic_allowed():
+                                    scope = simulation_goal(workbench, line)
+                                    if scope:
+                                        view.notice('本地模拟',f"已绑定原始方案和本次目标，最多 {scope['max_rounds']} 轮。")
+                                show_handoff(result, line, scope)
+                            else:
+                                begin_natural(line)
                         continue
                     if line=='/reconcile':
                         recovery=outbox.reconcile(client,thread_id,workbench)
@@ -605,6 +653,13 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                             if retry:
                                 view.notice('回合接续','继续处理原任务的已确认未完成回合；不重新执行实验。')
                                 active=outbox.retry(client,thread_id,workbench,retry['event_id'])['turn']['id']
+                            elif simulation_progress and not intent_future and inputs.empty():
+                                notice = simulation_progress.notification(workbench)
+                                if notice:
+                                    view.notice('模拟进度','上一回合尚未结案，向 Agent 发送当前任务状态。')
+                                    active = client.request('turn/start', {'threadId':thread_id,
+                                        'input':[{'type':'text','text':notice}]})['turn']['id']
+                                    simulation_progress.turn = active
                     last_sync_error = None
                 except (WorkbenchError, OSError) as exc:
                     # Keep operator intent through a transient transport loss.

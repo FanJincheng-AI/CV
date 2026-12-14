@@ -231,7 +231,10 @@ class ConversationView:
                         for field in ("task_id", "campaign", "action", "operation"):
                             if field in args: fields.append(f"{field}={args[field]}")
                         if isinstance(args.get("source"), str): fields.append("文件=" + args["source"].replace("\\", "/").rsplit("/", 1)[-1])
-                        if isinstance(args.get("batch"), dict): fields.append(f"方案含{len(args['batch'].get('空瓶字典', {}))}个样品")
+                        if isinstance(args.get("analyzer_changes"), list):
+                            fields.append(f"沿用上一轮方案，调整 {len(args['analyzer_changes'])} 项参数")
+                        elif isinstance(args.get("batch"), dict):
+                            fields.append(f"方案含{len(args['batch'].get('空瓶字典', {}))}个样品")
                     self.notice(f"工具 #{number} · 开始", title + ("｜" + "，".join(fields) if fields else ""))
                 elif method == "item/completed" and key not in self.finished:
                     self.finished.add(key)

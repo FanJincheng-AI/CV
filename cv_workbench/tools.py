@@ -29,8 +29,11 @@ TOOLS = {
     "cv_capabilities": spec("查询当前执行端可用操作及旧CV清单的登记情况；登记不等于真机可用。", {"group": TEXT}),
     "cv_plan_import": spec("导入可信人工原JSON，保留原件；不启动、不做科学批准。", {"source": TEXT}, ["source"]),
     "cv_plan_inspect": spec("读取已明确导入的计划。", {"plan_id": TEXT}, ["plan_id"]),
-    "cv_plan_propose": spec("依据最新分析生成完整后续方案。用 declared_changes 声明每项变更的 path 字符串数组及 value（删除用 removed=true），与实际差异核对。",
+    "cv_plan_propose": spec("依据最新分析生成完整后续方案。完整 batch 用 declared_changes 核对。仅内置模拟仪器可用 batch={} 和 analyzer_changes 数值列表，从父任务生成完整方案，此时省略 declared_changes。",
         {"parent_task_id": TEXT, "batch": {"type": "object"}, "reason": TEXT,
+         "analyzer_changes": {"type":"array","minItems":1,"items":{
+             "type":"object","properties":{"position":TEXT,"parameter":TEXT,"value":{"type":"number"}},
+             "required":["position","parameter","value"],"additionalProperties":False}},
          "declared_changes": {"type": "array", "items": {"type": "object"}}}, ["parent_task_id", "batch", "reason"]),
     "cv_experiment_start": spec("显式开始；立即返回任务身份。重试必须沿用原幂等键，返回收单不等于仪器动作。",
         {"plan_id": TEXT, "idempotency_key": TEXT, "campaign": CAMPAIGN_ID}, ["plan_id", "idempotency_key"]),
@@ -107,6 +110,35 @@ def invoke(workbench, operation, arguments=None):
     return workbench.machine.invoke(operation, arguments or {})
 
 
+def _proposal(workbench, parent_task_id, batch, reason, declared_changes=None, analyzer_changes=None):
+    if analyzer_changes is not None:
+        from copy import deepcopy
+        from math import isfinite
+        from .adapters.simulated import SimulatedMachine
+        machine = workbench.workspace.machine
+        if (type(workbench.machine) is not SimulatedMachine or machine['kind'] != 'simulated'
+                or 'transport' in machine or batch or declared_changes is not None):
+            raise WorkbenchError('INVALID_ARGUMENTS','数值调整仅供内置模拟器使用，须单独提供，不得混合两种方案')
+        parent = workbench.store.get('tasks',parent_task_id)
+        batch = deepcopy(parent['request']['batch'])
+        # JSON storage sorts keys. Preserve the actual submitted order, including multi-sample plans.
+        positions = batch['空瓶字典']
+        batch['空瓶字典'] = {p:positions[p] for p in parent['request']['sample_order']}
+        declared_changes = []
+        seen = set()
+        for row in analyzer_changes:
+            pos, key, value = row['position'], row['parameter'], row['value']
+            params = batch['分析仪参数'].get(pos, {})
+            old = params.get(key)
+            if (pos not in positions or (pos,key) in seen or type(old) not in (int,float)
+                    or not isfinite(value) or old == value):
+                raise WorkbenchError('INVALID_ARGUMENTS','请只调整已有的数值参数，每项一次且须改变原值')
+            seen.add((pos,key))
+            params[key] = value
+            declared_changes.append({'path':['分析仪参数',pos,key],'value':value})
+    return workbench.propose(parent_task_id, batch, reason, declared_changes)
+
+
 def call(workbench, name, arguments=None):
     from jsonschema import Draft202012Validator
     arguments = {} if arguments is None else arguments
@@ -122,7 +154,7 @@ def call(workbench, name, arguments=None):
         "cv_capabilities": lambda **args: capabilities(workbench, **args),
         "cv_plan_import": workbench.import_plan,
         "cv_plan_inspect": workbench.inspect_plan,
-        "cv_plan_propose": workbench.propose,
+        "cv_plan_propose": lambda **args: _proposal(workbench, **args),
         "cv_experiment_start": workbench.start,
         "cv_experiment_status": workbench.task_status,
         "cv_experiment_control": workbench.control,

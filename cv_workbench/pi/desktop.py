@@ -88,7 +88,8 @@ class Window:
         self.ticket = None
         self.quit_sent = False
         self.task_root = port.workbench.workspace.root / 'tasks'
-        root.title('Pi  ·  CV 实验工作台')
+        simulated = port.workbench.workspace.machine.get('kind') == 'simulated'
+        root.title('Pi  ·  CV 实验工作台' + ('（本地模拟）' if simulated else ''))
         root.geometry('1180x780')
         root.minsize(920, 650)
         root.configure(bg=BG)
