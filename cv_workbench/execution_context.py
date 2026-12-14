@@ -19,6 +19,7 @@ def read(db):
             'paused':policy.get('paused',False),'paused_by':policy.get('paused_by'),'finished':policy.get('finished',False),
             'outcome':policy.get('outcome'),'completion_reason':policy.get('reason'),
             'last_task_id':task.get('task_id'),'last_plan_id':task.get('plan_id'),'last_task_state':task.get('state'),
+            'duplicate_samples':task.get('duplicate_samples',{}),'data_review_required':bool(task.get('duplicate_samples')),
             'analysis_status':task.get('analysis_status'),'analysis_id':task.get('analysis_id'),'analysis_error':task.get('analysis_error')})
     human=db.execute("SELECT body FROM settings WHERE key='operator_control'").fetchone()
     automatic=db.execute("SELECT body FROM settings WHERE key='pi_auto_events_enabled'").fetchone()

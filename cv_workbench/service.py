@@ -11,6 +11,7 @@ from .errors import WorkbenchError
 from .storage import Store, atomic_bytes, confined, digest, encoded, exclusive_file, load, native_path, parse_json, save
 from .workspace import Workspace
 from .collaboration import capture,require_current,snapshot as authority_snapshot
+from . import validation
 
 
 BATCH_FIELDS = {"空瓶字典", "分析仪参数", "金属浴参数", "单工位参数"}
@@ -175,30 +176,41 @@ class Workbench:
 
     def inspect_plan(self, plan_id):
         plan = self.store.get("plans", plan_id)
-        return {**self._plan_summary(plan), "batch": plan["batch"]}
+        positions = plan['batch']['空瓶字典']
+        plan['batch']['空瓶字典'] = {k: positions[k] for k in plan.get('sample_order', positions)}
+        return {**self._plan_summary(plan), "batch": plan["batch"],
+                "verified_changes": plan.get("verified_changes")}
 
     def authorize_campaign(self, **arguments):
         from .authorization import grant
         return grant(self, **arguments)
 
-    def propose(self, parent_task_id, batch, reason):
+    def propose(self, parent_task_id, batch, reason, declared_changes=None):
         parent_record=self.store.get('tasks',parent_task_id)
         if (parent_record.get('invalidated_by_intervention') or parent_record.get('context_revision')!=self.store.setting('physical_context',{}).get('revision')):
             raise WorkbenchError('PARENT_CONTEXT_STALE','父任务属于变更前的现场，不能用旧数据生成当前样品方案')
         if not self.workspace.policy["allow_agent_plans"]:
             raise WorkbenchError("OUTSIDE_AUTHORIZATION", "工作区未授权 Agent 生成后续方案")
         parent = self.task_status(parent_task_id)
-        if parent["state"] != "completed":
+        if parent.get("stale") or parent["state"] != "completed":
             raise WorkbenchError("PARENT_NOT_COMPLETED", "后续规划需要已完成的父任务；新人工任务不受此条件限制")
         if not isinstance(reason, str) or not reason.strip() or len(reason) > 4000:
             raise WorkbenchError("PROPOSAL_REASON_REQUIRED", "请记录方案变化依据")
         batch = batch_shape(batch)
         parent_task = self.store.get('tasks', parent_task_id)
+        if self.actor == 'agent':
+            campaign = parent_task['campaign']
+            scope = self.store.setting('authorization:'+campaign, {})
+            with self.store.transaction() as db:
+                validation.check_parent(parent_task, validation.latest(db, campaign),
+                                        parent_task.get('analysis_id'), scope.get('autonomy'))
+        changes = validation.verify_changes(parent_task['request']['batch'], batch, declared_changes,
+                                             parent_task['request'].get('sample_order'), list(batch['空瓶字典']))
         self.physical_check(batch, self.store.get('plans', parent_task['plan_id'])['batch'])
         raw = json.dumps(batch, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode('utf8')
         return self._store_plan(batch, raw, "agent", {
             "parent_task_id": parent_task_id, "reason": reason,
-            "parent_analysis_id": self.store.get("tasks", parent_task_id).get("analysis_id")})
+            "verified_changes": changes, "parent_analysis_id": parent_task.get("analysis_id")})
 
     def start(self, plan_id, idempotency_key, campaign="main"):
         self.guard_agent()
@@ -215,7 +227,13 @@ class Workbench:
         parent_batch = self.store.get('plans', parent['plan_id'])['batch'] if parent else None
         physical = self.physical_check(plan['batch'], parent_batch)
         original = native_path(self.workspace.root / "plans" / plan_id / "original.json")
-        if sha256(original.read_bytes()).hexdigest() != plan["raw_sha256"]:
+        raw = original.read_bytes()
+        if sha256(raw).hexdigest() != plan["raw_sha256"]:
+            raise WorkbenchError("PLAN_CHANGED", "原件已变化，必须作为新方案导入")
+        parsed = parse_json(raw)
+        if (digest(plan["batch"]) != plan["batch_sha256"]
+                or digest(parsed) != plan["batch_sha256"]
+                or list(parsed["空瓶字典"]) != plan.get("sample_order", list(parsed["空瓶字典"]))):
             raise WorkbenchError("PLAN_CHANGED", "原件已变化，必须作为新方案导入")
         if plan["source"] == "agent" and not self.workspace.policy["allow_agent_plans"]:
             raise WorkbenchError("OUTSIDE_AUTHORIZATION", "后续方案执行尚未授权")
@@ -240,6 +258,8 @@ class Workbench:
                 gui=health.get('gui',{})
                 if gui.get('startup_reset_supported') and (gui.get('startup_reset') or {}).get('state')!='completed':
                     raise WorkbenchError('STARTUP_RESET_REQUIRED','当前CV会话尚未完成启动复位；先调用startup.reset，确认完成后开始实验')
+                if self.actor == 'agent':
+                    validation.check_ready(health)
                 existing = [json.loads(row[0]) for row in db.execute("SELECT body FROM tasks")]
                 same = [row for row in existing if row["campaign"] == campaign]
                 from .authorization import enforce
@@ -261,6 +281,12 @@ class Workbench:
                         raise WorkbenchError("PARENT_CAMPAIGN_MISMATCH", "后续任务必须属于父任务的实验编号")
                     scope_row=db.execute('SELECT body FROM settings WHERE key=?',('authorization:'+campaign,)).fetchone()
                     goal_scope=json.loads(scope_row[0]).get('autonomy') if scope_row else None
+                    if self.actor == 'agent' and not plan.get('intervention_id'):
+                        validation.check_parent(parent, max(same, key=lambda t: t['round']),
+                                                plan.get('parent_analysis_id'), goal_scope)
+                        validation.verify_changes(parent['request']['batch'], plan['batch'],
+                                                  plan.get('verified_changes'), parent['request'].get('sample_order'),
+                                                  plan.get('sample_order'))
                     if not goal_scope and any(row["request"].get("parent_task_id") == plan["parent_task_id"] for row in same):
                         raise WorkbenchError("FOLLOWUP_ALREADY_RESERVED", "父任务已有后续提交意图，请查询原任务")
                 task_id = uuid4().hex
@@ -301,6 +327,11 @@ class Workbench:
                     current=self.store.setting('authorization:'+task['campaign'],{})
                     if current.get('authorization_id')!=task['authorization_id']:
                         raise WorkbenchError('CAMPAIGN_AUTHORIZATION_CHANGED','提交期间授权已改变，未向执行端提交任务')
+                if self.actor == 'agent':
+                    fresh = self.connect()
+                    if fresh['gui_session_id'] != task['request']['gui_session_id']:
+                        raise WorkbenchError('SESSION_CHANGED','会话已改变，保留原任务核对，不重新提交')
+                    validation.check_ready(fresh)
                 require_current(self,authority)
                 status = self.machine.submit(task["request"])
             self._update_status(task["task_id"], status)
@@ -400,6 +431,17 @@ class Workbench:
                 if (prior.get('outcome'),prior.get('task_id'),prior.get('reason')) != (outcome,task_id,reason):
                     raise WorkbenchError('CAMPAIGN_COMPLETED','目标已有结束记录，不能通过重复提交改写原结论')
                 return {"campaign":campaign,"future_agent_submissions_paused":True,"current_experiment_changed":False,**prior}
+            if outcome is not None:
+                current = validation.latest(db, campaign)
+                if not current or current['task_id'] != task_id:
+                    raise WorkbenchError('INVALID_CLOSURE', '结案必须使用本目标的最新任务')
+                if outcome == 'objective_reached':
+                    if current.get('invalidated_by_intervention') or current.get('analysis_status') not in {'completed','needs_review'}:
+                        raise WorkbenchError('ANALYSIS_REQUIRED', '当前分析已失效，请重新核对原任务')
+                    if self.actor == 'agent' and scope.get('autonomy') and current.get('duplicate_samples'):
+                        raise WorkbenchError('DUPLICATE_SAMPLE', '原始曲线重复，不能自主登记达标')
+                    if self.actor == 'agent' and current.get('analysis_status') == 'needs_review':
+                        raise WorkbenchError('ANALYSIS_REQUIRED', '分析待复核，不能自主登记达标')
             if prior.get('finished') and not paused:
                 if self.actor!='operator' or scope.get('authorization_id')==prior.get('completion_authorization_id'):
                     raise WorkbenchError('CAMPAIGN_COMPLETED','本次目标已经结束；旧授权不会自动重新开始，需要明确新目标/授权')
@@ -548,7 +590,7 @@ class Workbench:
             with self.store.transaction() as db:
                 task=json.loads(db.execute('SELECT body FROM tasks WHERE id=?',(task_id,)).fetchone()[0])
                 task.update(analysis_status='failed',analysis_error={'code':error.code,'message':str(error),
-                    'retryable':error.code not in {'MANIFEST_CHANGED','MANIFEST_IDENTITY_MISMATCH','RESULT_IDENTITY_MISMATCH'},'device_reexecution_required':False})
+                    'retryable':error.code not in {'MANIFEST_CHANGED','MANIFEST_IDENTITY_MISMATCH','RESULT_IDENTITY_MISMATCH','PARAMETER_MISMATCH','RECEIPT_MISMATCH'},'device_reexecution_required':False})
                 if task.get('invalidated_by_intervention'):task['analysis_status']='invalidated'
                 db.execute('UPDATE tasks SET body=? WHERE id=?',(encoded(task).decode(),task_id))
             if task.get('invalidated_by_intervention'):
@@ -566,6 +608,9 @@ class Workbench:
         identity=digest({'result':result,'policy':policy})
         directory=native_path(self.workspace.root/'analysis'/task_id/identity)
         task=self.store.get('tasks',task_id)
+        folder = self.workspace.root / 'tasks' / task_id
+        hashes = validation.verify_result(task, load(folder/'manifest.json'), result,
+                                          load(folder/'download/receipt.json'))
         if task.get('analysis_id')==identity and task.get('worker_summary_sha256'):
             try:
                 cached=load(directory/'summary.json')
@@ -578,6 +623,7 @@ class Workbench:
                 verified=False
             if verified:
                 from .result_bundle import publish
+                cached=validation.annotate_duplicates(self.store,task,hashes,cached)
                 cached=publish(self.workspace,task,{**cached,'report_ref':str(directory/'report.json')})
                 return self._record_analysis_summary(task_id,cached,task['worker_summary_sha256'])
         with self.store.transaction() as db:
@@ -589,6 +635,7 @@ class Workbench:
         from .analysis import run_isolated
         summary = run_isolated(self.workspace, self.store.get("tasks", task_id))
         worker_hash=digest(summary)
+        summary = validation.annotate_duplicates(self.store,task,hashes,summary)
         from .result_bundle import publish
         summary = publish(self.workspace,self.store.get('tasks',task_id),summary)
         emit(self.workspace.root, '本机v9分析已返回：'+summary['analysis_status'])
@@ -604,7 +651,8 @@ class Workbench:
             task = json.loads(db.execute("SELECT body FROM tasks WHERE id=?", (task_id,)).fetchone()[0])
             if task.get('invalidated_by_intervention'):
                 raise WorkbenchError('RESULT_CONTEXT_INVALIDATED','分析落盘前现场已变更，不能恢复旧结果的有效状态')
-            task.update(analysis_status=summary["analysis_status"], analysis_id=summary["analysis_id"],worker_summary_sha256=worker_hash)
+            task.update(analysis_status=summary["analysis_status"], analysis_id=summary["analysis_id"],worker_summary_sha256=worker_hash,
+                        sample_hashes=summary['sample_hashes'], duplicate_samples=summary['duplicate_samples'])
             task.pop('analysis_error',None)
             db.execute("UPDATE tasks SET body=? WHERE id=?", (encoded(task).decode(), task_id))
         return summary

@@ -233,8 +233,14 @@ class Inspection:
             paths=[self.path(".",True)]
         if verb=="select-string":need("pattern" in params,"missing_pattern")
         if verb=="get-childitem":cmd["listing"]=paths
-        elif verb=="resolve-path":need(all(p.exists() for p in paths),"missing_file")
-        elif verb!="test-path":need(all(p.is_file() for p in paths),"missing_file")
+        elif verb!="test-path":
+            for path in paths:
+                # Only after the original drive, syntax and public-scope checks.
+                if os.name=="nt" and len(str(path))>=248:
+                    from cv_workbench.storage import native_path
+                    path=native_path(path).resolve()
+                    need(path.is_relative_to(native_path(self.base).resolve()),"outside_workspace")
+                need(path.exists() if verb=="resolve-path" else path.is_file(),"missing_file")
 
     def public_tree(self,p):
         rel=p.relative_to(self.base).as_posix().lower()

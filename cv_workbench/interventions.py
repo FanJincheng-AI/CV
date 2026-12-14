@@ -271,7 +271,16 @@ def resolve(workbench,message_id,decision):
         workbench.physical_check(row['next_batch'])
     except WorkbenchError as exc:return _save(workbench,row,'needs_clarification',question=str(exc),error_code=exc.code)
     revision=row['change_context']['revision']
-    next_plan=workbench._store_plan(row['next_batch'],encoded(row['next_batch']),'agent',{
+    # SQLite stores canonical JSON with sorted keys. A parameter edit must not
+    # silently reorder the operator's original sample queue.
+    batch = row['next_batch']
+    positions = batch['空瓶字典']
+    order = task['request'].get('sample_order', list(positions))
+    batch['空瓶字典'] = {key: positions[key] for key in order}
+    raw = json.dumps(batch, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode('utf8')
+    from .validation import verify_changes
+    next_plan=workbench._store_plan(batch,raw,'agent',{
+        'verified_changes':verify_changes(task['request']['batch'],batch,None),
         'parent_task_id':task['task_id'],'parent_analysis_id':None if row['affects_current'] else task.get('analysis_id'),
         'reason':'人工消息登记的变更；重新核对后续接','intervention_id':message_id})
     receipt={**grant,'authorization_id':uuid4().hex,'context_revision':revision,'previous_authorization_id':grant['authorization_id'],

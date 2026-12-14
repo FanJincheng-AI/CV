@@ -40,6 +40,8 @@ INSTRUCTIONS += """ Ordinary operator language is interpreted by a separate read
 
 INSTRUCTIONS += """ At startup an existing identity-verified connected CV is reused, including its running task; connecting never resets or starts an experiment. CV_PROCESS_CONFLICT means an original/unverified CV owns the device: leave it running, stay in read-only conversation, and ask for local inspection. Wait until its experiment has ended and a person closes it normally before an explicit connect request. Never kill, inject into, silently adopt or launch a second instance. A stale bridge/PID is not identity proof. """
 
+INSTRUCTIONS += """ For autonomous follow-ups use the latest completed analysis in this campaign. Send declared_changes as a list of {path: [field, position, parameter], value: new_value} for all edits, then compare verified_changes on plan inspection. A data_review_required result means a sample file repeats earlier bytes. Report the task and position, hold autonomous progression, and request review or register analysis_unusable. Do not claim objective_reached from a duplicate. Never infer unavailable physical signals from synthetic readiness."""
+
 def cv_tools_ready(client, thread_id):
     """Wait for MCP startup before allowing the first model turn; no model call."""
     deadline = time.monotonic() + 30

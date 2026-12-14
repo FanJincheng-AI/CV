@@ -90,6 +90,9 @@ def seal(root, job):
     def rows(role):
         result = [{k: v for k, v in r.items() if k != "role"} for r in job["curves"] if r["role"] == role]
         require([r["position"] for r in result] == request["sample_order"], "RESULT_INCOMPLETE")
+        if role == "sample":
+            for row in result:
+                row["submitted_cv"] = request["batch"]["分析仪参数"][row["position"]]
         return result
     data = dict(schema="cv-execution/1", job_id=tid, status="completed", measurements=rows("sample"),
                 reference_measurements=rows("reference"), **common)

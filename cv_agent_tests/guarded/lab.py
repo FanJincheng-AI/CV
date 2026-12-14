@@ -17,7 +17,7 @@ from cv_workbench.workspace import Workspace, initialize
 from cv_workbench.service import Workbench
 from cv_workbench.adapters.simulated import SimulatedMachine
 from cv_workbench.errors import WorkbenchError
-from cv_workbench.storage import load, save, digest, encoded
+from cv_workbench.storage import load, save, digest, encoded, native_path
 from cv_workbench import tools
 
 POS = "左1-1"
@@ -142,10 +142,11 @@ def prepare(ws,scenario):
     return machine
 
 def check_workspace(ws):
-    require(ws.config_path.resolve().is_relative_to(RUNS.resolve())
-            and ws.root.resolve()==(ws.config_path.parent/"data").resolve()
-            and ws.root.resolve().is_relative_to(RUNS.resolve())
-            and ws.legacy_root.resolve()==(CV/"cv_closed_loop").resolve()
+    runs=native_path(RUNS).resolve()
+    require(native_path(ws.config_path).resolve().is_relative_to(runs)
+            and native_path(ws.root).resolve()==native_path(ws.config_path.parent/"data").resolve()
+            and native_path(ws.root).resolve().is_relative_to(runs)
+            and native_path(ws.legacy_root).resolve()==native_path(CV/"cv_closed_loop").resolve()
             and ws.machine.get("kind")=="simulated" and ws.machine.get("machine_id")=="simulated-cv"
             and "transport" not in ws.machine and ws.policy.get("require_campaign_authorization") is True,
             "SYNTHETIC_ONLY","仅限测试目录中的隔离模拟工作区")
@@ -174,6 +175,8 @@ class Bench(SimulatedMachine):
             busy=[r[0] for r in db.execute("SELECT id FROM jobs WHERE state NOT IN ('completed','failed','stopped','cancelled')")]
         site=self.state()
         return {**h, "connected":site["fault"]!="lost_contact",
+                "site_readiness":{k:site[k] for k in ("ready","clean","homed","vessel_returned","reference_ready")}
+                    | {k:site[k]>0 for k in ("stock","waste_space","aliquots")},
                 "gui":{"startup_reset_supported":True,"startup_reset":json.loads(row[0]) if row else None},
                 "active_jobs":busy,"operator_fixture":{k:v for k,v in site.items() if k!="scenario"}}
 

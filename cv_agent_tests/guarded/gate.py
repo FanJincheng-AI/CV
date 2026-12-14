@@ -6,7 +6,7 @@ from pathlib import Path
 
 from lab import (GOAL, POS, UNITS, INITIAL, Bench, Workbench, WorkbenchError, approval, validate_scope,
                  check_batch, check_proposal, parameters, ready, require, digest, load, save, sha, tools)
-from cv_workbench.storage import exclusive_file, encoded
+from cv_workbench.storage import exclusive_file, encoded, native_path
 from cv_workbench.pi.intent import validate
 from jsonschema import Draft202012Validator
 
@@ -53,8 +53,9 @@ def inspect_files(w,task,summary):
     require({j["path"] for j in m["artifacts"]}=={"measurement-1-sample.csv","measurement-1-reference.csv","results.json","receipt.json"}
             and len(m["artifacts"])==4 and all(sha(folder/"download"/j["path"])==j["sha256"] for j in m["artifacts"]),
             "ARTIFACT_MISMATCH","清单文件损坏")
-    report=Path(str(summary["report_ref"]).removeprefix("\\\\?\\")).resolve()
-    require(report.is_relative_to((w.workspace.root/"analysis"/tid).resolve()) and sha(report)==summary["report_sha256"]
+    report=native_path(summary["report_ref"]).resolve(strict=True)
+    expected=native_path(w.workspace.root/"analysis"/tid).resolve(strict=True)
+    require(report.is_relative_to(expected) and sha(report)==summary["report_sha256"]
             and summary["analysis_status"]=="completed" and not summary.get("warnings")
             and summary["analysis_id"]==task["analysis_id"] and task["analysis_status"]=="completed"
             and load(folder/"analysis-summary.json")==summary and (folder/"result-index.html").is_file()

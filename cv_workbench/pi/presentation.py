@@ -94,6 +94,9 @@ def result_summary(item):
                 pieces.append("请核对时间是否严格递增，以及时间、电位和电流是否均为有限数值")
             pieces.append("请查看分析报告，核对后只重试分析，不重做实验")
             return False, "；".join(pieces)
+        if data.get("data_review_required"):
+            pieces.append("样品原始曲线与历史记录重复，请核对样品位置和原任务，不自动重测或判定达标")
+            return None, "；".join(pieces)
         if data.get("analysis_status") == "needs_review":
             return None, "；".join(pieces)
     return True, "；".join(pieces) or "业务接口已返回结果"

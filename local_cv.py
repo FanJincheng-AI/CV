@@ -23,7 +23,7 @@ def repeated_scope(store, args):
     if not saved or not saved.get("autonomy") or not args.get("autonomy"):
         return False
     status = store.setting("campaign:" + campaign, {})
-    if status.get("finished") or status.get("paused") or saved.get("deadline_unix", 0) <= time.time():
+    if status.get("finished") or status.get("paused") or saved.get("deadline_unix", float("inf")) <= time.time():
         return False
     if (store.setting("operator_control", {}).get("controller") == "human"
             or store.setting("human_intent_gate", {})
@@ -104,10 +104,13 @@ def run_simulated_chat(cli, args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CV 内置模拟端。check 和 demo 均不调用模型。")
+    parser = argparse.ArgumentParser(description="CV 内置模拟端。check、demo 和 rehearse 均不调用模型。")
     parser.add_argument("mode", nargs="?", default="check",
-                        choices=["check", "demo", "check-model", "chat"])
+                        choices=["check", "demo", "rehearse", "check-model", "chat"])
     mode = parser.parse_args().mode
+    if mode == "rehearse":
+        from cv_lab_sim.rehearse import main as rehearse
+        return rehearse()
     values = dotenv_values(ROOT / ".env", encoding="utf-8-sig", interpolate=False)
 
     def setting(name, default=""):

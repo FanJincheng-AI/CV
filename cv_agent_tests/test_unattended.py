@@ -50,6 +50,9 @@ class UnattendedChecks(unittest.TestCase):
             settings.pop("operator_control")
         with patch("local_cv.time.time", return_value=950):
             self.assertFalse(local_cv.repeated_scope(store, modified))
+            # A round-only grant has no time deadline.
+            settings["authorization:demo"].pop("deadline_unix")
+            self.assertTrue(local_cv.repeated_scope(store, modified))
 
     def test_only_one_valid_grant(self):
         grant = trial.InitialGrant()

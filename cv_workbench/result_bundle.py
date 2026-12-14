@@ -44,6 +44,9 @@ def publish(workspace, task, summary):
     warnings = summary.get('warnings', [])
     items = ''.join('<li><a href="'+quote(path,safe='/.-_')+'">'+escape(title)+'</a></li>' for path,title in links)
     notice = ''.join('<li>'+escape(str(warning))+'</li>' for warning in warnings)
+    for position, previous in summary.get('duplicate_samples', {}).items():
+        notice += ('<li><strong>数据待复核</strong>　'+escape(position)+' 的样品文件与历史任务 '+
+                   escape(previous)+' 逐字节相同。请核对数据来源，勿据此判定优化成功。</li>')
     text = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>CV 实验结果</title>'
             '<style>body{font:16px/1.7 system-ui;max-width:900px;margin:40px auto;padding:0 20px}code{word-break:break-all}</style>'
             '<h1>CV 实验结果</h1><p>'+escape(label)+'</p><p>实验编号：'+escape(task['campaign'])+
