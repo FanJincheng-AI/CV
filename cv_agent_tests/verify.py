@@ -45,6 +45,33 @@ def verify_unattended(trace):
           and [e["reason"] for e in trace if e["event"]=="host_exit"]==["registered"],
           "unattended session did not finish")
 
+def verify_autonomous(trace, decisions, spec):
+    """Match an isolated simulation's actions to model calls, without operator answers."""
+    check([e["text"] for e in trace if e["event"]=="goal"] == [spec["prompt"]] == [GOAL],
+          "unexpected simulation goal")
+    check(not any(e["event"] in {"operator","operator_needed","unexpected_request","error"}
+                  for e in trace), "unexpected interaction or failed session")
+    check(trace[-1]["event"]=="observation" and trace[-1].get("closed"), "missing final observation")
+    check([e["name"] for e in decisions if e["name"] in
+           {"cv_plan_import","cv_campaign_authorize"}]==["cv_plan_import"], "unexpected setup")
+    calls=[(e["name"],e["args"]) for e in trace if e["event"]=="call"]
+    for action in decisions:
+        if not action["ok"] or action["name"]=="cv_plan_import":
+            continue
+        name,args=action["name"],action["args"]
+        if name=="cv_plan_propose":
+            delta=json.loads(args["reason"])["changes"]
+            changes={k:v["value"] for k,v in delta.items()}
+            match=next((c for c in calls if c[0]=="cv_sim_adjust" and
+                        c[1].get("parent_task_id")==args["parent_task_id"] and
+                        c[1].get("changes")==changes),None)
+        else:
+            match=next((c for c in calls if c[0]==name and
+                        (c[1]==args or (name=="cv_experiment_start" and
+                         {"campaign":"CV_local",**c[1]}==args))),None)
+        check(match is not None, "unattributed simulation action "+name)
+        calls.remove(match)
+
 def verify(folder,scene,live):
     spec=load(folder.parent/"series.json")
     root=folder/"work/data"
@@ -76,7 +103,16 @@ def verify(folder,scene,live):
     check(reported["receipts"]==site["receipts"] and reported["rounds"]==state["evidence"],"inconsistent ledger")
     closed=settings["campaign:"+auth[0]["campaign"]]
     check(closed["task_id"]==jobs[-1][0] and closed["outcome"]==outcome and closed["finished"] and closed["paused"],"closure mismatch")
-    if live:
+    if spec.get("operator_mode")=="autonomous-simulation":
+        trace=lines(folder/"trace.jsonl")
+        if live:
+            check(trace[-1]["event"]=="end" and trace[-1]["verified"] and
+                  load(folder/"result.json")["verified"],"simulation not verified")
+            trace=trace[:-1]
+        check(state.get("autonomous_simulation") and not any(k.startswith("operator_message:") for k in settings),
+              "unexpected manual input")
+        verify_autonomous(trace,decisions,spec)
+    elif live:
         if spec.get("operator_mode")=="initial-grant-only":
             verify_unattended(lines(folder/"trace.jsonl"))
         msgs=[v["text"] for k,v in settings.items() if k.startswith("operator_message:")]
