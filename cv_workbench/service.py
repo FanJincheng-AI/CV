@@ -601,6 +601,20 @@ class Workbench:
 
     def _analyze_ready(self,task_id):
         self.fetch(task_id)
+        folder = self.workspace.root / 'tasks' / task_id
+        manifest = load(folder / 'manifest.json')
+        attachments = [row['artifact_id'] for row in manifest['artifacts']
+                       if row['role'] == 'native_log'
+                       and str(row.get('original_filename', '')).endswith('固体加粉参数.csv')]
+        if attachments:
+            try:
+                self.fetch(task_id, attachments)
+            except (OSError, WorkbenchError) as exc:
+                # Optional records cannot substitute for either measured curve.
+                # Keep identity/manifest changes fatal, even during a second fetch.
+                if isinstance(exc, WorkbenchError) and exc.code not in {
+                        'TRANSPORT_ERROR', 'ARTIFACT_NOT_FOUND', 'ARTIFACT_CHECKSUM_MISMATCH'}:
+                    raise
         # Recover the human-facing files from the worker's task-bound snapshot.
         # Never trust a report path or numerical results from an editable view.
         policy=load(self.workspace.config_path.parent/'analysis-policy.json')
@@ -608,8 +622,7 @@ class Workbench:
         identity=digest({'result':result,'policy':policy})
         directory=native_path(self.workspace.root/'analysis'/task_id/identity)
         task=self.store.get('tasks',task_id)
-        folder = self.workspace.root / 'tasks' / task_id
-        hashes = validation.verify_result(task, load(folder/'manifest.json'), result,
+        hashes = validation.verify_result(task, manifest, result,
                                           load(folder/'download/receipt.json'))
         if task.get('analysis_id')==identity and task.get('worker_summary_sha256'):
             try:

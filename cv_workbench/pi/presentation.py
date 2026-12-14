@@ -28,6 +28,20 @@ def clean(text, secrets=(), limit=None):
     return text if limit is None or len(text) <= limit else text[:limit] + "…"
 
 
+def export_notice(reason, task_id):
+    text = str(reason)
+    if 'EXPORT_RECORD_MISSING' in text:
+        issue = '曲线漏登记'
+    elif 'EXPORT_RECORD_CONFLICT' in text:
+        issue = '曲线重复登记'
+    elif '本轮缺少唯一的原生导出记录' in text:
+        issue = '曲线登记数量异常'
+    else:
+        return text
+    return (f'{issue}。请核对 B 端桥接目录下 {task_id}/export-validation.json 与 exports.json，'
+            f'按点位、样品或参比检查登记。保留原数据，不自动重测。原始回执 · {text}')
+
+
 def result_summary(item):
     if item.get("error"):
         error = item["error"]
@@ -65,7 +79,10 @@ def result_summary(item):
     if data.get("evidence") == "contract_fixture": pieces.append("无设备合约测试，非真实仪器")
     if data.get("evidence") == "desktop_demo": pieces.append("原界面本机演示；设备动作与测量均为模拟")
     if data.get("task_id"): pieces.append("任务 " + str(data["task_id"]))
-    if data.get("state"): pieces.append(STATES.get(data["state"], str(data["state"])))
+    if data.get('operation') == 'startup.reset' and data.get('state') == 'completed':
+        pieces.append('本会话已复位，沿用已有回执，未再次动作' if data.get('reset_receipt_reused')
+                      else '启动复位完成，未启动实验')
+    elif data.get("state"): pieces.append(STATES.get(data["state"], str(data["state"])))
     if data.get("stale"): pieces.append("连接失效，以上为上次状态")
     if (data.get("started") is False or data.get("submitted") is False) and item.get("tool") in {"cv_plan_import", "cv_plan_propose"}:
         pieces.append("仅导入，尚未提交实验" if item["tool"] == "cv_plan_import" else "后续计划已保存，尚未提交实验")
@@ -82,12 +99,13 @@ def result_summary(item):
     if data.get("execution_status"): pieces.append("实验执行状态 " + STATES.get(data["execution_status"], str(data["execution_status"])))
     if data.get("report_ref"): pieces.append("报告 " + str(data["report_ref"]))
     if data.get('result_index_ref'):pieces.append('结果入口 '+str(data['result_index_ref']))
+    if data.get('pending_attachments'):pieces.append('有加粉记录待补传，请对原任务重新分析，不重做实验')
     if data.get("warnings"): pieces.append(f"{len(data['warnings'])}项分析告警，执行事实单独保留")
     if "future_agent_submissions_paused" in data: pieces.append("后续自动提交已暂停" if data["future_agent_submissions_paused"] else "后续自动提交已恢复")
     if data.get("current_experiment_changed") is False: pieces.append("当前实验任务不受影响")
     if isinstance(data.get("events"), list): pieces.append(f"返回{len(data['events'])}条任务事件")
     if data.get("all_devices_stopped") is False: pieces.append("未确认全设备停止")
-    if data.get("reason"): pieces.append(str(data["reason"]))
+    if data.get("reason"): pieces.append(export_notice(data["reason"], data.get('task_id','')))
     if item.get("tool") == "cv_analysis_run":
         if data.get("analysis_status") == "failed":
             if data.get("error") == "curve needs finite data and strictly increasing time":
@@ -244,5 +262,5 @@ class ConversationView:
     def task(self, event):
         summary = f"任务 {event['task_id']}｜{STATES.get(event['state'], event['state'])}"
         if event.get("evidence") == "synthetic": summary += "｜模拟任务"
-        if event.get("reason"): summary += "｜" + str(event["reason"])
+        if event.get("reason"): summary += "｜" + export_notice(event["reason"], event['task_id'])
         self.notice("实验进度", summary)

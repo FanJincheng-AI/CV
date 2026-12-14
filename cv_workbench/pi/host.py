@@ -42,6 +42,9 @@ INSTRUCTIONS += """ At startup an existing identity-verified connected CV is reu
 
 INSTRUCTIONS += """ For autonomous follow-ups use the latest completed analysis in this campaign. Send declared_changes as a list of {path: [field, position, parameter], value: new_value} for all edits, then compare verified_changes on plan inspection. A data_review_required result means a sample file repeats earlier bytes. Report the task and position, hold autonomous progression, and request review or register analysis_unusable. Do not claim objective_reached from a duplicate. Never infer unavailable physical signals from synthetic readiness."""
 
+INSTRUCTIONS += """ A standalone request to reset the instrument means cv_device_invoke with operation startup.reset only. No plan, campaign, experiment or extra consent is needed for a permitted startup reset. If reset_receipt_reused is true, report the existing receipt and do not claim another physical action. Never use startup.reset to clear a stop. """
+
+
 def cv_tools_ready(client, thread_id):
     """Wait for MCP startup before allowing the first model turn; no model call."""
     deadline = time.monotonic() + 30
@@ -68,14 +71,14 @@ def connect_frontend(workbench):
     return {'state':'connected','device_execution_allowed':True,'health':health}
 
 
-def chat(workbench, *, executable=None, auto_events=False, check_only=False):
+def chat(workbench, *, executable=None, auto_events=False, check_only=False, window=False):
     if check_only:return _chat(workbench,executable=executable,auto_events=auto_events,check_only=True)
     from ..launch_control import agent_lease
     with agent_lease(workbench.workspace):
-        return _chat(workbench,executable=executable,auto_events=auto_events,check_only=False)
+        return _chat(workbench,executable=executable,auto_events=auto_events,check_only=False,window=window)
 
 
-def _chat(workbench, *, executable=None, auto_events=False, check_only=False):
+def _chat(workbench, *, executable=None, auto_events=False, check_only=False, window=False):
     runtime = prepare(workbench.workspace, require_key=not check_only, executable=executable)
     if not check_only:
         from ..supervisor import start
@@ -119,7 +122,11 @@ def _chat(workbench, *, executable=None, auto_events=False, check_only=False):
         cv_tools_ready(client, thread_id)
         try:recovery=EventOutbox(workbench.store).reconcile(client,thread_id,workbench)
         except (WorkbenchError,OSError) as exc:recovery={'uncertain':1,'error':str(exc)}
-        return interact(client, workbench, thread_id, runtime, auto_events=auto_events,resumed_turn=recovery.get('active_turn_id'),reconciliation=recovery)
+        options = {}
+        if window:
+            from .desktop import Desktop
+            options['terminal_factory'] = lambda queue: Desktop(queue, workbench)
+        return interact(client, workbench, thread_id, runtime, auto_events=auto_events,resumed_turn=recovery.get('active_turn_id'),reconciliation=recovery,**options)
 
 
 def interact(client, workbench, thread_id, runtime, *, auto_events=False, terminal_factory=Terminal,resumed_turn=None,reconciliation=None,intent_interpreter=None):
@@ -136,6 +143,8 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
         reference_file = workbench.workspace.root / 'pi/display-files.json'
         if reference_file.is_file(): view.references = load(reference_file)
         view.reference_changed = lambda references: save(reference_file, references)
+        from .desk import Desk, ApprovalClick
+        desk = Desk(workbench, terminal, view)
         def ask(question):
             request=cv_request(question.event)
             scope=request and request[0]=='cv_campaign_authorize'
@@ -366,11 +375,25 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                 active = client.request('turn/start', {'threadId': thread_id, 'input': [{'type': 'text', 'text': queued_message}]})['turn']['id']
                 queued_message = None
                 view.notice('会话', '已把你的补充交给Agent，原操作未获批准。')
+            pending = next(iter(approvals.values()), None)
+            if hasattr(terminal, 'authorization'):
+                terminal.authorization(pending)
             try:
                 line = inputs.get_nowait()
             except Empty: line = None
+            if isinstance(line, ApprovalClick):
+                line = line.answer(pending)
+                if line is None:
+                    view.notice('请求已失效', '授权对象已变化，本次点击未生效。')
+                    continue
             if line is not None:
                 view.user(line)
+                try:
+                    if desk.handle(line):
+                        continue
+                except (WorkbenchError, OSError, ValueError) as exc:
+                    view.notice('本地工作区', str(exc))
+                    continue
                 aliases = {'我来接管': '/takeover', '人工接管': '/takeover',
                            '把控制权交还给agent': '/release', '交还控制权': '/release',
                            '交还agent权限': '/release', '交还agent监管': '/release', '恢复agent监管': '/release',

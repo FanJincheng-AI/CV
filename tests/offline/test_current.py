@@ -71,6 +71,42 @@ def test_finish_receipt_immutable(job):
     assert not other['ok'] and other['code']=='CAMPAIGN_COMPLETED'
     assert Workbench(w.workspace).store.setting('campaign:audit')['outcome']=='operator_stopped'
 
+
+@pytest.mark.parametrize('missing',[False,True])
+def test_powder_record_is_archived_without_blocking_curves(job,monkeypatch,missing):
+    from hashlib import sha256
+    from cv_workbench.errors import WorkbenchError
+    w,a,t=job
+    finish(w,t)
+    data='序号,模拟样本-Z9\r\n1,12.345\r\n2,67.890\r\n'.encode('utf-8-sig')
+    manifest=w.machine.manifest(t)
+    manifest['artifacts'].append(dict(role='native_log',artifact_id='powder',path='artifact-4.csv',
+        original_filename='模拟样本-Z9固体加粉参数.csv',size=len(data),sha256=sha256(data).hexdigest()))
+    monkeypatch.setattr(w.machine,'manifest',lambda _:manifest)
+    fetch=w.machine.fetch
+    def transfer(task,identifier,destination):
+        if identifier!='powder':return fetch(task,identifier,destination)
+        if missing:raise WorkbenchError('TRANSPORT_ERROR','offline')
+        destination.write_bytes(data)
+    monkeypatch.setattr(w.machine,'fetch',transfer)
+    folder=w.workspace.root/'tasks'/t
+    (folder/'download').mkdir(exist_ok=True)
+    (folder/'download/artifact-4.csv').write_bytes(b'stale')
+    summary=a.analyze(t)
+    assert summary['analysis_status']=='completed'
+    html=(folder/'result-index.html').read_text(encoding='utf8')
+    assert ('download/artifact-4.csv' in html)==(not missing)
+    assert '模拟样本-Z9固体加粉参数.csv' in html
+    assert bool(summary['pending_attachments'])==missing
+    from cv_workbench.pi.desk import results
+    recent=results(w,t)
+    assert str(folder/'result-index.html') in recent and 'mV vs DmFc' in recent
+    assert '没有匹配' in results(w,'0'*32)
+    Path(summary['report_ref']).write_text('{}',encoding='utf8')
+    assert '校验异常' in results(w,t) and 'result-index' not in results(w,t)
+    if not missing:assert (folder/'download/artifact-4.csv').read_bytes()==data
+    with w.machine._db() as db:assert db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0]==1
+
 @pytest.mark.parametrize('bad',[None,{},'bad',{'artifact_id':'a','path':[],'size':1}])
 def test_bad_manifest(job,bad,monkeypatch):
     w,a,t=job

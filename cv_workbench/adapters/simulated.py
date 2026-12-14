@@ -193,7 +193,7 @@ class SimulatedMachine:
                 busy=db.execute("SELECT 1 FROM jobs WHERE state NOT IN ('completed','failed','cancelled','stopped')").fetchone()
                 if busy: raise WorkbenchError('MACHINE_BUSY','已有未结束任务，不能进行启动复位')
                 prior=db.execute("SELECT value FROM metadata WHERE key='startup_reset'").fetchone()
-                if prior:return json.loads(prior[0])
+                if prior:return {**json.loads(prior[0]), 'reset_receipt_reused':True}
                 result={'operation':'startup.reset','state':'completed','operation_id':uuid4().hex,
                         'gui_session_id':'simulator-'+self.store_id,'evidence':'synthetic','hardware_verified':False}
                 db.execute("INSERT INTO metadata VALUES ('startup_reset',?)",(encoded(result).decode(),))

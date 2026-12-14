@@ -40,13 +40,13 @@ TOOLS = {
     "cv_artifact_list": spec("任务完成后获取封存清单，不遍历设备目录；未就绪时等待后台完成事件，不循环查询，分析可直接调用cv_analysis_run。", TASK, ["task_id"]),
     "cv_artifact_fetch": spec("按文件引用下载并验哈希；默认只取当前分析必要文件，失败仅补传。",
         {**TASK, "artifact_ids": {"type": "array", "items": TEXT, "uniqueItems": True}}, ["task_id"]),
-    "cv_analysis_run": spec("在本机复用v9分析；分析告警与执行结果分开，不禁止人工后续实验。", TASK, ["task_id"]),
+    "cv_analysis_run": spec("下载并校验曲线，在本机运行v9分析，同时取回清单中的加粉记录。pending_attachments 非空要提示待补传，只对原任务重试。", TASK, ["task_id"]),
     "cv_events_read": spec("短请求同步设备事件；after是本地持久游标。", {"after": {"type": "integer", "minimum": 0}}),
     "cv_campaign_pause": spec("暂停未来派发或登记目标结束，不隐式停止正在执行的仪器。目标结束时设置paused=true、outcome、task_id和reason，结束记录跨重启保留。",
         {"campaign": CAMPAIGN_ID, "paused": {"type": "boolean"},
          "outcome":{"enum":['objective_reached','budget_exhausted','not_achievable','operator_stopped','analysis_unusable']},
          "task_id":TEXT,"reason":TEXT}, ["campaign", "paused"]),
-    "cv_device_invoke": spec("执行已授权的命名设备操作；不提供任意SSH或原生反射入口。",
+    "cv_device_invoke": spec("单独启动复位用 startup.reset，无需计划，不启动实验。同一 GUI 会话只执行一次，reset_receipt_reused 为 true 表示已有回执。探测用 device.probe。",
         {"operation": TEXT, "arguments": {"type": "object"}}, ["operation"]),
 }
 
@@ -74,10 +74,13 @@ def invoke(workbench, operation, arguments=None):
             if record.get('state') in {'failed','unknown'}:
                 raise WorkbenchError('STARTUP_RESET_FAILED' if record['state']=='failed' else 'RESET_STATUS_UNKNOWN',
                                      record.get('reason') or '启动复位未确认完成，不重复复位或开始实验',reset=record)
+            if (previous.get('operation_id') and previous.get('operation_id') == record.get('operation_id')
+                    and previous.get('gui_session_id') == record.get('gui_session_id')):
+                return {**record, 'reset_receipt_reused': True}
             return record
         if arguments or not workbench.workspace.policy.get('allow_startup_reset',True):
             raise WorkbenchError('OUTSIDE_AUTHORIZATION','启动复位仅允许当前会话的固定复位流程，不接受自定义设备指令')
-        workbench.connect()
+        previous = (workbench.connect().get('gui') or {}).get('startup_reset') or {}
         if operation not in workbench.machine.capabilities().get('device_operations',[]):
             raise WorkbenchError('OPERATION_UNAVAILABLE','当前执行端未提供独立启动复位；需要本机准备的新版接口')
         require_current(workbench,authority)

@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT))
 
 def main():
     parser=argparse.ArgumentParser(description='启动本目录的CV Agent；不读取旧桌面项目密钥')
+    parser.add_argument('--window', action='store_true', help='使用 Pi 图形工作台')
     parser.add_argument('--workspace',type=Path,default=ROOT/'cv_workbench/workspaces/lab-v6/workspace.json')
     args=parser.parse_args();workspace=args.workspace.resolve()
     if not workspace.is_file():raise SystemExit('请先完成本目录的一键部署，建立lab-v6工作区。')
@@ -21,13 +22,13 @@ def main():
     from cv_workbench.errors import WorkbenchError
     try:
         with agent_lease(Workspace.open(workspace)):
-            return run_agent(workspace)
+            return run_agent(workspace, window=args.window)
     except WorkbenchError as exc:
         if exc.code not in {'AGENT_ALREADY_RUNNING','LAUNCH_GUARD_UNAVAILABLE'}:raise
         print(str(exc),file=sys.stderr);return 3
 
 
-def run_agent(workspace):
+def run_agent(workspace, *, window=False):
     pi=workspace.with_name('pi.json')
     if not pi.exists():
         source=ROOT/'cv_machine/deploy-config/pi.json'
@@ -41,7 +42,7 @@ def run_agent(workspace):
         if not key.strip():raise SystemExit('未提供模型Key。')
         os.environ[settings['key_env']]=key
     from cv_workbench.cli import main as cli
-    return cli(['--workspace',str(workspace),'chat','--auto-events'])
+    return cli(['--workspace',str(workspace),'chat','--auto-events'] + (['--window'] if window else []))
 
 
 if __name__=='__main__':raise SystemExit(main())

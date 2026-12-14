@@ -41,6 +41,7 @@ def main(argv=None):
     commands.add_parser("check-model", help="显式调用已配置中转站验证Responses与只读CV工具；可能产生API费用")
     chat = commands.add_parser("chat", help="复用现有Codex app-server的简洁交互；正常聊天会调用已配置模型")
     chat.add_argument("--codex-executable", type=Path)
+    chat.add_argument("--window", action="store_true", help="使用 Pi 图形工作台")
     chat.add_argument("--auto-events", action="store_true", help="将设备完成等事件交给同一模型会话，可能自动调用模型和后续实验工具")
     check_codex = commands.add_parser("check-codex", help="只初始化app-server握手，不启动模型回合")
     check_codex.add_argument("--codex-executable", type=Path)
@@ -117,7 +118,8 @@ def main(argv=None):
                 from .service import Workbench
                 from .pi.host import chat
                 result = chat(Workbench(workspace), executable=args.codex_executable,
-                              auto_events=getattr(args, "auto_events", False), check_only=args.command == "check-codex")
+                              auto_events=getattr(args, "auto_events", False), check_only=args.command == "check-codex",
+                              window=getattr(args, "window", False))
                 if args.command == "chat": return 0
             else:
                 from .service import Workbench
