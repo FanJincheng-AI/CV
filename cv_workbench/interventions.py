@@ -36,6 +36,8 @@ def invalidate_files(workbench,task_id,message_id):
         if 'data-context-invalidated' not in text:
             banner='<p data-context-invalidated="true" style="color:#a00;font-weight:bold">本轮测量中途现场已变更：以下数据仅保留历史审计，不能用于新样品或新条件。</p>'
             atomic_bytes(index,(text.replace('</style>','</style>'+banner,1) if '</style>' in text else banner+text).encode('utf-8'))
+    from .reporting import refresh
+    refresh(workbench, workbench.store.get('tasks', task_id)['campaign'])
 
 def context(workbench):
     with workbench.store.transaction() as db:

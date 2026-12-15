@@ -155,7 +155,9 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
     progress_offset = progress_file.stat().st_size if progress_file.exists() else 0
     inputs = Queue()
     with terminal_factory(inputs) as terminal:
-        view = ConversationView(terminal.write, secrets=(runtime.env.get(runtime.settings["key_env"], ""),))
+        view = ConversationView(terminal.write, secrets=(runtime.env.get(runtime.settings["key_env"], ""),),
+                                agent_writer=getattr(terminal, 'write_agent', None),
+                                on_reply=getattr(terminal, 'finish_reply', None))
         from ..storage import load, save
         reference_file = workbench.workspace.root / 'pi/display-files.json'
         if reference_file.is_file(): view.references = load(reference_file)
@@ -290,6 +292,7 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                 while True:
                     event = client.events.get_nowait()
                     method, params = event.get("method"), event.get("params", {})
+                    background = False
                     if params.get("threadId", thread_id) != thread_id:
                         continue
                     if "id" in event:
@@ -344,6 +347,7 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                         read_guard.finish(turn["id"])
                         if active == turn['id']: active = None
                         receipt = outbox.finish_turn(turn["id"], workbench, turn.get("status"))
+                        background = bool(receipt or (simulation_progress and simulation_progress.turn == turn['id']))
                         if simulation_progress:
                             simulation_progress.completed(turn, receipt)
                         if receipt and receipt["handling_status"] == "needs_attention":
@@ -358,7 +362,7 @@ def interact(client, workbench, thread_id, runtime, *, auto_events=False, termin
                             view.notice(label, f"任务 {receipt['task_id']} 的后台回合状态={turn.get('status')}，尚未完成后续处理。"
                                         f"执行状态={receipt['task_state']}，分析状态={receipt['analysis_status']}。"
                                         "已暂停自动推进；不会重发事件或重做实验，请查看本回合解释或继续询问。")
-                    view.event(event)
+                    view.event(event, background=background)
                     if active and params.get('turnId', active) == active and read_guard.observe(event, active):
                         try:
                             client.request('turn/interrupt', {'threadId': thread_id, 'turnId': active})

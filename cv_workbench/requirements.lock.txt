@@ -14,12 +14,15 @@ httpx-sse==0.4.3
 idna==3.20
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
+markdown-it-py==4.0.0
 mcp==1.30.0
+mdurl==0.1.2
 numpy==2.5.2
 openpyxl==3.1.5
 packaging==26.3
 prompt_toolkit==3.0.52
 pandas==3.1.1
+pillow==12.2.0
 pycparser==3.12
 pydantic==2.14.3
 pydantic-settings==2.16.3

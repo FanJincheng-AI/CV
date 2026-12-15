@@ -456,6 +456,9 @@ class Workbench:
             if {k:v for k,v in prior.items() if k!='change_id'}=={k:v for k,v in record.items() if k!='change_id'}:
                 record=prior
             db.execute('INSERT OR REPLACE INTO settings VALUES (?,?)',('campaign:'+campaign,encoded(record).decode()))
+        if outcome is not None or prior.get('finished'):
+            from .reporting import refresh
+            refresh(self, campaign)
         return {"campaign": campaign, "future_agent_submissions_paused": paused, "current_experiment_changed": False,**record}
 
     def operator_automation(self,paused):
@@ -668,4 +671,6 @@ class Workbench:
                         sample_hashes=summary['sample_hashes'], duplicate_samples=summary['duplicate_samples'])
             task.pop('analysis_error',None)
             db.execute("UPDATE tasks SET body=? WHERE id=?", (encoded(task).decode(), task_id))
+        from .reporting import refresh
+        refresh(self, task['campaign'])
         return summary

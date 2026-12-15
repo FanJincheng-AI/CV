@@ -42,10 +42,7 @@ def export_notice(reason, task_id):
             f'按点位、样品或参比检查登记。保留原数据，不自动重测。原始回执 · {text}')
 
 
-def result_summary(item):
-    if item.get("error"):
-        error = item["error"]
-        return False, str(error.get("message", "工具执行失败") if isinstance(error, dict) else error)
+def _result_body(item):
     result = item.get("result") or {}
     body = result.get("structuredContent")
     if not isinstance(body, dict):
@@ -54,6 +51,15 @@ def result_summary(item):
                 try: body = json.loads(content["text"])
                 except (ValueError, KeyError): continue
                 if isinstance(body, dict): break
+    return body
+
+
+def result_summary(item):
+    if item.get("error"):
+        error = item["error"]
+        return False, str(error.get("message", "工具执行失败") if isinstance(error, dict) else error)
+    result = item.get("result") or {}
+    body = _result_body(item)
     if isinstance(body, dict) and body.get("ok") is False:
         message = f"{body.get('code', '工具失败')}：{body.get('message', '请查看任务状态')}"
         violations = body.get('details', {}).get('violations', [])
@@ -121,8 +127,13 @@ def result_summary(item):
 
 
 class ConversationView:
-    def __init__(self, write, secrets=()):
+    def __init__(self, write, secrets=(), *, agent_writer=None, on_reply=None):
         self.write = write
+        self.agent_writer = agent_writer
+        self.on_reply = on_reply
+        self.last_message = {}
+        self.comments = set()
+        self.campaign_closed = {}
         self.secrets = tuple(value for value in secrets if value)
         self.agent_block = None
         self.pending = {}
@@ -195,25 +206,39 @@ class ConversationView:
         visible = pending[:-hold] if hold else pending
         self.pending[key] = pending[-hold:] if hold else ""
         if not visible: return
+        if self.agent_writer is not None:
+            # Deliver only already redacted text. A Markdown delta can itself look like a system notice.
+            self.agent_writer(key, self.compact(clean(visible)))
+            return
         if self.agent_block != key:
             if self.line_open: self._emit("\n")
             self._emit("\nAgent ›\n")
             self.agent_block = key
         self._emit(self.compact(clean(visible)))
 
-    def event(self, event):
+    def event(self, event, *, background=False):
         method, params = event.get("method"), event.get("params", {})
+        turn_id = params.get("turnId")
         if method == "item/agentMessage/delta":
             key = (params.get("turnId"), params.get("itemId", "agent"))
+            if self.on_reply:
+                self.last_message[turn_id] = key
             self.received.add(key)
             self._agent(key, params.get("delta", ""))
         elif method in {"item/started", "item/completed"}:
             item = params.get("item", {})
             key = (params.get("turnId"), item.get("id"))
             kind = item.get("type")
-            if kind == "agentMessage" and method == "item/completed":
-                self._agent(key, item.get("text", "") if key not in self.received else "", final=True)
+            if kind == "agentMessage":
+                if self.on_reply:
+                    self.last_message[turn_id] = key
+                    if item.get("phase") == "commentary":
+                        self.comments.add(key)
+                if method == "item/completed":
+                    self._agent(key, item.get("text", "") if key not in self.received else "", final=True)
             elif kind in {"mcpToolCall", "commandExecution", "fileChange", "webSearch", "dynamicToolCall"}:
+                # A message before a tool call describes work in progress.
+                self.last_message.pop(turn_id, None)
                 if key not in self.calls: self.calls[key] = len(self.calls) + 1
                 number = self.calls[key]
                 name = item.get("tool", "")
@@ -238,7 +263,15 @@ class ConversationView:
                     self.notice(f"工具 #{number} · 开始", title + ("｜" + "，".join(fields) if fields else ""))
                 elif method == "item/completed" and key not in self.finished:
                     self.finished.add(key)
-                    if kind == "mcpToolCall": success, summary = result_summary(item)
+                    if kind == "mcpToolCall":
+                        success, summary = result_summary(item)
+                        if self.on_reply and success and item.get("server") == "cv":
+                            if name == "cv_experiment_start":
+                                self.campaign_closed[turn_id] = False
+                            elif name == "cv_campaign_pause":
+                                body = _result_body(item)
+                                data = body.get("data", body)
+                                self.campaign_closed[turn_id] = isinstance(data, dict) and data.get("finished") is True
                     else:
                         success = item.get("status") in {"completed", "success"} and item.get("exitCode", 0) in {0, None}
                         summary = "操作完成" if success else "操作未成功，请查看Agent说明"
@@ -255,6 +288,13 @@ class ConversationView:
             for key in list(self.pending): self._agent(key, "", final=True)
             status = params.get("turn", {}).get("status")
             error = params.get("turn", {}).get("error")
+            turn_id = params.get("turn", {}).get("id", turn_id)
+            key = self.last_message.pop(turn_id, None)
+            # A background turn ending does not by itself mean the experiment ended.
+            ready = self.campaign_closed.pop(turn_id, not background)
+            if self.on_reply and status == "completed" and ready and key and key not in self.comments:
+                self.on_reply(key)
+            self.comments = {k for k in self.comments if k[0] != turn_id}
             if status == "failed": self.notice("错误", error.get("message", "模型回合失败") if isinstance(error, dict) else "模型回合失败")
             elif status == "interrupted": self.notice("会话", "模型回答已中断；实验状态需单独查询。")
             else: self.notice("会话", "本轮回答结束。")
