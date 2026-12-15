@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 
 namespace CVRemote
 {
@@ -71,7 +72,7 @@ namespace CVRemote
             bool visible=attached && IO.Flag(r,"gui_visible") && IO.Flag(r,"desktop_interactive");
             return new Dictionary<string,object>{{"machine_id",c.Machine},{"store_id",ledger["store_id"]},
                 {"gui_session_id",attached?IO.Str(r,"gui_session_id"):"unattached"},{"connected",attached}, {"backend","v15_gui"},
-                {"gui_visible",visible},
+                {"gui_visible",visible},{"startup_reset_optional",true},
                 {"evidence",attached?IO.Str(r,"evidence"):"no_gui_evidence"},{"hardware_verified",false},
                 {"execution_enabled",c.ExecutionEnabled},{"execution_ready",attached && (c.Evidence=="contract_fixture" || visible) && c.ExecutionEnabled && !IO.Flag(r,"abandoned")},
                 {"gui",r},{"configured_application_exists",File.Exists(c.Application)},
@@ -92,6 +93,17 @@ namespace CVRemote
         void Sync()
         {
             var ready=Ready();
+            // Re-read only missing/unavailable status before persisting an unknown
+            // state. Do not replay commands or accept a different GUI identity.
+            if(ready.Count==0 && Jobs.Values.Select(IO.Obj).Any(j=>!Terminal.Contains(IO.Str(j,"state"))))
+            {
+                foreach(int delay in new[]{40,100})
+                {
+                    System.Threading.Thread.Sleep(delay);
+                    ready=Ready();
+                    if(ready.Count!=0)break;
+                }
+            }
             foreach(var raw in Jobs.Values.ToArray())
             {
                 var job=IO.Obj(raw);string id=IO.Str(job,"task_id");
@@ -195,7 +207,18 @@ namespace CVRemote
             if(Jobs.ContainsKey(id))
             {var existing=Job(id);if(IO.Str(existing,"request_hash")!=fingerprint)throw new Fault("IDEMPOTENCY_CONFLICT","同一任务已绑定其他请求");if(IO.Str(existing,"state")=="submission_pending")Handoff(existing,request);return Snapshot(existing);}
             if(Jobs.Values.Select(IO.Obj).Any(j=>IO.Str(j,"idempotency_key")==IO.Str(request,"idempotency_key")))throw new Fault("IDEMPOTENCY_CONFLICT","该提交键已绑定另一任务号");
-            if(IO.Flag(resetReady,"startup_reset_supported") && (reset==null || IO.Str(reset,"state")!="completed"))throw new Fault("STARTUP_RESET_REQUIRED","当前GUI会话尚未完成启动复位");
+            // A reset is optional. A recorded reset is never optional once requested:
+            // check both the durable pending receipt and the GUI heartbeat.
+            if(IO.Flag(resetReady,"startup_reset_supported"))
+            {
+                string session=IO.Str(resetReady,"gui_session_id");
+                string resetPath=IO.Under(c.Bridge,"startup-reset/"+session+".json");
+                var durable=File.Exists(resetPath)?IO.Read(resetPath):null;
+                foreach(var receipt in new[]{reset,durable})
+                    if(receipt!=null && (IO.Str(receipt,"state")!="completed" ||
+                                         IO.Str(receipt,"gui_session_id")!=session))
+                        throw new Fault("RESET_STATUS_UNKNOWN","复位尚未完成或回执不匹配，请核对当前会话");
+            }
             if(Jobs.Values.Select(IO.Obj).Any(j=>!Terminal.Contains(IO.Str(j,"state"))))throw new Fault("MACHINE_BUSY","已有活动、待封存或未知任务");
             if(!c.ExecutionEnabled)throw new Fault("EXECUTION_DISABLED","部署配置尚未启用执行；诊断与暂存仍可使用");
             var ready=Ready();if(ready.Count==0)throw new Fault("SOURCE_GUI_NOT_READY","同GUI接入未就绪，未启动实验");
@@ -416,6 +439,34 @@ namespace CVRemote
     }
     public static class Entry
     {
+        // This process accepts exactly one RPC. A disconnected client may leave
+        // stdin open forever. Only read here, never dispatch on the reader thread.
+        const int RpcInputTimeoutMs = 8000;
+        static string ReadRpcInput()
+        {
+            var text = new StringBuilder();
+            Exception failure = null;
+            var reader = new Thread(() =>
+            {
+                try
+                {
+                    int ch;
+                    while ((ch = Console.Read()) != -1 && ch != '\n')
+                    {
+                        if (text.Length >= 2000000) throw new Fault("MESSAGE_TOO_LARGE", "请求过大");
+                        text.Append((char)ch);
+                    }
+                }
+                catch (Exception ex) { failure = ex; }
+            }) { IsBackground = true };
+            reader.Start();
+            if (!reader.Join(RpcInputTimeoutMs))
+                throw new Fault("RPC_INPUT_TIMEOUT", "8 秒内未收完整请求，本次未执行任何操作。请检查连接。");
+            if (failure != null) throw failure;
+            if (text.Length == 0) throw new Fault("RPC_INPUT_EMPTY", "请求为空，本次未执行任何操作。");
+            return text.ToString();
+        }
+
         public static int Main(string[] args)
         {
             Console.InputEncoding=new UTF8Encoding(false);Console.OutputEncoding=new UTF8Encoding(false);
@@ -430,8 +481,7 @@ namespace CVRemote
                 else if(args[2]=="desktop-launch")result=endpoint.Launch(true);
                 else if(args[2]=="rpc")
                 {
-                    var text=new StringBuilder();int ch;while((ch=Console.Read())!=-1 && ch!='\n'){if(text.Length>=2000000)throw new Fault("MESSAGE_TOO_LARGE","请求过大");text.Append((char)ch);}
-                    var request=IO.Obj(IO.Parse(text.ToString()));if(request.Keys.Any(k=>k!="operation" && k!="arguments"))throw new Fault("INVALID_ARGUMENTS","请求只允许operation与arguments");
+                    var request=IO.Obj(IO.Parse(ReadRpcInput()));if(request.Keys.Any(k=>k!="operation" && k!="arguments"))throw new Fault("INVALID_ARGUMENTS","请求只允许operation与arguments");
                     result=endpoint.Call(IO.Str(request,"operation"),IO.Obj(IO.Get(request,"arguments",new Dictionary<string,object>())));
                 }
                 else throw new Fault("USAGE","未知入口命令");

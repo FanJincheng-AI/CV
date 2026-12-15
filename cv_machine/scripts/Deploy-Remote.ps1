@@ -26,8 +26,37 @@ function Assert-CVPlainPath([string]$Path) {
         if ($parent -eq $item) { break }; $item = $parent
     }
 }
-function Get-CVProcesses {
-    @(Get-Process | Where-Object { $_.ProcessName -eq 'NativeHost' -or $_.ProcessName -like '自动化CV测试平台*' })
+function Get-CVProcesses([string]$EntryPath) {
+    $target = [IO.Path]::GetFullPath($EntryPath)
+    foreach ($process in Get-Process -ErrorAction Stop) {
+        if ($process.ProcessName -eq 'NativeHost' -or $process.ProcessName -like '自动化CV测试平台*') {
+            $process
+        } elseif ($process.ProcessName -eq 'CVEntry') {
+            # A separate installation must not block this one. Fail closed if
+            # the process still exists but the executable path is unreadable.
+            $image = $null
+            try { $image = $process.Path } catch { }
+            if ($image -and [IO.Path]::GetFullPath($image) -ne $target) { continue }
+            if (Get-Process -Id $process.Id -ErrorAction SilentlyContinue) { $process }
+        }
+    }
+}
+function Assert-CVReplaceable([string]$EntryPath) {
+    $busy = @(Get-CVProcesses $EntryPath)
+    if ($busy.Count) {
+        $owners = ($busy | ForEach-Object { "$($_.ProcessName) (PID=$($_.Id))" }) -join ', '
+        throw "发现正在运行的进程：$owners。已暂停升级。请核对任务并正常退出相关程序，稍后重新预检。不会强制结束进程。"
+    }
+    if (Test-Path -LiteralPath $EntryPath -PathType Leaf) {
+        # Probe write sharing without truncating or writing any bytes.
+        Assert-CVPlainPath $EntryPath
+        try {
+            $probe = [IO.File]::Open($EntryPath, [IO.FileMode]::Open, [IO.FileAccess]::Write, [IO.FileShare]::None)
+            $probe.Dispose()
+        } catch {
+            throw "CVEntry.exe 文件被占用或没有写权限，已暂停升级。请检查 $EntryPath 后重新预检。"
+        }
+    }
 }
 function Get-CVPrimaryDesktopDirectory { [Environment]::GetFolderPath('Desktop') }
 function Get-CVShortcutDirectories {
@@ -179,7 +208,7 @@ function Get-CVState($Request) {
         }
     }
     if ($Request.enable_execution -and -not $config.execution_enabled) { $uptodate=$false }
-    if (-not $uptodate -and @(Get-CVProcesses).Count) { throw '发现正在运行的CV/NativeHost。请确认实验状态并正常退出；不会强杀或覆盖运行文件。' }
+    if (-not $uptodate) { Assert-CVReplaceable $Request.entry_path }
     Assert-CVDesktop
     [pscustomobject]@{config=$config;config_path=$configPath;root=$root;application=$application;native=$native;data=$data;bridge=$bridge;store_id=$store;task_name=$taskName;task_exists=[bool]$task;sidecar=$sidecar;entry_path=$Request.entry_path;task_object=$task;canonical_task=[bool]$canonicalTask;launch_binding=$launchBinding;up_to_date=[bool]$uptodate;fresh=$fresh;receipt_path=$receiptPath}
 }
@@ -249,7 +278,7 @@ function Install-CV($Request, $State, [string]$Stage) {
             Register-ScheduledTask -TaskName $State.task_name -InputObject (New-ScheduledTask -Action $action -Principal $principal -Settings $settings) -Force -ErrorAction Stop | Out-Null
             $createdTask=-not $State.task_exists;$replacedTask=$State.task_exists
         }
-        if (@(Get-CVProcesses).Count) { throw '预检后发现CV启动，停止替换。' }
+        Assert-CVReplaceable $State.entry_path
         foreach ($name in @('bin/CVEntry.exe','scripts/Install-DesktopEntry.ps1','scripts/Start-CV.ps1','scripts/Deploy-Remote.ps1','Start-CV.cmd','DESKTOP_DEPLOYMENT.md','README.md')) {
             $target = Join-Path $State.root $name; Save-Target $target
             New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null

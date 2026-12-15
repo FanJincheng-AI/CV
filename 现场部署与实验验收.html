@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV 现场操作单 · lab-v6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#183341;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:28px 18px 64px}header{padding:24px 30px;background:#103743;color:#f5fbfc;border-radius:16px}h1{font-size:30px;margin:5px 0}h2{font-size:21px;margin:0 0 12px;color:#105e61}h3{font-size:17px;margin:20px 0 5px}section{background:white;padding:24px 30px;margin-top:16px;border-radius:14px;border:1px solid #dfe8e8}nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}a{color:#00695f;text-underline-offset:4px}header a{color:#a5f0d9}p{margin:8px 0}ul,ol{margin:6px 0;padding-left:24px}li{margin:6px 0}label{display:block;margin:9px 0}input{width:17px;height:17px;accent-color:#007467;vertical-align:middle}code,pre{font:15px/1.65 Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere}code{color:#174d66}pre{white-space:pre-wrap;background:#eaf4f4;padding:13px 15px;border-radius:8px;margin:8px 0}.copy{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}button{cursor:pointer;background:#006b63;color:white;border:none;padding:7px 14px;border-radius:7px;font:14px "Microsoft YaHei";white-space:nowrap}aside{padding:12px 16px;border-left:4px solid #d59039;background:#fff5e4;margin:12px 0}small{font-size:14px}table{border-collapse:collapse;width:100%}td,th{padding:9px;vertical-align:top;border-bottom:1px solid #d8e4e5;text-align:left}td:first-child{width:27%}summary{cursor:pointer;font-weight:bold} @media print{body{background:white;font-size:11pt}header{background:white;color:#103743}button,nav{display:none}main,section,header{padding:6px}pre,li,tr,h2,h3{break-inside:avoid}h2,h3,.copy{break-after:avoid}code,pre{font-size:10pt}}
+</style>
+<main><header><small>CV 工作台　/　A 电脑　/　V16 r16　/　2026-12-15</small>
+<h1>到现场后，完成一轮 CV 实验</h1>默认工作区 <b>lab-v6</b>　·　已有 B 电脑升级　·　按任务编号验收
+<nav><a href="#pack">出发前</a><a href="#upgrade">更新 B</a><a href="#pi">Pi 提示词</a><a href="#result">验收</a><a href="#error">故障排查</a></nav></header>
+<section id="commands"><h2>现场常用命令 · r16-one-round</h2>
+<p>在 <b>A 电脑 PowerShell</b> 分段执行。B 电脑用 SSH 对应的 Windows 账号登录并保持桌面解锁。已经部署当前版本时，进入目录后可直接启动 Pi。</p>
+<div class="copy"><b>在项目根目录确认工作路径</b><button>复制命令</button></div>
+<pre>Get-Location</pre>
+<aside>升级前确认原任务已结束，正常关闭旧 Pi、CV 和 NativeHost。保留原库。若有暂停或状态不明的任务，先在 B 核对，勿重装。</aside>
+<div class="copy"><b>已有 B 电脑 · 预检</b><button>复制命令</button></div>
+<pre>.\一键部署CV.cmd --upgrade-existing --inspect-only</pre>
+<p>打开本次报告，确认 ok=true，核对程序路径、数据目录和 store_id。失败时停在这一步。</p>
+<div class="copy"><b>已有 B 电脑 · 一键升级，暂不打开界面</b><button>复制命令</button></div>
+<pre>.\一键部署CV.cmd --upgrade-existing --configure-only</pre>
+<p>看到“CV部署与工具接口检查完成”后再启动。<a href="#upgrade">查看报告核对项</a></p>
+<div class="copy"><b>日常启动 · Pi 工作台与 B 端 CV 前端</b><button>复制命令</button></div>
+<pre>.\启动Pi图形工作台.cmd</pre>
+<p>允许连接设备后再执行。按提示在控制台隐藏输入模型密钥。看到“CV前端已连接”后，确认 B 端 CV 和 A 端 Pi 都可见。核验通过的已有窗口会被复用。不自动提交新实验。</p>
+<details><summary>仅供独立新项目首次安装</summary><aside>已有现场绑定或旧执行库时，请走升级流程。不要删除绑定。</aside>
+<p>核对原程序目录、驱动、单位和 A 端首装模板的执行许可。先预检，核对结果后再安装。切勿用首装处理升级失败。</p>
+<div class="copy"><b>首装预检</b><button>复制命令</button></div>
+<pre>.\一键部署CV.cmd --inspect-only</pre>
+<div class="copy"><b>首次安装，暂不打开界面</b><button>复制命令</button></div>
+<pre>.\一键部署CV.cmd --configure-only</pre>
+<p>安装成功后，在独立副本目录中运行日常启动命令。</p></details></section>
+<section id="pack"><h2>01　出发前准备</h2>
+<label><input type="checkbox"> 确认 A 电脑已完成 Python 环境、SSH 和模型配置，已核对主机指纹。不要把密钥放进实验 JSON、聊天或报告。</label>
+<label><input type="checkbox"> 将现场确认过的原始批次 JSON 复制到下方目录。示例文件名为 <b>本次实验.json</b>，可以保留原文件名。核对点位、顺序、样品编号及参数和实际装载一致。不要把默认样例或历史计划直接当成本轮计划。</label>
+<pre>.\cv_workbench\workspaces\lab-v6\inputs\</pre>
+<a href="cv_workbench/workspaces/lab-v6/inputs/">打开正式输入目录</a>
+<label><input type="checkbox"> 已核实本机的 SSH 配置、Pi 模型配置和工作区身份。仅将批次 JSON 放进 inputs。</label>
+<table><tr><th>配置</th><th>在哪里，何时需要改</th></tr>
+<tr><td>B 现有配置</td><td><code>C:\CVRemote\CV_Machine\config\machine.json</code>。升级读取这一份。到现场核实机器、application、native_root、执行许可和真实 CSV 单位。A 端文件不会覆盖它。</td></tr>
+<tr><td>A 首装模板</td><td><code>cv_machine\deploy-config\machine.json</code> 默认禁用执行。请核对原程序目录、单位和现场许可。</td></tr>
+<tr><td>A 连接与策略</td><td><code>cv_workbench\ssh-connection.lab.json</code> 与 <code>cv_workbench\workspaces\lab-v6\workspace.json</code> 的机器和连接目标需一致。更换账号、地址、密钥或机器时先复核两份及机器身份。保留工作区的 physical-policy.json、analysis-policy.json。</td></tr>
+<tr><td>Pi 模型</td><td>核对 <code>cv_workbench\workspaces\lab-v6\pi.json</code>。文件缺失时启动器从 <code>cv_machine\deploy-config\pi.json</code> 复制。未设置 CV_MODEL_API_KEY 时在控制台隐藏输入。</td></tr></table>
+<p>离线复核安装包可在 A 电脑 PowerShell 运行下列命令。它不会连接 B。</p>
+<pre>&amp; '.\一键部署CV.cmd' --package-info</pre>
+</section>
+<section id="upgrade"><h2>02　已有 B 电脑先预检，再更新至 r16</h2>
+<label><input type="checkbox"> B 电脑用 SSH 对应的 Windows 用户登录并保持桌面活动。确认旧任务已结束，正常退出旧 CV 与 NativeHost。保留原厂运行目录、驱动和 DLL，先备份配置和数据。不要清空 B 的 data、bridge 或 ledger.json。</label>
+<label><input type="checkbox"> 检查原运行目录的 点位数据.json、参比分析仪参数.json、多工位加液配置数据.json 可读取。核实原软件“分析仪保存路径”的实际位置、剩余空间和运行账号写权限，记录该路径。</label>
+<aside>已有 B 使用升级参数。下列命令从项目根目录执行，默认使用 lab-v6。无参数双击一键部署会进入首次安装流程。请勿把仿真程序复制到现场。</aside>
+<div class="copy"><b>① 预检 · 向 B 暂存检查脚本和请求，不安装</b><button>复制命令</button></div>
+<pre>&amp; '.\一键部署CV.cmd' --upgrade-existing --workspace '.\cv_workbench\workspaces\lab-v6\workspace.json' --inspect-only</pre>
+<p>打开控制台最后一行指向的 <code>report.json</code>，确认本次 <code>ok=true</code>、<code>phase=inspected</code>，核对 inspected 中的 application、data_root、bridge_root、store_id、execution_enabled。失败就停。预检显示 ready_to_experiment=false 是正常的。</p>
+<p><b>up_to_date=false</b> 说明有文件或启动绑定待更新。<b>true</b> 表示无需替换 EXE，仍可执行下一步验证接口。遇到路径不符、禁用执行、未知任务或库身份变化先核实，不能靠新建执行库消除报错。</p>
+<div class="copy"><b>② 应用部署并检查接口 · 会写 B，不主动拉起仪器界面</b><button>复制命令</button></div>
+<pre>&amp; '.\一键部署CV.cmd' --upgrade-existing --workspace '.\cv_workbench\workspaces\lab-v6\workspace.json' --configure-only</pre>
+<p>脚本管理 <code>C:\CVRemote\CV_Machine\bin\CVEntry.exe</code>、原目录内 <code>自动化CV测试平台_Remote.exe</code>、绑定和启动任务。需要手动打开时使用 B 桌面的“CV现场入口-机器编号”，不要同时启动两套 CV。</p>
+<label><input type="checkbox"> 本次报告应有 ok=true、tool_interface_ready=true、experiment_started=false，installed.result.store_id 与预检一致。再次预检应见 up_to_date=true。升级保留原执行许可，execution_enabled=false 时不能执行实验。未加 --check-pi 时 pi_checked=false 属正常。</label>
+<p><a href="notes/deploy-v6-runs/">部署记录目录</a>　<code>.\notes\deploy-v6-runs\&lt;本次编号&gt;\report.json</code>。以控制台给出的本次文件为准。历史报告含本地连接信息，请勿公开。</p>
+</section>
+<section id="pi"><h2>03　启动正式 Pi 并发送指令</h2>
+<div class="copy"><b>打开 Pi 并请求显示或复用 B 端界面</b><button>复制命令</button></div>
+<pre>&amp; '.\启动Pi图形工作台.cmd'</pre><p>允许现场连接设备后再启动。按提示在控制台输入模型密钥，保持控制台开启。若出现只读或窗口冲突提示，核对原程序和任务，不要另开或强行终止 CV。退出 Pi 不会停止正在运行的实验。</p>
+<div class="copy"><b>发一条指令完成一轮 · 按需启动复位</b><button>复制提示词</button></div>
+<pre>请导入 L1-blank.json，核对点位及实验参数，按实验前复位规则执行，完成一轮实验，自动收集CSV并进行数据分析，返回分析结果。本次只执行一轮。</pre>
+<aside>先把示例文件名改为实际文件名。发送即授权原计划执行一轮。已有本会话完成回执时不会重复复位。B 端现场接管、锁停和现场变更待核对时仍会暂停。</aside>
+<div class="copy"><b>不要求启动复位 · B 端已升级至 r16 后可用</b><button>复制提示词</button></div>
+<pre>导入 L1-blank.json，跑一轮</pre>
+<p>上面的说法只是示例。选择 JSON 只插入路径，可直接用自己的话说明要做什么。模型结合上下文选择工具，明确要求执行现有方案即授权一轮。缺少方案时，补充文件名即可。只查看、讨论和假设不会授权启动。独立监管自动收齐并校验 CSV 后在 A 端分析。最近结果显示峰值和路径。目录名包含日期、计划名和完整批次号。</p>
+<div class="copy"><b>仅核对连接，不启动实验</b><button>复制提示词</button></div>
+<pre>设备检查</pre>
+</section>
+<section id="result"><h2>04　按本轮 task_id 验收</h2>
+<p>在 Pi 右侧打开任务目录，核对文件夹名末尾的完整任务编号。下方 T 表示 task_id，旧版目录可能只有任务编号。</p>
+<pre>cv_workbench\workspaces\lab-v6\data\tasks\日期_JSON文件名_&lt;T&gt;\result-index.html</pre>
+<a href="cv_workbench/workspaces/lab-v6/data/tasks/">打开正式任务目录</a>　<a href="cv_workbench/workspaces/lab-v6/data/analysis/">打开分析目录</a>
+<label><input type="checkbox"> 采集 state=completed，分析 analysis_status=completed。needs_review 需复核，不能直接算通过。没有结果页先查任务、传输和分析状态。</label>
+<label><input type="checkbox"> 打开 result-index.html 与 peaks.csv，核对任务编号、样品、点位、参比、峰电位和电流。没有峰时看分析告警，不能仅凭文件存在判成功。</label>
+<label><input type="checkbox"> 核对 manifest.json 中的角色、原文件名、大小和 SHA-256 均对应同一任务的 download 文件，逐点核实 sample 和 reference，检查 analysis-summary.json 内 pending_attachments 为空。报告原件在 <code>data\analysis\&lt;T&gt;\&lt;分析编号&gt;\report.json</code>。</label>
+<div class="copy"><b>④ 可在 Pi 继续追问验收结果</b><button>复制提示词</button></div>
+<pre>只复核刚才这一轮。按 task_id 列出每个点位的样品和参比、原始文件名、下载文件路径、校验结果、分析报告路径、参比值、峰值和异常。逐项标明通过、待复核或未验证。不得重新采集。</pre>
+</section>
+<section id="error"><h2>05　现场异常先看哪里</h2>
+<table><tr><th>遇到的问题</th><th>处理顺序</th></tr>
+<tr><td>SSH 无回执、超时</td><td>先查网络、SSH 服务、同一账号的公钥和主机指纹、活动桌面。若写入后失联，先重新预检，不盲目重发。找不到机器配置或执行库时先核对路径并恢复原件。</td></tr>
+<tr><td>有运行中程序、未完成任务、执行库变化</td><td>查看 B 端任务及原始记录，确认真实状态，正常结束后再升级。不要强杀、删除账本、清空机器绑定或强制打开执行权限。</td></tr>
+<tr><td>本轮缺少唯一的原生导出记录</td><td>查看 B 端 <code>C:\CVRemote\CV_Machine\bridge\&lt;T&gt;\</code> 中的 output-location.json、exports.json 和失败时的 export-validation.json（旧版可能没有）。核对 position、role、actual_count。0 为缺登记，大于 1 为冲突。确认原始 CSV 实际落盘与登记是否一致，勿拿历史文件补齐。</td></tr>
+<tr><td>B 有文件，A 没结果</td><td>沿原软件“分析仪保存路径”下的 <code>CV-Agent\&lt;T&gt;\</code> → B <code>C:\CVRemote\CV_Machine\data\tasks\&lt;T&gt;\output\</code> → A 同一任务的 download 排查。保存路径若为相对路径，按 Remote.exe 目录解析，留空时源码默认“分析仪数据”。以现场输出记录为准。</td></tr>
+<tr><td>仅传输或分析失败</td><td>保留任务编号和原始文件，确认采集已完成、清单可信后，只对该编号重试下载或分析，禁止重新提交实验。旧任务失败只说明登记不唯一，不能据此判定 CSV 一定未写盘。</td></tr></table>
+</section>
+<section><h2>本机验证 · 2026-12-15</h2>
+<p>当前 A 端默认包 <code>cv-machine-v16-20261215-r16-one-round</code>。已在本机隔离目录验证预检、请求超时、单轮指令、按需复位和自动取数分析。B 端需要单独升级。</p>
+<p>使用实际配置的模型测试了中英文单轮指令、假设提问和方案缺失。设备使用离线模拟。CVEntry 在同一模拟执行库中完成四轮，未观察到进程残留。未连接真实 B 或仪器，现场仍须核对网络、桌面任务和设备状态。</p></section>
+</main>
+<script>
+for (const b of document.querySelectorAll('button')) b.onclick=async()=>{
+const block=b.parentNode.nextElementSibling, original=b.textContent;
+try {await navigator.clipboard.writeText(block.textContent); b.textContent='已复制'}
+catch(e){const range=document.createRange();range.selectNodeContents(block);const s=getSelection();s.removeAllRanges();s.addRange(range);b.textContent='已选中，按 Ctrl+C'}
+setTimeout(()=>b.textContent=original,3500)
+}
+</script></html>

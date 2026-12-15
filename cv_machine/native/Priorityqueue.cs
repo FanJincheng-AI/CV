@@ -418,6 +418,19 @@ namespace 自动化CV测试平台
             Console.WriteLine("任务队列已清空！");
         }
 
+        internal static void 重新发布状态()
+        {
+            任务队列状态 状态;
+            string 原因;
+            lock (同步锁)
+            {
+                状态 = pauseRequested ? 任务队列状态.暂停中 :
+                    (isProcessing || taskQueue.Count != 0 ? 任务队列状态.运行中 : 任务队列状态.空闲);
+                原因 = pauseReason;
+            }
+            通知状态(状态, 原因);
+        }
+
         private static void 通知状态(任务队列状态 状态, string 原因)
         {
             try

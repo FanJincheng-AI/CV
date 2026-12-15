@@ -54,7 +54,8 @@ def results(workbench, task_id=None):
         tid = task['task_id']
         if not re.fullmatch('[0-9a-f]{32}', tid):
             continue
-        folder = workbench.workspace.root / 'tasks' / tid
+        from ..task_paths import task_dir
+        folder = task_dir(workbench.workspace.root,task)
         status = task.get('analysis_status', 'not_requested')
         analysis = {'completed':'已完成','not_requested':'未请求','failed':'失败',
                     'needs_review':'待复核','running':'进行中','invalidated':'已失效'}.get(status,status)
@@ -91,6 +92,9 @@ def results(workbench, task_id=None):
                             lines.append(f"{row['position']} · {kind}   {potential:.4f} mV vs DmFc   {current:+.7g} mA")
             except (OSError, ValueError, TypeError, AttributeError, WorkbenchError):
                 lines.append('原报告缺失或校验异常，请对原任务重新分析。')
+        elif status=='failed':
+            lines.append((task.get('analysis_error') or {}).get('message') or '本机分析失败，请查看分析报告。')
+            lines.append('原实验保持完成状态，仅对原任务补传或重试分析。')
         elif task.get('state') == 'completed':
             lines.append('可请求补传并分析原任务，无需重新启动实验。')
         blocks.append('\n'.join(lines))
@@ -118,10 +122,10 @@ class Desk:
             else:
                 path = self.choices[index]
                 self.workbench.workspace.input_file(str(path))
-                draft = f'请导入计划“{path}”，列出点位、参数和检查提示，暂不启动实验。'
+                draft = f'“{path}”'
                 if getattr(self.terminal, 'interactive', False):
                     self.terminal.draft(draft)
-                    message = '已生成草稿。请核对并编辑目标、轮数和停止条件后发送。'
+                    message = '已插入方案路径，请直接说明你想做什么。'
                 else:
                     message = draft
         elif text in ('/results', '最近结果'):

@@ -10,7 +10,8 @@ def run_isolated(workspace, task):
     from pathlib import Path
     import subprocess
     import sys
-    scratch = workspace.root / "tasks" / task["task_id"] / "analysis-temp"
+    from .task_paths import task_dir
+    scratch = task_dir(workspace.root,task) / "analysis-temp"
     scratch.mkdir(exist_ok=True)
     env = {**os.environ, "TEMP": str(scratch), "TMP": str(scratch), "TMPDIR": str(scratch), "PYTHONUTF8": "1"}
     command = [sys.executable, str(Path(__file__).with_name("run.py")), "--workspace", str(workspace.config_path),

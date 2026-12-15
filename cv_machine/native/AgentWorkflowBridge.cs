@@ -56,7 +56,14 @@ namespace 自动化CV测试平台
             form=existingForm;root=Path.GetFullPath(directory);potential=potentialUnit;current=currentUnit;
             OperatorControl.Initialize(root);
             OperatorControl.RecoveryReady=CanResetAfterPhysicalCheck;
-            OperatorControl.RecoveryCleared=()=>{Abandoned=false;Priorityqueue.清空队列();Priorityqueue.恢复();Ready();};
+            OperatorControl.RecoveryCleared=()=>{
+                Abandoned=false;
+                Priorityqueue.清空队列();
+                // Stop may have drained the queue already. The form still needs
+                // a notification after the latch is cleared even in that case.
+                if(!Priorityqueue.恢复())Priorityqueue.重新发布状态();
+                Ready();
+            };
             OperatorControl.PauseRequested+=HumanPause;
             OperatorControl.StopRequested+=HumanStop;
             if((potential!="V" && potential!="mV") || (current!="A" && current!="mA"))throw new InvalidDataException("CSV单位必须显式匹配");
@@ -306,7 +313,13 @@ namespace 自动化CV测试平台
         }
         public static void ActionStarted()
         {OperatorControl.ThrowIfStopped();if(instance!=null && Active)instance.executionStarted=true;}
-        static void HumanPause() {Priorityqueue.暂停("现场人员接管并暂停");}
+        static void HumanPause()
+        {
+            // Ownership was already persisted. Do not pause an empty queue:
+            // a future reset would otherwise wait for a nonexistent task.
+            if(!Priorityqueue.已暂停 && !CanResetAfterPhysicalCheck())
+                Priorityqueue.暂停("现场人员接管并暂停");
+        }
         static void HumanStop()
         {
             Abandoned=true;Priorityqueue.暂停("现场停止已锁存；物理停止未全部确认");Priorityqueue.清空队列();Priorityqueue.恢复();

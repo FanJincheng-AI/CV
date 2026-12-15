@@ -1,5 +1,6 @@
 """OpenSSH control and SFTP transfer. Authentication never prompts inside MCP."""
 from hashlib import sha256
+from base64 import b64encode
 import json
 import ntpath
 import os
@@ -63,10 +64,61 @@ class SSHControl:
         if tool=='ssh': return args+['-T','-p',str(self.port),'-l',self.user,self.host]
         return args+['-P',str(self.port),'-b','-',self.user+'@'+self.host]
 
-    def run(self, args, payload):
+    def run(self, args, payload, *, description='SFTP 文件传输'):
         try: return self.runner(args,input=payload,capture_output=True,timeout=self.timeout)
-        except (OSError,subprocess.TimeoutExpired) as exc:
-            raise WorkbenchError('TRANSPORT_ERROR','SSH/SFTP回应不明；查询原任务，不要另建实验') from exc
+        except subprocess.TimeoutExpired as exc:
+            raise WorkbenchError('TRANSPORT_ERROR',f'{description} 超过 {self.timeout} 秒未返回。未重发，请先核对原任务。') from exc
+        except OSError as exc:
+            raise WorkbenchError('TRANSPORT_ERROR',f'{description} 本机连接进程异常，未重发，请核对连接。') from exc
+
+    def _rpc_command(self, operation, arguments, raw):
+        # Do not let CVEntry.Console.Read wait on a lost SSH stdin channel.
+        # Only public polling envelopes may be sent on the command line.
+        # Buffer and verify all other payloads before starting the RPC process.
+        inline = ((operation in ('application.status','application.capabilities') and arguments=={})
+                  or (operation=='events.read' and isinstance(arguments,dict)
+                      and set(arguments)=={'after'} and type(arguments['after']) is int
+                      and 0<=arguments['after']<=2**63-1))
+        if inline:
+            receive = "$b=[Convert]::FromBase64String('"+b64encode(raw).decode('ascii')+"')"
+        else:
+            limit = max(500, min(15000, int(self.timeout*600)))
+            receive = f"""
+$b=New-Object byte[] {len(raw)}
+$inputStream=[Console]::OpenStandardInput()
+$watch=[Diagnostics.Stopwatch]::StartNew()
+$i=0
+while($i -lt $b.Length){{
+    $left={limit}-[int]$watch.ElapsedMilliseconds
+    if($left -le 0){{exit 81}}
+    $read=$inputStream.ReadAsync($b,$i,$b.Length-$i)
+    if(!$read.Wait($left) -or $read.Result -le 0){{exit 81}}
+    $i+=$read.Result
+}}
+if([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b)).Replace('-','') -ne '{sha256(raw).hexdigest()}'){{exit 82}}
+"""
+        # The paths have passed windows_path(). Pass raw UTF-8 without
+        # PowerShell console conversion. Inherit stdout/stderr from SSH.
+        script=f"""
+$ErrorActionPreference='Stop'
+$ProgressPreference='SilentlyContinue'
+{receive}
+$p=New-Object System.Diagnostics.Process
+$p.StartInfo.FileName='{self.entry}'
+$p.StartInfo.Arguments='--config "{self.machine_config}" rpc'
+$p.StartInfo.UseShellExecute=$false
+$p.StartInfo.RedirectStandardInput=$true
+if(!$p.Start()){{exit 83}}
+try {{
+    $pipe=$p.StandardInput.BaseStream
+    try {{ $pipe.Write($b,0,$b.Length) }} finally {{ $pipe.Close() }}
+    $p.WaitForExit()
+    exit $p.ExitCode
+}} finally {{ $p.Dispose() }}
+"""
+        cmd='powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand '+b64encode(script.encode('utf-16le')).decode('ascii')
+        if len(cmd)>8000:fail('SSH_CONFIG_INVALID','远端配置路径过长，未发出请求')
+        return cmd, b'' if inline else raw
 
     def exchange(self, operation, arguments):
         allowed={'application.status','application.connect','application.capabilities','application.invoke','input.commit','experiment.start',
@@ -75,9 +127,10 @@ class SSHControl:
         if operation not in allowed: fail('OPERATION_UNAVAILABLE','不是已接入的CV操作')
         raw=(json.dumps({'operation':operation,'arguments':arguments},ensure_ascii=False,allow_nan=False)+'\n').encode('utf8')
         if len(raw)>2_000_000: fail('MESSAGE_TOO_LARGE','请求超过2MB')
-        cmd=f'"{self.entry}" --config "{self.machine_config}" rpc'
-        if self.shell=='powershell': cmd='& '+cmd
-        r=self.run(self.arguments('ssh')+[cmd],raw)
+        cmd,payload=self._rpc_command(operation,arguments,raw)
+        r=self.run(self.arguments('ssh')+[cmd],payload,description='SSH '+operation)
+        if r.returncode in {81,82}:
+            fail('TRANSPORT_ERROR',f'SSH {operation} 输入不完整或校验失败，本次未启动远端 RPC。')
         if r.returncode not in {0,2} or len(r.stdout)>2_000_000: fail('TRANSPORT_ERROR','SSH未返回CV回执；检查密钥、指纹、路径和权限')
         try: reply=parse_json(r.stdout.lstrip(b'\xef\xbb\xbf'))
         except WorkbenchError as exc: raise WorkbenchError('TRANSPORT_ERROR','远端没有返回有效CV协议JSON') from exc

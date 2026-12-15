@@ -32,6 +32,39 @@ def process_token(pid):
     except (OSError,IndexError):return None
 
 
+def analyze_ready(workbench):
+    """Use only sealed files from completed new orders. Never submit or resume."""
+    with workbench.store.transaction() as db:
+        candidates=[json.loads(r[0]) for r in db.execute(
+            "SELECT body FROM tasks WHERE json_extract(body,'$.state')='completed' "
+            "AND json_extract(body,'$.auto_analyze')=1 "
+            "AND json_extract(body,'$.analysis_status') IN ('not_requested','running','failed') ORDER BY rowid")]
+    for task in candidates:
+        if task.get('invalidated_by_intervention'):continue
+        tid=task['task_id']
+        prior=workbench.store.setting('auto_analysis:'+tid,{})
+        if prior.get('done') or prior.get('retry_after',0)>time.time():continue
+        if task.get('analysis_status')=='failed' and not task.get('analysis_error',{}).get('retryable'):continue
+        try:
+            with exclusive_file(workbench.task_directory(tid)/'.analysis.lock',timeout=.05):
+                latest=workbench.store.get('tasks',tid)
+                if latest.get('analysis_status') in {'completed','needs_review','invalidated'}:continue
+                summary=workbench._analyze_locked(tid,automatic=True)
+            result={'done':True,'status':summary['analysis_status']}
+        except (WorkbenchError,OSError) as exc:
+            code=getattr(exc,'code','IO_ERROR')
+            if code=='TASK_BUSY':continue
+            attempt=prior.get('attempt',0)+1
+            retry=code in {'TRANSPORT_ERROR','RESULT_NOT_READY','ARTIFACT_NOT_FOUND',
+                           'ARTIFACT_CHECKSUM_MISMATCH','IO_ERROR'} and attempt<3
+            result={'attempt':attempt,'done':not retry,'retry_after':time.time()+attempt*5,
+                    'status':'retry' if retry else 'failed','message':str(exc)}
+            from .progress import emit
+            emit(workbench.workspace.root, f'{tid} · {exc} '+('仅重试取数和分析。' if retry else '未重做实验。'))
+        workbench.store.set_setting('auto_analysis:'+tid,result)
+        return result
+
+
 def sync_once(workbench):
     previous=workbench.store.setting('supervisor',{})
     with workbench.store.transaction() as db:
@@ -53,6 +86,8 @@ def sync_once(workbench):
         except (WorkbenchError,OSError) as exc:
             record.update(state='disconnected',last_success_unix=previous.get('last_success_unix'),
                           cursor=previous.get('cursor',0),error=str(exc),tasks=previous.get('tasks',[]))
+    analysis=analyze_ready(workbench)
+    if analysis:record['analysis']=analysis
     workbench.store.set_setting('supervisor',record)
     save(workbench.workspace.root/'supervisor.json',record)
     return record

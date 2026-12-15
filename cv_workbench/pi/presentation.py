@@ -133,6 +133,17 @@ class ConversationView:
         self.line_open = False
         self.references = {}
         self.reference_changed = None
+        self.stream_timeout_reported = False
+
+    def model_error(self, error, default):
+        message = error.get('message') if isinstance(error, dict) else None
+        if 'idle timeout waiting for sse' in str(message).lower():
+            if not self.stream_timeout_reported:
+                self.notice('错误', '模型网关的流式响应超时（SSE）。此错误不能判断仪器是否停止。'
+                            '请先查看“设备检查”和“最近结果”，有任务号时请核对原任务，避免重复复位或提交。')
+                self.stream_timeout_reported = True
+            return
+        self.notice('错误', message or default)
 
     def compact(self, text):
         """Keep locations available by stable reference without printing directory trees."""
@@ -156,6 +167,7 @@ class ConversationView:
         text = re.sub(r'\[([^\]\n]+)\]\((' + start + r'[^\n]+?)\)', lambda m: m[1] + '（' + ref(m[2]) + '）', str(text))
         text = re.sub(r'`(' + start + r'[^`\n]+)`', lambda m: ref(m[1]), text)
         text = re.sub(r'"(' + start + r'[^"\n]+)"', lambda m: ref(m[1]), text)
+        text = re.sub(r'“(' + start + r'[^”\n]+)”', lambda m: '“'+ref(m[1])+'”', text)
         return re.sub(start + r'[^\s`<>"，。；！？）)]+', lambda m: ref(m[0]), text)
 
     def _emit(self, text):
@@ -247,17 +259,18 @@ class ConversationView:
             key = (params.get("turnId"), params.get("itemId"))
             self.notice(f"工具 #{self.calls.get(key, '?')} · 进度", params.get("message", "正在执行"))
         elif method == "turn/started":
+            self.stream_timeout_reported = False
             self.notice("会话", "Agent正在处理；你可以继续补充意见。")
         elif method == "turn/completed":
             for key in list(self.pending): self._agent(key, "", final=True)
             status = params.get("turn", {}).get("status")
             error = params.get("turn", {}).get("error")
-            if status == "failed": self.notice("错误", error.get("message", "模型回合失败") if isinstance(error, dict) else "模型回合失败")
+            if status == "failed": self.model_error(error, "模型回合失败")
             elif status == "interrupted": self.notice("会话", "模型回答已中断；实验状态需单独查询。")
             else: self.notice("会话", "本轮回答结束。")
         elif method == "error":
             error = params.get("error", {})
-            self.notice("错误", error.get("message", "模型请求异常"))
+            self.model_error(error, "模型请求异常")
 
     def task(self, event):
         summary = f"任务 {event['task_id']}｜{STATES.get(event['state'], event['state'])}"

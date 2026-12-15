@@ -5,7 +5,7 @@ from cv_machine import deploy
 from cv_workbench.storage import load
 import pytest
 
-EXPECTED='cv-machine-v16-20261209-r12-3-unified-entry'
+EXPECTED='cv-machine-v16-20261215-r16-one-round'
 ENV=dict(os.environ,PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1')
 
 def run(args,cwd):
@@ -19,9 +19,11 @@ def check(reply):
     assert len(info['archive_sha256'])==len(info['application_sha256'])==64
     return info
 
-def test_default_package_is_checkout_r12():
+def test_default_package_is_checkout_r16():
     assert deploy.ROOT == Path(__file__).resolve().parents[2]
-    assert deploy.package_info(deploy.DEFAULT_PACKAGE)['release']==EXPECTED
+    info=deploy.package_info(deploy.DEFAULT_PACKAGE)
+    assert info['release']==EXPECTED
+    assert info['archive_sha256']=='36eff4893cdd56ab862128afdb8a6909bad275e7cab866530a3b606d14f251ec'
 
 def test_actual_batch_local_package_info_from_other_cwd(tmp_path):
     check(run([os.environ['COMSPEC'],'/d','/c',deploy.ROOT/'一键部署CV.cmd','--package-info'],tmp_path))
@@ -45,7 +47,7 @@ def test_missing_explicit_package_does_not_fall_back_to_default(tmp_path):
 
 @pytest.mark.parametrize('state',['missing','corrupt'])
 def test_broken_default_does_not_search_older_packages(tmp_path,monkeypatch,capsys,state):
-    package=tmp_path/'default-r12.zip'
+    package=tmp_path/'default-r16.zip'
     if state=='corrupt':package.write_bytes(b'not a zip')
     monkeypatch.setattr(deploy,'DEFAULT_PACKAGE',package)
     def prohibited(*args,**kwargs):raise AssertionError('must stop locally')

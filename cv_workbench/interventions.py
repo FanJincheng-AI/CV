@@ -13,7 +13,7 @@ def setting(db,key,default=None):
 def put(db,key,value):db.execute('INSERT OR REPLACE INTO settings VALUES (?,?)',(key,encoded(value).decode()))
 
 def invalidate_files(workbench,task_id,message_id):
-    directory=workbench.workspace.root/'tasks'/task_id
+    directory=workbench.task_directory(task_id)
     marker={'task_id':task_id,'analysis_status':'invalidated','invalidated_by_intervention':message_id,
             'reason':'人工报告本轮测量期间现场已变更，历史数据不能用于新样品或新条件'}
     save(directory/'context-invalidated.json',marker)

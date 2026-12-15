@@ -115,7 +115,7 @@ def prepare(workspace, *, require_key=False, executable=None):
         'base_url = ' + literal(values["base_url"] or "https://configure.invalid/v1"),
         'env_key = ' + literal(values["key_env"]), 'wire_api = "responses"',
         'requires_openai_auth = false', 'request_max_retries = 0', 'stream_max_retries = 0',
-        'stream_idle_timeout_ms = 60000', mcp_text(workspace, key_env=values["key_env"]), ""])
+        'stream_idle_timeout_ms = 180000', mcp_text(workspace, key_env=values["key_env"]), ""])
     with exclusive_file(home / ".config.lock"):
         atomic_bytes(home / "config.toml", native.encode("utf8"))
     return Runtime(command + ["app-server"], env, digest({"runtime": values["runtime"], "version": values["runtime_version"],

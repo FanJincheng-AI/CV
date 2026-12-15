@@ -12,6 +12,7 @@ from .storage import Store, atomic_bytes, confined, digest, encoded, exclusive_f
 from .workspace import Workspace
 from .collaboration import capture,require_current,snapshot as authority_snapshot
 from . import validation
+from .task_paths import folder_name, task_dir
 
 
 BATCH_FIELDS = {"空瓶字典", "分析仪参数", "金属浴参数", "单工位参数"}
@@ -118,13 +119,17 @@ class Workbench:
         if self.actor == 'agent' and self.store.setting('operator_control', {}).get('controller') == 'human':
             raise WorkbenchError('OPERATOR_HAS_CONTROL', '人工已接管，Agent不能提交、恢复或操作设备；只可查询和分析')
 
-    def operator_control(self, controller):
+    def operator_control(self, controller, *, expected=None):
         if self.actor != 'operator':
             raise WorkbenchError('OPERATOR_ONLY', '仅人工终端可以接管或交还控制权')
         if controller not in {'human', 'agent'}: raise ValueError(controller)
         with self.store.transaction() as db:
             row=db.execute("SELECT body FROM settings WHERE key='operator_control'").fetchone()
             prior=json.loads(row[0]) if row else {}
+            if expected is not None:
+                from .collaboration import read
+                if read(db)!=expected or db.execute("SELECT 1 FROM settings WHERE key='human_intent_gate' AND body!='{}'").fetchone():
+                    raise WorkbenchError('AUTHORITY_CHANGED','准备期间权限或现场意图已改变，未交还权限')
             changed=prior.get('controller')!=controller
             record=prior if not changed else {'controller':controller,'change_id':uuid4().hex}
             db.execute("INSERT OR REPLACE INTO settings VALUES ('operator_control',?)",(encoded(record).decode(),))
@@ -212,7 +217,7 @@ class Workbench:
             "parent_task_id": parent_task_id, "reason": reason,
             "verified_changes": changes, "parent_analysis_id": parent_task.get("analysis_id")})
 
-    def start(self, plan_id, idempotency_key, campaign="main"):
+    def start(self, plan_id, idempotency_key, campaign="main", *, single_run=None):
         self.guard_agent()
         if not isinstance(campaign, str) or not CAMPAIGN.fullmatch(campaign):
             raise WorkbenchError("INVALID_CAMPAIGN", "实验编号只允许字母、数字、下划线和短横线")
@@ -255,12 +260,18 @@ class Workbench:
                     raise WorkbenchError("MACHINE_NOT_READY", "目标执行端尚未就绪；可先诊断，不提交实验")
                 if self.actor=='agent' and health.get('collaboration',{}).get('device_authority') in {'human','site_human','stopped'}:
                     raise WorkbenchError('OPERATOR_HAS_CONTROL','现场仍由人接管或停止锁存，未预占新实验任务')
-                gui=health.get('gui',{})
-                if gui.get('startup_reset_supported') and (gui.get('startup_reset') or {}).get('state')!='completed':
-                    raise WorkbenchError('STARTUP_RESET_REQUIRED','当前CV会话尚未完成启动复位；先调用startup.reset，确认完成后开始实验')
+                validation.check_reset(health)
+                if single_run and (health["gui_session_id"] != single_run["gui_session_id"]
+                                   or (single_run.get('cancelled') and single_run['cancelled'].is_set())
+                                   or single_run["authority"] != authority):
+                    raise WorkbenchError('AUTHORITY_CHANGED','提交前会话或控制权已变化，未提交实验')
                 if self.actor == 'agent':
                     validation.check_ready(health)
                 existing = [json.loads(row[0]) for row in db.execute("SELECT body FROM tasks")]
+                if single_run:
+                    from .contracts import TERMINAL
+                    if any(row['state'] not in TERMINAL for row in existing):
+                        raise WorkbenchError('MACHINE_BUSY','已有未结束的任务，未创建第二轮')
                 same = [row for row in existing if row["campaign"] == campaign]
                 from .authorization import enforce
                 authorization_id = enforce(self, db, plan, campaign, same)
@@ -299,16 +310,26 @@ class Workbench:
                         "request": request, "state": "submission_pending", "analysis_status": "not_requested",
                         "physical_check": physical, "authorization_id": authorization_id}
                 task.update(context_revision=physical_context.get('revision'),sample_context=physical_context.get('samples',{}))
+                source_name = single_run['filename'] if single_run else plan.get('original_name')
+                if not source_name and parent:
+                    source_name = parent.get('input_filename')
+                task.update(input_filename=source_name or 'plan.json', folder_name=folder_name(source_name,task_id),
+                            auto_analyze=True)
+                if single_run:
+                    task.update(single_run=True, reset_mode=single_run['reset_mode'])
                 db.execute("INSERT INTO tasks VALUES (?,?,?,?)", (task_id, idem, fingerprint, encoded(task).decode()))
                 if physical_context.get('required_next_plan_id')==plan_id and not physical_context.get('first_task_id'):
                     physical_context['first_task_id']=task_id
                     db.execute('INSERT OR REPLACE INTO settings VALUES (?,?)',('physical_context',encoded(physical_context).decode()))
-        with exclusive_file(self.workspace.root / "tasks" / task["task_id"] / ".submit.lock"):
-            return self._submit_reserved(task, original,authority)
+        with exclusive_file(task_dir(self.workspace.root,task) / ".submit.lock"):
+            return self._submit_reserved(task, original,authority,(single_run or {}).get('cancelled'))
 
-    def _submit_reserved(self, task, original,authority=None):
+    def task_directory(self, task_id):
+        return task_dir(self.workspace.root,self.store.get('tasks',task_id))
+
+    def _submit_reserved(self, task, original,authority=None,cancelled=None):
         self.guard_agent()
-        save(self.workspace.root / "tasks" / task["task_id"] / "request.json", task["request"])
+        save(task_dir(self.workspace.root,task) / "request.json", task["request"])
         try:
             try:
                 status = self.machine.status(task["task_id"])
@@ -316,7 +337,7 @@ class Workbench:
                 if exc.code != "TASK_ABSENT": raise
                 self.guard_agent()
                 self.machine.stage(task["task_id"], {"original.json": original,
-                    "request.json": self.workspace.root / "tasks" / task["task_id"] / "request.json"})
+                    "request.json": task_dir(self.workspace.root,task) / "request.json"})
                 self.guard_agent()
                 self.physical_check(task['request']['batch'])
                 if self.actor=='agent' and self.store.setting('campaign:'+task['campaign'],{}).get('paused'):
@@ -333,6 +354,8 @@ class Workbench:
                         raise WorkbenchError('SESSION_CHANGED','会话已改变，保留原任务核对，不重新提交')
                     validation.check_ready(fresh)
                 require_current(self,authority)
+                if cancelled and cancelled.is_set():
+                    raise WorkbenchError('AUTHORITY_CHANGED','准备期间已取消，未发送开始请求。')
                 status = self.machine.submit(task["request"])
             self._update_status(task["task_id"], status)
         except (OSError, WorkbenchError) as exc:
@@ -531,12 +554,12 @@ class Workbench:
                     or not 0 <= row["size"] <= self.workspace.max_artifact_bytes
                     or not re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", ""))):
                 raise WorkbenchError("INVALID_MANIFEST", "文件身份、大小或哈希不合法")
-            target = confined(self.workspace.root / "tasks" / task_id / "download", row["path"])
+            target = confined(task_dir(self.workspace.root,task) / "download", row["path"])
             if target in paths or target.with_name(target.name+".part") in paths:
                 raise WorkbenchError("INVALID_MANIFEST", "清单中的文件或临时下载路径重复")
             identifiers.add(row["artifact_id"])
             paths.update((target,target.with_name(target.name+".part")))
-        target = self.workspace.root / "tasks" / task_id / "manifest.json"
+        target = self.task_directory(task_id) / "manifest.json"
         if target.exists() and load(target) != value:
             raise WorkbenchError("MANIFEST_CHANGED", "已封存文件清单发生变化")
         save(target, value)
@@ -547,11 +570,12 @@ class Workbench:
 
     def fetch(self, task_id, artifact_ids=None):
         self.store.get("tasks", task_id)
-        with exclusive_file(self.workspace.root / "tasks" / task_id / ".fetch.lock"):
+        with exclusive_file(self.task_directory(task_id) / ".fetch.lock"):
             return self._fetch_locked(task_id, artifact_ids)
 
     def _fetch_locked(self, task_id, artifact_ids):
         manifest = self._manifest(task_id)
+        download = self.task_directory(task_id) / "download"
         if artifact_ids is not None and (not isinstance(artifact_ids, list) or not all(isinstance(v, str) for v in artifact_ids)):
             raise WorkbenchError("INVALID_ARTIFACT", "请选择清单中的文件引用列表")
         selected = set(artifact_ids) if artifact_ids is not None else {
@@ -561,30 +585,53 @@ class Workbench:
         results = []
         for row in manifest["artifacts"]:
             if row["artifact_id"] not in selected: continue
-            path = confined(self.workspace.root / "tasks" / task_id / "download", row["path"])
+            path = confined(download, row["path"])
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.exists() or path.stat().st_size != row["size"] or sha256(path.read_bytes()).hexdigest() != row["sha256"]:
-                partial = confined(self.workspace.root / "tasks" / task_id / "download", row["path"] + ".part")
+                partial = confined(download, row["path"] + ".part")
                 self.machine.fetch(task_id, row["artifact_id"], partial)
                 if partial.stat().st_size != row["size"] or sha256(partial.read_bytes()).hexdigest() != row["sha256"]:
                     raise WorkbenchError("ARTIFACT_CHECKSUM_MISMATCH", "文件校验失败；只重传文件，不重新执行实验", artifact_id=row["artifact_id"])
                 partial.replace(path)
             results.append({"artifact_id": row["artifact_id"], "local_ref": str(path), "hash_verified": True})
+        if artifact_ids is None:
+            # Persist the identity of the verified transfer, not a path supplied by a caller.
+            self.store.set_setting('sealed_download:'+task_id,digest(manifest))
         return {"task_id": task_id, "files": results, "evidence": manifest.get("evidence")}
+
+    def _verified_local_download(self,task):
+        if task['state']!='completed':return False
+        tid=task['task_id']
+        stamp=self.store.setting('sealed_download:'+tid)
+        if not stamp:return False
+        folder=task_dir(self.workspace.root,task)
+        try:
+            manifest=load(folder/'manifest.json')
+            if digest(manifest)!=stamp or manifest.get('task_id')!=tid:return False
+            for item in manifest['artifacts']:
+                if item['role'] not in {'sample','reference','execution','receipt'}:continue
+                path=confined(folder/'download',item['path'])
+                if path.stat().st_size!=item['size'] or sha256(path.read_bytes()).hexdigest()!=item['sha256']:
+                    return False
+            return True
+        except (OSError,WorkbenchError):return False
 
     def analyze(self, task_id):
         self.store.get("tasks", task_id)
-        with exclusive_file(self.workspace.root / "tasks" / task_id / ".analysis.lock", timeout=125):
+        with exclusive_file(self.task_directory(task_id) / ".analysis.lock", timeout=125):
             return self._analyze_locked(task_id)
 
-    def _analyze_locked(self, task_id):
-        if self.store.get('tasks',task_id).get('invalidated_by_intervention'):
+    def _analyze_locked(self, task_id, *, automatic=False):
+        current=self.store.get('tasks',task_id)
+        if current.get('invalidated_by_intervention'):
             raise WorkbenchError('RESULT_CONTEXT_INVALIDATED','本轮测量中途现场已变更，旧数据保留审计，不能当作新条件的分析依据')
-        status = self.task_status(task_id)
-        if status.get("stale") or status["state"] != "completed":
-            raise WorkbenchError("RESULT_NOT_READY", "先确认当前任务已完成，再进行分析")
+        local=automatic and self._verified_local_download(current)
+        if not local:
+            status = self.task_status(task_id)
+            if status.get("stale") or status["state"] != "completed":
+                raise WorkbenchError("RESULT_NOT_READY", "先确认当前任务已完成，再进行分析")
         try:
-            return self._analyze_ready(task_id)
+            return self._analyze_ready(task_id,local=local)
         except (WorkbenchError,OSError,ValueError,KeyError,TypeError) as exc:
             error=exc if isinstance(exc,WorkbenchError) else WorkbenchError('ANALYSIS_LOCAL_FAILED','本地分析或结果写入失败；原实验不重做',error_type=type(exc).__name__)
             with self.store.transaction() as db:
@@ -599,14 +646,14 @@ class Workbench:
             if error is exc:raise
             raise error from exc
 
-    def _analyze_ready(self,task_id):
-        self.fetch(task_id)
-        folder = self.workspace.root / 'tasks' / task_id
+    def _analyze_ready(self,task_id,*,local=False):
+        if not local:self.fetch(task_id)
+        folder = self.task_directory(task_id)
         manifest = load(folder / 'manifest.json')
         attachments = [row['artifact_id'] for row in manifest['artifacts']
                        if row['role'] == 'native_log'
                        and str(row.get('original_filename', '')).endswith('固体加粉参数.csv')]
-        if attachments:
+        if attachments and not local:
             try:
                 self.fetch(task_id, attachments)
             except (OSError, WorkbenchError) as exc:
@@ -618,7 +665,7 @@ class Workbench:
         # Recover the human-facing files from the worker's task-bound snapshot.
         # Never trust a report path or numerical results from an editable view.
         policy=load(self.workspace.config_path.parent/'analysis-policy.json')
-        result=load(self.workspace.root/'tasks'/task_id/'download/results.json')
+        result=load(folder/'download/results.json')
         identity=digest({'result':result,'policy':policy})
         directory=native_path(self.workspace.root/'analysis'/task_id/identity)
         task=self.store.get('tasks',task_id)
@@ -659,7 +706,7 @@ class Workbench:
         summary={**summary,'context_revision':provenance.get('context_revision'),'sample_context':provenance.get('sample_context',{}),
                  'historical_context':provenance.get('context_revision')!=self.store.setting('physical_context',{}).get('revision')}
         from .storage import save
-        save(self.workspace.root/'tasks'/task_id/'analysis-summary.json',summary)
+        save(self.task_directory(task_id)/'analysis-summary.json',summary)
         with self.store.transaction() as db:
             task = json.loads(db.execute("SELECT body FROM tasks WHERE id=?", (task_id,)).fetchone()[0])
             if task.get('invalidated_by_intervention'):

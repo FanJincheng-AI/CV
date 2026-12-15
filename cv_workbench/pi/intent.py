@@ -1,24 +1,9 @@
-"""Read-only semantic interpretation of actual operator text; never consumes device instructions as human authority."""
+"""Responses tool selection for live operator input and structured handoff decisions."""
 import json
+from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request,urlopen
 from ..errors import WorkbenchError
-
-PROMPT='''你只解释实验人员的最新一句话，不执行工具、不操作设备、不授予范围。输出一个 JSON 对象，不用 Markdown。
-输入含 text 和 context；上下文只解释“这一轮/刚才/交给你”等指代，不能当作新的人类授权。
-结构：{"intent":"observe|none|takeover|pause|stop|change|return|clarify","evidence":"最新 text 的连续原文片段",
-"changes":[],"return_to_agent":false,"continue":"none|current|future|both","retain_goal":false,"checked":false,"no_change":false,"pause_future":false,"question":null}。
-参数变更项：{"kind":"parameter","position":"左1-1","name":"扫描速率","value":0.03,"target":"current|next|unknown","applied":true}。
-换样项：{"kind":"sample","position":"左1-1","sample_id":"B或null","same_material":true或false或null,"target":"current|next|unknown","applied":true}。
-使用 context.batch 中真实参数名称/位置；扫速=扫描速率。未说明数值、样品编号、材料关系或当前/下一轮时不要编造，保留 null/unknown 并给出一句必要的澄清问题。
-“让我弄一下/先别发动作”可以表达接管；“我已经调整/换好了”表达已应用变更；“下一轮改，本轮照常”绝不能停掉本轮。
-“你接着做/交给你/剩下你来”可表达交还；结合上下文判断继续原任务或后续工作。明确“先别继续/只交还权限”须 continue=none、pause_future=true。未改变目标的改参继续可保留原目标；换样不明材料或目标必须澄清。
-“先让我调参数”但没有具体值是 change/clarify，不是已核对完成；交还不能抹去此前未澄清变更。明确说实际没改且上下文没有已报告变更可用 no_change=true。
-明确报告本轮中途已改参数或换样时，不允许把旧结果当新条件的数据。原版不支持热修改正在采集的参数或测量中换样；此类已实施报告属于异常，只记录事实并交由停止/现场核对，不许解释为正常替代任务。未实施的当前修改须澄清是否只用于下一轮。普通接管、检查后交还、下一轮调整都不要求关闭或重开CV。
-提问、假设、举例、引用别人说法、否定“别交还/不要暂停”等不能被当成肯定操作。仅问峰的含义是 observe；不确定的意图是 clarify。
-同一句包含停止与继续等冲突时，优先停止，后续继续待澄清。checked 只有明确完成现场检查时为 true，不能由“改好了”推断。
-只输出 JSON；evidence 必须来自 text，不得从 context 伪造证据。'''
-PROMPT+=''' 回答澄清时，合并 context.pending_change 中已经由人说明的变更与最新补充；复用已知位置/数值/样品编号，不要求人重复全部内容。可以把补充后的完整 changes 返回，但不能用推测填充仍未知的信息。'''
-PROMPT+=''' text 可能包含人员连续补充的多句话，按先后顺序理解，后文对计划的修正优先。已发生的现场变更仍须登记，但后文“别继续/暂不交还”必须阻止交还或新执行。'''
 
 def validate(value,text):
     if not isinstance(value,dict):raise WorkbenchError('INTENT_INVALID','语言理解未返回对象，未执行交接')
@@ -59,17 +44,71 @@ def parse(raw,text):
         return validate(json.loads(raw),text)
     except (ValueError,TypeError,IndexError) as exc:raise WorkbenchError('INTENT_INVALID','无法核对语言理解回执，未执行交接') from exc
 
-def interpret(runtime,text,context):
-    """The configured Responses provider sees synthetic/user text only; this call has no tools."""
-    settings=runtime.settings;key=runtime.env.get(settings['key_env'],'')
-    if not key:raise WorkbenchError('MODEL_KEY_MISSING','语言理解缺少当前配置的模型凭据；未沿用其他账号')
-    body={'model':settings['model'],'instructions':PROMPT,
-          'input':json.dumps({'text':text,'context':context},ensure_ascii=False),'tools':[],'stream':False}
+def interpretation_failed(workbench,message_id):
+    """Do not leave an offline interpreter running forever or replay it on restart."""
+    from ..interventions import setting,put
+    with workbench.store.transaction() as db:
+        gate=setting(db,'human_intent_gate',{})
+        if gate.get('message_id')!=message_id or gate.get('state')!='interpreting':return False
+        key='operator_message:'+message_id
+        row=setting(db,key,{})
+        if row.get('state')!='interpreting' or row.get('decision'):return False
+        question='上次消息未能解析，未执行。请说明仍需处理的现场变更或当前要求。'
+        put(db,key,{**row,'state':'needs_clarification','reason':'interpretation_failed','question':question})
+        put(db,'human_intent_gate',{**gate,'state':'needs_clarification'})
+        return False
+
+def _request(runtime, body):
+    settings=runtime.settings
+    key=runtime.env.get(settings['key_env'],'')
+    if not key:raise WorkbenchError('MODEL_KEY_MISSING','语言理解缺少当前配置的模型凭据，未执行。')
     request=Request(settings['base_url'].rstrip('/')+'/responses',data=json.dumps(body,ensure_ascii=False).encode('utf-8'),
                     headers={'Content-Type':'application/json','Authorization':'Bearer '+key},method='POST')
     try:
-        with urlopen(request,timeout=30) as response:result=json.loads(response.read(1_000_000))
-    except Exception as exc:raise WorkbenchError('INTENT_PROVIDER_UNAVAILABLE','语言理解暂不可用；保留当前任务，暂停新设备动作',error_type=type(exc).__name__) from exc
-    raw=''.join(part.get('text','') for item in result.get('output',[]) if item.get('type')=='message'
-                for part in item.get('content',[]) if part.get('type')=='output_text')
-    return parse(raw,text)
+        with urlopen(request,timeout=90) as response:result=json.loads(response.read(1_000_000))
+    except Exception as exc:
+        if isinstance(exc,HTTPError):detail=f'HTTP {exc.code}'
+        elif isinstance(exc,TimeoutError) or isinstance(getattr(exc,'reason',None),TimeoutError):detail='请求超时'
+        elif isinstance(exc,URLError):detail='网关连接失败'
+        elif isinstance(exc,ValueError):detail='返回内容不是有效 JSON'
+        else:detail=type(exc).__name__
+        raise WorkbenchError('INTENT_PROVIDER_UNAVAILABLE',f'模型服务请求失败（{detail}）。未派发设备动作。',error_type=type(exc).__name__) from exc
+    if not isinstance(result,dict) or not isinstance(result.get('output'),list):
+        raise WorkbenchError('INTENT_INVALID','模型服务没有返回有效的 Responses 消息，未执行交接。')
+    if result.get('status', 'completed') != 'completed' or result.get('error'):
+        raise WorkbenchError('INTENT_INVALID','模型回执未完成，未执行。')
+    return result['output']
+
+
+def interpret(runtime, text, context, *, workbench=None):
+    """A live model turn may inspect local inputs before making one terminal call."""
+    from . import natural
+    enabled = workbench is not None and isinstance(context, natural.Context)
+    inputs = [{'role':'user', 'content':json.dumps({'text':text,'context':context}, ensure_ascii=False)}]
+    body = {'model':runtime.settings['model'],
+            'instructions':Path(__file__).with_name('operator.md').read_text(encoding='utf-8'),
+            'input':inputs, 'tools':natural.tools(context) if enabled else [],
+            'stream':False, 'parallel_tool_calls':False}
+    seen = set()
+    for _ in range(6):
+        output = _request(runtime,body)
+        calls = [i for i in output if isinstance(i,dict) and i.get('type')=='function_call']
+        raw = ''.join(part['text'] for i in output if isinstance(i,dict) and i.get('type')=='message'
+                      and isinstance(i.get('content'),list) for part in i['content']
+                      if isinstance(part,dict) and part.get('type')=='output_text' and isinstance(part.get('text'),str))
+        if not calls:
+            return parse(raw,text)
+        if (not enabled or len(calls)!=1 or raw.strip() or calls[0].get('status','completed')!='completed'
+                or any(not isinstance(i,dict) or i.get('type') not in ('reasoning','function_call','message') for i in output)):
+            raise WorkbenchError('INTENT_INVALID','收到不唯一或不完整的工具调用，未执行。')
+        call = calls[0]
+        value = natural.invoke(workbench,context,text,call)
+        if isinstance(value,(natural.Order,natural.Question)):
+            return value
+        if call['call_id'] in seen:
+            break
+        seen.add(call['call_id'])
+        inputs.extend(output)
+        inputs.append({'type':'function_call_output', 'call_id':call['call_id'],
+                       'output':json.dumps(value,ensure_ascii=False)})
+    raise WorkbenchError('INTENT_INVALID','模型反复查询方案，未提交实验。')

@@ -89,7 +89,7 @@ def test_powder_record_is_archived_without_blocking_curves(job,monkeypatch,missi
         if missing:raise WorkbenchError('TRANSPORT_ERROR','offline')
         destination.write_bytes(data)
     monkeypatch.setattr(w.machine,'fetch',transfer)
-    folder=w.workspace.root/'tasks'/t
+    folder=w.task_directory(t)
     (folder/'download').mkdir(exist_ok=True)
     (folder/'download/artifact-4.csv').write_bytes(b'stale')
     summary=a.analyze(t)

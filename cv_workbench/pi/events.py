@@ -57,6 +57,12 @@ class EventOutbox:
             for row in rows:
                 event = json.loads(row[0])
                 task_row=db.execute('SELECT body FROM tasks WHERE id=?',(event['task_id'],)).fetchone()
+                if task_row and json.loads(task_row[0]).get('single_run') and event['state']=='completed':
+                    # The terminal prints the verified local report directly, including
+                    # when model event delivery is disabled. Never reopen a second turn.
+                    db.execute("INSERT INTO deliveries VALUES (?,'handled_locally',?)",
+                               (event['event_id'],encoded({'event':event,'handling_reason':'single_run'}).decode()))
+                    continue
                 if task_row and json.loads(task_row[0]).get('invalidated_by_intervention'):
                     db.execute("INSERT INTO deliveries VALUES (?,'superseded_context',?)",(event['event_id'],encoded({
                         'event':event,'handling_status':'superseded','handling_reason':'manual_change_invalidated_measurement'}).decode()))

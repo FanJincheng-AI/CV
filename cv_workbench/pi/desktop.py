@@ -221,7 +221,7 @@ class Window:
                                    filetypes=[('实验计划','*.json')])
         if location:
             path = workspace.input_file(location)
-            self.fill(f'请导入计划“{path}”，先核对点位和参数，暂不启动实验。')
+            self.fill(f'“{path}”')
 
     def fill(self,text):
         if self.editor.get('1.0','end-1c').strip():

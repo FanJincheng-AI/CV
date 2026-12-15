@@ -6,16 +6,25 @@ from .errors import WorkbenchError
 from .storage import digest
 
 
-def check_ready(health):
+def check_reset(health, *, requesting=False):
     gui = health.get('gui') or {}
-    if gui.get('startup_reset_supported'):
-        reset = gui.get('startup_reset') or {}
-        if reset.get('state') != 'completed' or reset.get('gui_session_id') != health['gui_session_id']:
-            raise WorkbenchError('STARTUP_RESET_REQUIRED', '缺少当前会话的启动复位完成回执，先核对原记录')
+    reset = gui.get('startup_reset')
+    if reset is not None:
+        if (not isinstance(reset,dict) or reset.get('state') != 'completed'
+                or reset.get('gui_session_id') != health['gui_session_id']):
+            raise WorkbenchError('RESET_STATUS_UNKNOWN','已有复位未完成、失败或会话不符，请先核对原记录，不重复复位')
+    elif (not requesting and gui.get('startup_reset_supported')
+          and health.get('backend')=='v15_gui' and health.get('startup_reset_optional') is not True):
+        raise WorkbenchError('STARTUP_RESET_REQUIRED','当前 B 端仍强制启动复位。请使用含复位的指令，或升级到支持可选复位的入口。未提交。')
+
+
+def check_ready(health, *, requesting_reset=False):
+    gui = health.get('gui') or {}
+    check_reset(health, requesting=requesting_reset)
     if not health.get('connected') or health['collaboration']['device_authority'] != 'agent':
         raise WorkbenchError('MACHINE_NOT_READY', '连接或现场控制权未确认，不能派发新任务')
     if (health.get('execution_ready', True) is not True or health.get('active_jobs')
-            or any(gui.get(k) for k in ('active_task', 'queue_processing', 'abandoned', 'paused'))):
+            or any(gui.get(k) for k in ('active_task', 'queue_processing', 'queue_pending', 'abandoned', 'paused'))):
         raise WorkbenchError('MACHINE_NOT_READY', '执行端未就绪或仍有旧任务，先核对原任务')
     # Older B endpoints lack this optional extension. Never synthesize positive readings.
     site = health.get('site_readiness', {})

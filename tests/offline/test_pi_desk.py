@@ -67,7 +67,8 @@ def test_plan_picker_keyboard_preserves_draft(tmp_path):
         deadline = time.monotonic() + 4
         while not terminal.input.text and time.monotonic() < deadline:
             time.sleep(.04)
-        assert '暂不启动实验' in terminal.input.text and q.empty()
+        path = w.workspace.config_path.parent / 'inputs/synthetic-first-batch.json'
+        assert terminal.input.text == f'“{path}”' and q.empty()
         draft = terminal.input.text
         terminal.draft('覆盖')
         pipe.send_text('\x1bOR')

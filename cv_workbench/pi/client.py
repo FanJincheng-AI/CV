@@ -16,6 +16,7 @@ class CodexClient:
         self.sequence = 0
         self.lock = threading.Lock()
         self.failure = None
+        self.before_first_turn = None
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
 
@@ -53,6 +54,10 @@ class CodexClient:
             entry = {"ready": threading.Event()}
             self.pending[identity] = entry
         try:
+            if method == "turn/start" and self.before_first_turn is not None:
+                # Persist the session before dispatch, even if the reply is lost.
+                self.before_first_turn()
+                self.before_first_turn = None
             self._send({"id": identity, "method": method, "params": params or {}})
             if not entry["ready"].wait(timeout):
                 raise WorkbenchError("CODEX_REPLY_UNKNOWN", f"{method} 响应超时；不要盲目重发可能已开始的回合")

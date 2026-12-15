@@ -13,7 +13,7 @@ from uuid import uuid4
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PACKAGE = ROOT/'releases/cv-machine-v16-20261209-r12-3-unified-entry/CV_Machine.zip'
+DEFAULT_PACKAGE = ROOT/'releases/cv-machine-v16-20261215-r16-one-round/CV_Machine.zip'
 sys.path.insert(0, str(ROOT))
 from cv_workbench.adapters.ssh import SSHControl, SSHFiles, windows_path
 from cv_workbench.storage import load, save
@@ -150,7 +150,7 @@ def main():
     parser.add_argument('--connection', type=Path, default=ROOT/'cv_workbench/ssh-connection.lab.json')
     parser.add_argument('--machine-config', type=Path, default=ROOT/'cv_machine/deploy-config/machine.json', help='A端填写的B端现场配置，首次安装的配置来源')
     parser.add_argument('--upgrade-existing', action='store_true', help='可选旧版升级模式；读取B端旧配置')
-    parser.add_argument('--workspace', type=Path, help='默认首次安装用lab-v6，升级用lab-ssh；不覆盖旧工作区')
+    parser.add_argument('--workspace', type=Path, help='默认与Pi使用同一lab-v6；升级时仅在没有lab-v6且已有lab-ssh时沿用旧工作区')
     parser.add_argument('--pi-config', type=Path, help='可选旧Pi配置；CV部署本身不需要模型或Pi')
     parser.add_argument('--check-pi', action='store_true', help='显式检查可选旧Pi；默认只验收CV工具接口')
     parser.add_argument('--package', type=Path, default=DEFAULT_PACKAGE, help='配套部署包；省略时使用当前默认包，不自动回退旧版')
@@ -190,7 +190,11 @@ def main():
             if args.enable_execution or args.application or args.potential_unit or args.current_unit:
                 raise ValueError('首次安装以machine.json为准，请直接在其中填写路径、单位和execution_enabled。')
             machine_config,connection,fingerprint = first_install_config(args.machine_config.resolve(),connection)
-        workspace_file = (args.workspace or ROOT/('cv_workbench/workspaces/lab-ssh/workspace.json' if args.upgrade_existing else 'cv_workbench/workspaces/lab-v6/workspace.json')).resolve()
+        default_workspace = ROOT/'cv_workbench/workspaces/lab-v6/workspace.json'
+        previous_workspace = ROOT/'cv_workbench/workspaces/lab-ssh/workspace.json'
+        if args.upgrade_existing and not default_workspace.exists() and previous_workspace.exists():
+            default_workspace = previous_workspace
+        workspace_file = (args.workspace or default_workspace).resolve()
         effective_connection = report_dir/'connection.json'
         save(effective_connection,connection)
         if workspace_file.exists():

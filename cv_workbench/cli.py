@@ -102,7 +102,8 @@ def main(argv=None):
                 from .analysis import analyze
                 from .storage import Store
                 task = Store(workspace.root / "index.sqlite").get("tasks", args.task)
-                result = analyze(workspace, task, workspace.root / "tasks" / args.task / "download")
+                from .task_paths import task_dir
+                result = analyze(workspace, task, task_dir(workspace.root,task) / "download")
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
             if args.command == "pi-init":

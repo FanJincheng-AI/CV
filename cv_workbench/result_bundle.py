@@ -14,7 +14,8 @@ def publish(workspace, task, summary):
     if task.get('invalidated_by_intervention'):
         from .errors import WorkbenchError
         raise WorkbenchError('RESULT_CONTEXT_INVALIDATED','分析期间现场变更，旧数值不发布为当前有效结果')
-    directory = workspace.root / 'tasks' / task['task_id']
+    from .task_paths import task_dir
+    directory = task_dir(workspace.root,task)
     index = directory / 'result-index.html'
     summary = {**summary,'context_revision':task.get('context_revision'),'sample_context':task.get('sample_context',{}),
                'sample_identity_source':'operator_report' if task.get('context_revision') else 'original_plan',

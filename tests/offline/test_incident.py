@@ -6,7 +6,7 @@ def test_actual_change_wins_over_ambiguous_second_change(job,state):
     w,a,t=job
     if state=='damaged_summary':
         finish(w,t)
-        (w.workspace.root/'tasks'/t/'analysis-summary.json').write_text('{',encoding='utf8')
+        (w.task_directory(t)/'analysis-summary.json').write_text('{',encoding='utf8')
     else:
         w.machine._transition(t,'running')
         w.task_status(t)
@@ -16,7 +16,7 @@ def test_actual_change_wins_over_ambiguous_second_change(job,state):
     assert out.get('error_code')=='UNSUPPORTED_HOT_CHANGE'
     assert w.store.get('tasks',t)['analysis_status']=='invalidated'
     assert w.store.setting('operator_control')['controller']=='human'
-    assert (w.workspace.root/'tasks'/t/'context-invalidated.json').exists()
+    assert (w.task_directory(t)/'context-invalidated.json').exists()
     if state=='running':
         assert w.task_status(t)['state']=='stop_requested'
         w.machine.run(t)
